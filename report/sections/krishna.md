@@ -34,16 +34,20 @@ First MCP execution, 9 December 2026 (runs `2026-12-09T172941Z_mcp_eb6ebaf-dirty
 | TC18a | Fail | Hammer filter correct; prices descending |
 | TC18b | Fail | Same when the sort is chosen first |
 
-3 of 11 child cases passed and 8 failed; none were Blocked. The filters themselves work; the failures come from two faults:
+3 of 11 child cases passed and 8 failed; none were Blocked.
+
+**After review (draft 2).** Kartik's review showed that the oracle was the API's own filter, which is under test. With expected sets built from the full catalogue, a second run on Sonnet changed TC14a to **Fail**: Brand name 1 lists 27 products, 3 of them rentals that the unfiltered listing hides, against 24 expected. TC13 and TC14b still pass. TC15–TC18 were Blocked by the account's usage limit and still need the second run. This is the clearest example in our work of a reviewer catching a weak oracle that a passing result had hidden.
+
+Apart from TC14a, the failures come from two faults:
 
 | Candidate | Fault | Cases | Suggested severity |
 |---|---|---|---|
 | D07? | Every sort option gives the reverse order. The site's code pairs each label with the opposite value (`Price (Low - High)` = `price,desc`) | TC16, TC17a–c, TC18a–b, CMP03 | Medium |
 | D08? | The price range has no effect on the listing | TC15a–b | Medium |
+| D09? | The brand filter lists rental products that the unfiltered listing hides | TC14a (second run) | Low until the requirement is read |
 
 The numbers are not yet agreed with Ashok, who keeps `results/defects.md`.
 
-The agent also reported, outside its checks, that Excavator, Bulldozer and Crane ($136–$154) appear when Brand name 1 is ticked but never in the unfiltered listing. They are probably rental products; this is to be checked against the API before it is called a defect.
 
 ## C. Usability checks (UX01–UX06)
 
@@ -109,4 +113,6 @@ I reviewed Ashok's cart cases and defects from the stored evidence (`docs/review
 - The expected results depend on assumptions K1–K6 and on the API being a correct oracle (K6).
 - The UX check titles are not yet matched to the PRD.
 - The twelve counted MCP sessions (six filter/sort, six usability) cost $8.32 in total, $0.29–$1.91 each, plus $0.31 for the UX01 pilot. The TC16 pilot is one of the twelve. Cost depends on the account and the model.
+- Two models were used: the first filter/sort run and the UX run on `claude-opus-5-5`, the second filter/sort run on `claude-sonnet-5-5` (runner default since PR #17). On the same cases Sonnet cost $0.12–$0.26 per session, about a third of Opus. The model is recorded in every run record's `tool` field.
+- The second run was cut short by the account's 5-hour usage limit, which then blocked TC15–TC18.
 - On Windows, Node.js was installed but not on the shell's path, so the Playwright MCP server could not start from Claude Code until the path was set. This environment problem delayed the filter runs.

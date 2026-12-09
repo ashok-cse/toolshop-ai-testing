@@ -110,6 +110,23 @@ Kartik's review (`docs/reviews/filter-sort-TC13-TC18-review-notes.md`); all acce
 
 ## Execution status
 
+### Second run, on draft 2 (after review)
+
+9 Dec 2026, operator Krishna Kumar, model `claude-sonnet-5-5` (the runner's new default), expected sets generated on 2026-12-09. Run `2026-12-09T175959Z_mcp_b493768-dirty`. A first attempt on Opus (`2026-12-09T175908Z_mcp_b493768`) was stopped by hand after TC13 (Pass) to switch the model; that record is kept. **Every verdict awaits human review.**
+
+| Child | Status | Failed checks | What was seen |
+|---|---|---|---|
+| TC13 | Pass | – | Pliers: 5 of 5 |
+| TC14a | **Fail** | F1, F3 | Brand name 1: 27 shown, 24 expected. The extra three are Excavator, Bulldozer and Crane (rentals), which the unfiltered listing excludes. Draft 1 passed this child only because it used the API's own brand filter as the oracle (review 2.1) |
+| TC14b | Pass | – | Pliers AND Brand name 1: 3 of 3 |
+| TC15–TC18 | Blocked | – | The account's 5-hour usage limit was reached during TC15 ("You've hit your 5-hour limit"); TC16–TC18 made no browser calls. Not an application result. A retry later the same evening found the shop and API unreachable (connection timeout) |
+
+To finish: regenerate the expected sets and rerun TC15–TC18 when the site and the usage limit allow. Until then, the first run's results for TC15–TC18 below are the latest. Of those, only TC17c (removed in draft 2) and the S5 checks (now judged against the catalogue order, which agreed with the API's order on 9 Dec) are affected by the review changes.
+
+New defect candidate from TC14a (Low until the requirement is read): the brand filter lists rental products that the unfiltered listing hides.
+
+### First run, on draft 1
+
 First MCP run on 9 Dec 2026, operator Krishna Kumar, model `claude-opus-5-5`, Playwright MCP 0.0.86, headless Chrome 1280×900. Run IDs: `2026-12-09T172941Z_mcp_eb6ebaf-dirty` (TC16, pilot run from the runner branch before PR #10 was merged) and `2026-12-09T173114Z_mcp_bdf1736` (all other cases). **Every verdict awaits human review.**
 
 | Child | Status | Failed checks | What was seen |
