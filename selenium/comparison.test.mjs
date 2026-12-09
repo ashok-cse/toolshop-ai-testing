@@ -1,4 +1,4 @@
-// CMP03 (Krishna), CMP04 (Ashok). CMP01-CMP02 are added here by their owners. Same frozen scenarios and oracles as cypress/e2e/comparison.cy.ts.
+// CMP01 (Karthik), CMP03 (Krishna), CMP04 (Ashok). CMP02 is added here by its owner. Same frozen scenarios and oracles as cypress/e2e/comparison.cy.ts.
 // Explicit waits only; every session is closed in a finally block.
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -8,6 +8,7 @@ import { Builder, By, until } from 'selenium-webdriver';
 import { Options } from 'selenium-webdriver/chrome.js';
 import { evidenceDir, newRunId, relative, verdict, writeRecord } from '../lib/recorder.mjs';
 import { resolveTargets } from '../lib/targets.mjs';
+import { catalog, expectedNames, searchFailures } from '../lib/search-oracle.mjs';
 
 const { ui, api } = resolveTargets();
 const scenarios = JSON.parse(readFileSync('fixtures/comparison-scenarios.json', 'utf8'));
@@ -90,6 +91,36 @@ function scenario(id, title, body, discover = async () => { product = await disc
     }
   });
 }
+
+scenario('CMP01', 'search for a product by its exact name', async (d, { query, expected }) => {
+  const field = await visible(d, '[data-test="search-query"]');
+  await field.clear();
+  await field.sendKeys(query);
+  await (await visible(d, 'button[type="submit"][data-test="search-submit"]')).click();
+  await visible(d, '[data-test="search_completed"]');
+  await eventually(d, async () => {
+    // One script call per attempt, so caption and names come from the same render.
+    const seen = await d.executeScript(`return {
+      caption: document.querySelector('[data-test="search-caption"]')?.innerText.trim() ?? '',
+      names: [...document.querySelectorAll('[data-test="search_completed"] [data-test="product-name"]')].map((e) => e.innerText.trim())
+    }`);
+    assert.deepEqual(searchFailures(seen, query, expected), [], JSON.stringify(seen));
+  });
+}, async () => {
+  const { query } = scenarios.CMP01.test_data;
+  try {
+    const products = await catalog(async (p) => {
+      const res = await fetch(`${api}/products?page=${p}`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(20_000) });
+      if (!res.ok) throw new Error(`catalog page ${p} returned ${res.status}`);
+      return res.json();
+    });
+    const expected = expectedNames(products, query);
+    if (!expected.length) throw new Error(`no catalog product matches "${query}"`);
+    return { query, expected };
+  } catch (e) {
+    throw new Error(`BLOCKED: test data discovery failed: ${e.message}`);
+  }
+});
 
 scenario('CMP04', 'add one product to the cart', async (d) => {
   await (await visible(d, `[data-test="product-${product.id}"]`)).click();

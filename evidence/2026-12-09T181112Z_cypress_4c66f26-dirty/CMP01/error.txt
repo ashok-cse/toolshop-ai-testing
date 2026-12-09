@@ -1,0 +1,5 @@
+AssertionError: Timed out retrying after 15000ms: {"caption":"Searched for: Thor Hammer","names":["Thor Hammer","Hammer","Claw Hammer with Fiberglass Handle","Court Hammer","Claw Hammer with Shock Reduction Grip","Claw Hammer"]}: expected [ Array(1) ] to deeply equal []
+    at Context.eval (webpack://toolshop-ai-testing/./cypress/e2e/comparison.cy.ts:49:114)
+    at <unknown> (https://with-bugs.practicesoftwaretesting.com/__cypress/runner/cypress_runner.js:99678:17)
+    at tryCatcher (https://with-bugs.practicesoftwaretesting.com/__cypress/runner/cypress_runner.js:1364:23)
+    at Promise.attempt.Promise.try (https://with-bugs.practicesoftwaretesting.com/__cypress/runner/cypress_runner.js:3872:29)

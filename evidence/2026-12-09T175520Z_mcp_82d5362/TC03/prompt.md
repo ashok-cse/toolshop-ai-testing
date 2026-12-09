@@ -1,0 +1,84 @@
+Act as a supervised browser test executor. Execute ONLY case TC03 (with all of its children, in order) from the reviewed cases below, using the Playwright MCP browser tools.
+
+Rules:
+- Only https://with-bugs.practicesoftwaretesting.com/, product search and product details as a guest. No sign-in, and never click "Proceed to checkout". Only read-only or normal user actions.
+- Before each child, state its ID, preconditions, steps and expected result.
+- Use real browser actions and take a snapshot after each meaningful action. Never simulate, and never report a value you did not see in a tool result.
+- Before every child after the first, call browser_close, so that the next child starts in a new isolated browser with an empty cart.
+- At the end of each child, take a screenshot with filename "<childID>.png" showing the final page (full page if needed). Name any extra screenshot "<childID>-<short-name>.png".
+- Record every check, including those after a failed one. Do not retry to turn a failure into a pass. Do not guess causes.
+- Pass: all listed checks observed true. Fail: an observed behavior contradicts a check. Blocked: you could not reach a verdict; say why.
+
+End with exactly one fenced ```json block containing an array with one object per child:
+{"case_id": "...", "requirement_ids": ["..."], "status": "Pass|Fail|Blocked", "test_data": {...}, "expected_result": "...", "actual_result": "what was observed, with values", "checks": {"E1": true}, "screenshots": ["..."], "notes": "anything uncertain, or empty"}
+
+Reviewed cases:
+
+# Product search cases TC01–TC06 (draft 1)
+
+Author: Karthik. Reviewer: Dereck (**review pending**).
+Designed from the live site on 9 December 2026 (guest, headless Chrome, 1280×900). What was seen while designing is listed at the end as design notes, not as results.
+
+**OPEN before review:** the PRD's search requirement IDs are not in this repository. The cases cite working requirements SE1–SE4 below; replace them with the PRD IDs once confirmed.
+
+## Shared rules
+
+Working requirements (map to PRD IDs):
+
+| ID | Working requirement | PRD ID |
+|---|---|---|
+| SE1 | Searching for a term lists every product whose name matches it, and only those. | ? |
+| SE2 | Matching ignores letter case and leading or trailing spaces. | ? |
+| SE3 | A search with no match says so visibly, without listing products. | ? |
+| SE4 | Clearing the search restores the unfiltered listing. | ? |
+
+Assumptions (team to confirm):
+
+| ID | Assumption |
+|---|---|
+| S1 | A product matches when its name contains the whole search term, ignoring case and surrounding spaces. Description text is not searched. |
+| S2 | The expected result sets come from the catalog of 9 Dec 2026 (26 products, `GET /products` pages 1–3), not from the site's search output. |
+| S3 | Every expected set has at most 9 products, so all results fit on the first page. |
+
+Expected sets from the catalog (S1, S2):
+
+| Term | Products whose name contains it |
+|---|---|
+| `Thor Hammer`, `thor hammer`, `Thor` | Thor Hammer |
+| `ham`, `hammer` | Claw Hammer with Shock Reduction Grip, Hammer, Claw Hammer, Thor Hammer, Sledgehammer, Claw Hammer with Fiberglass Handle, Court Hammer (7) |
+| `Pliers` | Combination Pliers, Pliers, Long Nose Pliers, Slip Joint Pliers (4) |
+| `zzzz-no-such-tool`, `%` | none |
+
+- **OPEN**: new isolated browser; go to `https://with-bugs.practicesoftwaretesting.com/#/`; wait until product cards are shown; record the names of all cards shown, in order (the initial listing).
+- **SEARCH(t)**: click the search field, clear it, type t exactly (including any spaces), click the "Search" button, wait 3 s.
+- **RESET**: click the "X" (reset) button next to the search field, wait 3 s.
+
+Checks:
+
+| Check | True when |
+|---|---|
+| E1 | A caption shows the search term (e.g. "Searched for: t"), spaces trimmed |
+| E2 | Every product in the expected set is listed |
+| E3 | Every listed product is in the expected set (S1) |
+| E4 | No product cards are listed |
+| E5 | A visible message says that no products were found |
+| E6 | The search field is empty |
+| E7 | The listing shows the same names, in the same order, as the initial listing |
+| E8 | No search caption is shown |
+
+Start each child with OPEN. A child fails if any listed check is false; report every check, so that one failure does not hide another. If the listing cannot be reached, the child is Blocked.
+
+## Cases
+
+| ID | Req. | Steps | Expected | Technique |
+|---|---|---|---|---|
+| TC01 | SE1 | SEARCH(`Thor Hammer`) | E1, E2, E3: {Thor Hammer} | Positive; exact full name |
+| TC02 | SE2 | SEARCH(`thor hammer`) | E1, E2, E3: {Thor Hammer} | Equivalence; letter case |
+| TC03a | SE1 | SEARCH(`ham`) | E1, E2, E3: the 7 hammers | Partial term inside words |
+| TC03b | SE1 | SEARCH(`hammer`) | E1, E2, E3: the 7 hammers, Sledgehammer included | Whole word that is also part of a word |
+| TC04 | SE3 | SEARCH(`zzzz-no-such-tool`) | E1, E4, E5 | Negative; no match |
+| TC05a | SE2 | SEARCH(`  Thor  `) (two spaces either side) | E1, E2, E3: {Thor Hammer} | Boundary; surrounding spaces |
+| TC05b | SE1, SE3 | SEARCH(`%`) | E1, E4, E5 | Negative; special character |
+| TC06a | SE4 | SEARCH(`Pliers`); RESET | E6, E7, E8 | State transition; filtered → unfiltered |
+| TC06b | SE4 | SEARCH(`Pliers`); clear the search field; click "Search", wait 3 s | E6, E7, E8 | Empty term after a search |
+
