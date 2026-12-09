@@ -3,18 +3,18 @@
 Author: Karthik. Reviewer: Dereck (**review pending**).
 Designed from the live site on 9 December 2026 (guest, headless Chrome, 1280×900). What was seen while designing is listed at the end as design notes, not as results.
 
-**OPEN before merge:** the PRD's search requirement IDs are not confirmed yet. The cases cite working requirements SE1–SE4 below until they are; they are not guessed.
+**Traceability (deferred):** SE1–SE4 are local working labels, not PRD IDs. The "PRD ID" column holds only confirmed IDs; "pending" means not yet confirmed, and no ID is guessed. Result records list only confirmed PRD IDs in `requirement_ids` (empty while pending, with a note naming the local label). Records made before this rule (run `2026-12-09T175520Z_mcp_82d5362` and the TC09 rerun `2026-12-09T181351Z_mcp_590fcef`) carry local labels in `requirement_ids`; they are kept as recorded and are not verified mappings. The report must state this until the PRD mapping is applied.
 
 ## Shared rules
 
 Working requirements (map to PRD IDs):
 
-| ID | Working requirement | PRD ID |
+| ID | Working requirement (local label) | PRD ID |
 |---|---|---|
-| SE1 | Searching for a term lists every product whose name matches it, and only those. | ? |
-| SE2 | Matching ignores letter case and leading or trailing spaces. | ? |
-| SE3 | A search with no match says so visibly, without listing products. | ? |
-| SE4 | Clearing the search restores the unfiltered listing. | ? |
+| SE1 | Searching for a term lists every product whose name matches it, and only those. | pending |
+| SE2 | Matching ignores letter case and leading or trailing spaces. | pending |
+| SE3 | A search with no match says so visibly, without listing products. | pending |
+| SE4 | Clearing the search restores the unfiltered listing. | pending |
 
 Assumptions (team to confirm):
 
@@ -54,17 +54,17 @@ Start each child with OPEN. A child fails if any listed check is false; report e
 
 ## Cases
 
-| ID | Req. | Steps | Expected | Technique |
-|---|---|---|---|---|
-| TC01 | SE1 | SEARCH(`Thor Hammer`) | E1, E2, E3: {Thor Hammer} | Positive; exact full name |
-| TC02 | SE2 | SEARCH(`thor hammer`) | E1, E2, E3: {Thor Hammer} | Equivalence; letter case |
-| TC03a | SE1 | SEARCH(`ham`) | E1, E2, E3: the 7 hammers | Partial term inside words |
-| TC03b | SE1 | SEARCH(`hammer`) | E1, E2, E3: the 7 hammers, Sledgehammer included | Whole word that is also part of a word |
-| TC04 | SE3 | SEARCH(`zzzz-no-such-tool`) | E1, E4, E5 | Negative; no match |
-| TC05a | SE2 | SEARCH(`  Thor  `) (two spaces either side) | E1, E2, E3: {Thor Hammer} | Boundary; surrounding spaces |
-| TC05b | SE1, SE3 | SEARCH(`%`) | E1, E4, E5 | Negative; special character |
-| TC06a | SE4 | SEARCH(`Pliers`); RESET | E6, E7, E8 | State transition; filtered → unfiltered |
-| TC06b | SE4 | SEARCH(`Pliers`); clear the search field; click "Search", wait 3 s | E6, E7, E8 | Empty term after a search |
+| ID | Local req. | PRD ID | Steps | Expected | Technique |
+|---|---|---|---|---|---|
+| TC01 | SE1 | pending | SEARCH(`Thor Hammer`) | E1, E2, E3: {Thor Hammer} | Positive; exact full name |
+| TC02 | SE2 | pending | SEARCH(`thor hammer`) | E1, E2, E3: {Thor Hammer} | Equivalence; letter case |
+| TC03a | SE1 | pending | SEARCH(`ham`) | E1, E2, E3: the 7 hammers | Partial term inside words |
+| TC03b | SE1 | pending | SEARCH(`hammer`) | E1, E2, E3: the 7 hammers, Sledgehammer included | Whole word that is also part of a word |
+| TC04 | SE3 | pending | SEARCH(`zzzz-no-such-tool`) | E1, E4, E5 | Negative; no match |
+| TC05a | SE2 | pending | SEARCH(`  Thor  `) (two spaces either side) | E1, E2, E3: {Thor Hammer} | Boundary; surrounding spaces |
+| TC05b | SE1, SE3 | pending | SEARCH(`%`) | E1, E4, E5 | Negative; special character |
+| TC06a | SE4 | pending | SEARCH(`Pliers`); RESET | E6, E7, E8 | State transition; filtered → unfiltered |
+| TC06b | SE4 | pending | SEARCH(`Pliers`); clear the search field; click "Search", wait 3 s | E6, E7, E8 | Empty term after a search |
 
 ## Design notes (observed 9 Dec 2026 while designing; not results)
 
