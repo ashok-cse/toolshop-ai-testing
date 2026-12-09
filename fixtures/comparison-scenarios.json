@@ -6,11 +6,12 @@
   },
   "CMP01": {
     "case": "TC01",
-    "requirements": [
-      "SE1"
-    ],
+    "requirements": [],
     "author": "Karthik",
-    "expected": "Searching for the product's exact name shows a caption with that term and lists a product card with exactly that name."
+    "test_data": {
+      "query": "Thor Hammer"
+    },
+    "expected": "After searching 'Thor Hammer' on the home page, the caption reads 'Searched for: Thor Hammer' and the listed product names equal exactly the catalog products whose name contains 'Thor Hammer', ignoring case (TC01 E1-E3, assumption S1). The expected set is built from every page of GET /products, never from the search endpoint."
   },
   "CMP03": {
     "case": "TC16",

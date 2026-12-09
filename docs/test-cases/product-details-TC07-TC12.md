@@ -24,7 +24,7 @@ Assumptions (team to confirm):
 |---|---|
 | D1 | Listing price `$14.15` and details price `14.15` are the same price (the currency sign is formatting). |
 | D2 | Plus adds 1 and minus subtracts 1; the minimum is 1. |
-| D3 | Valid typed quantities are whole numbers 1–99 (the field's `min` and `max` attributes). An invalid value passes if, after Tab, the field shows a value from 1 to 99 or a visible message explains the error. |
+| D3 | Valid typed quantities are whole numbers 1–99 (the field's `min` and `max` attributes). An invalid value must be **rejected**: after Tab the field no longer holds it and shows a whole number from 1 to 99 (the nearest limit or the previous value both count), and that value, not the typed one, is what "Add to cart" uses. A message alone, with the invalid value still in the field, fails. |
 | D4 | Related products belong to the same category as the product shown, and do not include it. |
 | D5 | An unknown product ID shows a visible "not found" style message and no product data. |
 | D6 | The header cart badge shows the sum of quantities in the cart (same as cart assumption C1). |
@@ -45,7 +45,7 @@ Checks:
 | E3 | A non-empty description is shown |
 | E4 | A product image is shown (not a broken or empty image) |
 | E5 | The quantity field shows the expected value |
-| E6 | Either the field shows a value from 1 to 99, or a visible message explains the invalid value (D3) |
+| E6 | After Tab, the field shows a whole number from 1 to 99, not the typed value; a message alone does not count (D3). Record the value shown as Q |
 | E7 | An "Out of stock" indication is visible |
 | E8 | "Add to cart" is disabled |
 | E9 | The quantity field and plus/minus buttons are disabled |
@@ -55,6 +55,7 @@ Checks:
 | E13 | A visible message says the product does not exist; no product name, price or "Add to cart" is shown (D5) |
 | E14 | The header cart badge equals the expected quantity (D6) |
 | E15 | The cart has one line, N1, with the expected quantity |
+| E16 | After "Add to cart", the header cart badge equals Q from E6 (so the invalid value was not used) |
 
 Start each child with OPEN. A child fails if any listed check is false; report every check, so that one failure does not hide another. If the starting page cannot be reached, the child is Blocked.
 
@@ -67,10 +68,10 @@ Start each child with OPEN. A child fails if any listed check is false; report e
 | TC08a | PD2 | DETAILS(P1); PLUS | E5: 2 | Valid step up |
 | TC08b | PD2 | DETAILS(P1); TYPE(3); MINUS | E5: 2 | Valid step down |
 | TC08c | PD2 | DETAILS(P1); MINUS | E5: 1 | Lower boundary 1 (D2) |
-| TC09a | PD3 | DETAILS(P1); TYPE(0) | E6 | Invalid; just below minimum |
-| TC09b | PD3 | DETAILS(P1); TYPE(-1) | E6 | Invalid; negative |
+| TC09a | PD3 | DETAILS(P1); TYPE(0); click "Add to cart" once, wait 2 s | E6, E16 | Invalid; just below minimum |
+| TC09b | PD3 | DETAILS(P1); TYPE(-1); click "Add to cart" once, wait 2 s | E6, E16 | Invalid; negative |
 | TC09c | PD3 | DETAILS(P1); TYPE(99) | E5: 99 | Upper boundary (D3) |
-| TC09d | PD3 | DETAILS(P1); TYPE(100) | E6 | Invalid; just above maximum |
+| TC09d | PD3 | DETAILS(P1); TYPE(100); click "Add to cart" once, wait 2 s | E6, E16 | Invalid; just above maximum |
 | TC10 | PD4 | DETAILS(X) | E1, E2, E7, E8, E9 | Negative; out-of-stock partition |
 | TC11a | PD5 | DETAILS(P1); record P1's category; click "More information" on the first related card | E10, E11, E12 | Navigation; first item |
 | TC11b | PD5 | DETAILS(P1); record P1's category; click "More information" on the last related card | E10, E11, E12 | Navigation; last item |
