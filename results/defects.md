@@ -38,3 +38,30 @@ Evidence: `evidence/2026-12-09T052004Z_mcp_nocommit/TC24/TC24b.png`.
 
 - "Home" in the header links to `#/contact` (seen while reviewing the AI cases; outside the cart cases; passed to Kartik/Krishna).
 - Waits that took about 15 minutes, and the Blocked attempts in runs 2026-12-08T215321Z_mcp_nocommit (TC21, TC23, TC24) and 2026-12-08T234209Z: the Mac went to sleep (`pmset` log). Environment problem, not application behaviour.
+
+# Filter, sort and usability defects (Krishna Kumar, TC13–TC18, UX01–UX06, CMP03)
+
+**Proposed; numbers to be agreed with Ashok in review.** State of all: **New**. Each needs a reviewer (Kartik) and a human reproduction (MV03 covers filtering and sorting) before it is marked Reproduced.
+Environment as above; MCP runs on `claude-opus-5-5` and `claude-sonnet-5-5`, 9 Dec 2026. Severity follows PRD 13.2 as the cart defects do: wrong results the user asked for = Medium, cosmetic or unclear = Low.
+
+| ID | Title | Cases (run) | Severity | Seen |
+|---|---|---|---|---|
+| D07 | Every sort option gives the reverse order | TC16, TC17a–c, TC18a–b (2026-12-09T173114Z_mcp_bdf1736, 2026-12-09T172941Z_mcp_eb6ebaf-dirty); TC16, TC17a–b (2026-12-09T181036Z_mcp_49ef5d1-dirty); CMP03 in Cypress (4 runs) and Selenium (3 runs), all Fail; UX03 | Medium | every sort, 2 models, 3 tools |
+| D08 | The price range has no effect on the listing | TC15a, TC15b (2026-12-09T173114Z_mcp_bdf1736, 2026-12-09T181036Z_mcp_49ef5d1-dirty); UX03 | Medium | 4 children, 2 models |
+| D09 | The brand filter lists rental products that the unfiltered listing hides | TC14a (2026-12-09T175959Z_mcp_b493768-dirty) | Low until the requirement is read | 1 child (also seen in the first run, which passed it against the API's own filter) |
+| D10 | Categories › "Chainsaws" opens a 404 page | UX02 (2026-12-09T174518Z_mcp_1438621-dirty) | Medium | 1 |
+| D11 | "Show only eco-friendly products" changes nothing | UX03 (2026-12-09T174518Z_mcp_1438621-dirty) | Medium | 1 |
+
+## Details
+
+**D07.** Steps: on `#/`, choose "Price (Low - High)" in the sort list (headed "Sorth"). Expected (TC16, K1): prices never decrease, first product Phillips Screwdriver $4.92. Actual: $125.23, $119.24, $100.79, … down to $4.92 on page 3, the exact reverse. The same holds for "Price (High - Low)", "Name (A - Z)" and "Name (Z - A)", with or without a category filter, in either order of actions (TC18a/b). The site's code pairs each label with the opposite value: Name (A - Z) = `name,desc`, Name (Z - A) = `name,asc`, Price (High - Low) = `price,asc`, Price (Low - High) = `price,desc` (`<select data-test="sort">`, read 9 Dec). Evidence: `evidence/2026-12-09T181036Z_mcp_49ef5d1-dirty/TC16/TC16.png`; CMP03 screenshots and `error.txt` in the Cypress and Selenium run folders.
+
+**D08.** Steps: on `#/`, read the listing with the slider at its default 1–100; then move the upper handle to 50 with the arrow keys. Expected (TC15a/b, K3): only products priced within the shown range. Actual: all 26 products in both states, including $100.79–$125.23 at 1–100 and seven products above $50 at 1–50. The listing re-renders after the handle moves but its content does not change. Evidence: `evidence/2026-12-09T173114Z_mcp_bdf1736/TC15/TC15b-page3.png` (slider 1–50, page 3 shows $58.48–$125.23).
+
+**D09.** Steps: tick "Brand name 1". Expected (TC14a): the 24 Brand name 1 products of the catalogue (`GET /products`). Actual: 27, including Excavator $136.50, Bulldozer $147.50 and Crane $153.50 (`is_rental=1`), which never appear in the unfiltered listing. Whether rentals belong in a brand filter is a requirement question; if they do not, the filter is wrong, and if they do, the unfiltered listing is. Evidence: `evidence/2026-12-09T175959Z_mcp_b493768-dirty/TC14/TC14a.png`.
+
+**D10.** Steps: open the header "Categories" menu and click "Chainsaws". Expected: a category page. Actual: `#/chainsaws` with "404 Error / Page Not Found"; the other category links use `#/category/…`. Evidence: `evidence/2026-12-09T174518Z_mcp_1438621-dirty/UX02/UX02-2.png`.
+
+**D11.** Steps: tick "Show only eco-friendly products". Expected: only products marked ECO. Actual: the listing is unchanged; with the box ticked, page 3 lists the four Cordless Drills, none with an ECO badge. The API matches: `GET /products?is_eco_friendly=1` returned all 26 products on 9 Dec although 19 are flagged eco-friendly. Not covered by TC13–TC18 (a stated gap); found by UX03. Evidence: `evidence/2026-12-09T174518Z_mcp_1438621-dirty/UX03/UX03-4.png`.
+
+Usability issues of Minor severity (spelling, unnamed controls, missing loading indicator) stay in `docs/test-cases/usability-UX01-UX06.md` and are not listed here.
