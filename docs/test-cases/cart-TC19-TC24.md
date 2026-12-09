@@ -60,7 +60,7 @@ Start each child with OPEN. A child fails if any listed check is false; report e
 
 | ID | Req. | Steps | Expected | Technique | Status |
 |---|---|---|---|---|---|
-| TC24c | FR12 | ADD(P1,3); CART; SET(11) | E1, E2, E5, E6 for P1×3 (rejected) | Invalid; just above the maximum (C2) | Child of TC24; run it with TC24a and TC24b. The verdict depends on C2, which Krishna has not confirmed yet |
+| TC24c | FR12 | ADD(P1,3); CART; SET(11) | E1, E2, E5, E6 for P1×3 (rejected) | Invalid; just above the maximum (C2) | Fail (2026-12-09T185627Z_mcp_8505d9e): 11 was lowered to 10, total $141.50, badge 10. Open question, not a defect: is lowering to the maximum an acceptable rejection? Krishna to decide with C2/C5 |
 
 Gaps: G1, decimal (2.5), empty and non-numeric quantities in the cart field are not tested; G2, quantities above 10 reached by repeated adds from the product page (which allows 99) are not tested.
 
@@ -84,7 +84,8 @@ Gaps: G1, decimal (2.5), empty and non-numeric quantities in the cart field are 
 | TC21a, b, c | Fail | 2026-12-09T052004Z_mcp_nocommit | D02 |
 | TC22 | Fail | 2026-12-08T215321Z_mcp_nocommit | D02 |
 | TC23a, b | Fail | 2026-12-09T052004Z_mcp_nocommit | D03, D18 |
-| TC24a | Fail | 2026-12-09T052004Z_mcp_nocommit | D04 |
-| TC24b | Fail | 2026-12-09T052004Z_mcp_nocommit | D05 |
+| TC24a | Fail | 2026-12-09T052004Z_mcp_nocommit; reproduced on 2026-12-09T185627Z_mcp_8505d9e | D04 |
+| TC24b | Fail | 2026-12-09T052004Z_mcp_nocommit; reproduced on 2026-12-09T185627Z_mcp_8505d9e | D05 |
+| TC24c | Fail (oracle question) | 2026-12-09T185627Z_mcp_8505d9e | none yet; depends on C2/C5 |
 
 Earlier Blocked attempts are kept and linked through `retry_of`; they were caused by the computer sleeping. See `results/defects.md`.
