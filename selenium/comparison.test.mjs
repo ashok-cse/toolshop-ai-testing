@@ -142,15 +142,25 @@ scenario('CMP03', 'sort by price, low to high', async (d, data) => {
   await eventually(d, async () => {
     const prices = (await texts(d, `${CARD} [data-test="product-price"]`)).map((t) => Number(t.replace(/[^0-9.]/g, '')));
     assert.deepEqual(prices, [...prices].sort((a, b) => a - b), 'page 1 prices in display order');
-    assert.equal((await texts(d, `${CARD} [data-test="product-name"]`))[0], data.api_first.name, 'first product');
+    assert.equal((await texts(d, `${CARD} [data-test="product-name"]`))[0], data.catalogue_cheapest.name, 'first product');
   });
 }, async () => {
   try {
-    const res = await fetch(`${api}/products?sort=price,asc`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(20_000) });
-    if (!res.ok) throw new Error(`sorted catalog returned ${res.status}`);
-    const first = (await res.json()).data?.[0];
-    if (!first) throw new Error('sorted catalog is empty');
-    return { api_first: { id: first.id, name: first.name, price: first.price } };
+    // Oracle: the cheapest product of the whole catalogue, not the API's own price sort (review 2.1 / 4.2).
+    const get = async (n) => {
+      const res = await fetch(`${api}/products?page=${n}`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(20_000) });
+      if (!res.ok) throw new Error(`catalog page ${n} returned ${res.status}`);
+      return res.json();
+    };
+    const first = await get(1);
+    const products = [...(first.data ?? [])];
+    for (let n = 2; n <= first.last_page; n++) products.push(...(await get(n)).data);
+    if (!products.length) throw new Error('catalog is empty');
+    const min = Math.min(...products.map((p) => p.price));
+    const at = products.filter((p) => p.price === min);
+    // A tie at the minimum would make "first product" ambiguous; there is none on 9 Dec 2026 (review 4.3).
+    if (at.length > 1) throw new Error(`${at.length} products share the lowest price ${min}`);
+    return { catalogue_cheapest: { id: at[0].id, name: at[0].name, price: at[0].price } };
   } catch (e) {
     throw new Error(`BLOCKED: test data discovery failed: ${e.message}`);
   }
