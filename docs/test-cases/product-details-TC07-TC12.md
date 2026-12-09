@@ -88,3 +88,28 @@ These shaped the cases. Each needs an MCP run and a human check before it is rep
 - "Add to favourites" overlaps the "Add to cart" button, hiding part of its label (button boxes x 652–785 and 735–914).
 - The header logo image is broken (`broken.png`) on every page; the product's own image loads.
 - Product IDs follow listing order on page 1 (P1 is `#/product/1`), but the cases do not depend on it.
+
+## Execution status (MCP, awaiting human review)
+
+Run `2026-12-09T175520Z_mcp_82d5362`, 9 Dec 2026, operator Karthik, model `claude-opus-5-5`, Playwright MCP 0.0.86, headless Chrome 1280×900. Records: `results/runs/2026-12-09T175520Z_mcp_82d5362.jsonl`; evidence: `evidence/2026-12-09T175520Z_mcp_82d5362/`. **Every verdict awaits human review.** The "first check" column is an AI-assisted look at the stored screenshots and records, not the review itself.
+
+| Child | Verdict | Failed or open checks | What was seen | First check of the evidence |
+|---|---|---|---|---|
+| TC07a | Blocked | E4 not observed | Name "Combination Pliers", price $14.15 and description agree with the card; the agent could not tell whether the image rendered | TC07a.png shows the product photo, so E4 looks true: **suggest Pass after review** |
+| TC07b | Fail | E13 | `/#/product/999999`: header, an empty "Reltded products" section and the footer; no product data, but no "not found" message either | Agrees (TC07b.png) |
+| TC08a | Fail | E5 | "+" clicked once: quantity stayed 1 (expected 2) | Agrees (record) |
+| TC08b | Fail | E5 | Typed 3, "−" clicked once: quantity stayed 3 (expected 2) | Agrees (record) |
+| TC08c | Pass | – | "−" at 1: stayed 1 | Weak pass: "−" does nothing at all (TC08b), so this does not show that the minimum is enforced |
+| TC09a | Pass | – | Typed 0 → 1 | Agrees (record) |
+| TC09b | Pass | – | Typed -1 → 1 | Agrees (record) |
+| TC09c | Pass | – | Typed 99 → kept | Agrees (record) |
+| TC09d | Pass | – | Typed 100 → 99 | Agrees (record) |
+| TC10 | Pass | – | Long Nose Pliers: "Out of stock" shown; Add to cart, quantity, + and − all disabled | Agrees (record) |
+| TC11a | Pass | – | First related card "Pliers" opened `#/product/2`, same category | Agrees (record) |
+| TC11b | Pass | – | Last related card "Slip Joint Pliers" opened `#/product/5`, same category | Agrees (record) |
+| TC12 | Pass | – | Typed 3, Add to cart: badge 3; cart has one line Combination Pliers × 3, total $42.45 | Agrees (record); the line total showed $00.00 (cart defect D02, outside TC12's checks) |
+
+Notes for the reviewer:
+- E4 cannot be read through the accessibility snapshot. For the next draft, reword it as "the product photo is visible in the screenshot", or let the reviewer decide it from the screenshot.
+- TC08c should be rerun once "+" and "−" work, or replaced by typing 2 and then clicking "−" twice.
+- Seen in the run outside the checks: "Reltded products" (TC07–TC11), "Add to favourites" covering part of "Add to cart" (TC07a.png), "Home" links to `#/contact` (known, see `results/defects.md`), and 4 console errors on every page load (not inspected; the agent was not allowed to read the console).

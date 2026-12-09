@@ -78,3 +78,24 @@ These shaped the cases. Each needs an MCP run and a human check before it is rep
 - Reset emptied the field, removed the caption and restored 9 cards.
 - One scripted search for `Pliers` in a fresh page showed the unfiltered 9 cards, while an earlier one showed the 4 pliers. The cause is unknown; check timing before reporting it.
 - The listing has category and brand filters; they belong to TC13–TC18 (Krishna Kumar), not here.
+
+## Execution status (MCP, awaiting human review)
+
+Run `2026-12-09T175520Z_mcp_82d5362`, 9 Dec 2026, operator Karthik, model `claude-opus-5-5`, Playwright MCP 0.0.86, headless Chrome 1280×900. Records: `results/runs/2026-12-09T175520Z_mcp_82d5362.jsonl`; evidence: `evidence/2026-12-09T175520Z_mcp_82d5362/`. **Every verdict awaits human review.** The "first check" column is an AI-assisted look at the stored screenshots and records, not the review itself.
+
+| Child | Verdict | Failed or open checks | What was seen | First check of the evidence |
+|---|---|---|---|---|
+| TC01 | Fail | E3 | `Thor Hammer`: 6 products, Thor Hammer first, then 5 other hammers | Agrees (record) |
+| TC02 | Fail | E3 | `thor hammer`: the same 6; letter case made no difference | Agrees (record) |
+| TC03a | Pass | – | `ham`: all 7 hammers, Sledgehammer included | Agrees (record) |
+| TC03b | Fail | E2 | `hammer`: 6 products, Sledgehammer missing | Agrees (record) |
+| TC04 | Pass | – | No cards; "0 products found for 'zzzz-no-such-tool'" | Agrees (record) |
+| TC05a | Pass | – | `  Thor  ` trimmed: caption "Searched for: Thor", Thor Hammer only | Agrees (record) |
+| TC05b | Fail | E1, E4, E5 | `%`: no caption, no message, the unfiltered first page stayed listed | Agrees (TC05b.png: `%` in the field, 9 cards, pages 1–3) |
+| TC06a | Blocked | E6 not observed | Reset removed the caption and restored the initial 9 cards in order; the agent could not read the field's value from the accessibility snapshot | TC06a.png shows an empty search field, so E6 looks true: **suggest Pass after review** |
+| TC06b | Fail | E7, E8 (E6 not observed) | After clearing the field and clicking Search, the "Pliers" caption and its 4 results stayed | Agrees (record) |
+
+Notes for the reviewer:
+- TC01 and TC02 fail only through assumption S1 (whole term in the name). If the team decides that a multi-word search may match any word, both become Pass; the exact product was listed first in both.
+- E6 cannot be read through the accessibility snapshot. For the next draft, reword it as "the field shows no text in the screenshot", or let the reviewer decide it from the screenshot.
+- The search button is labelled "Serch" (UX finding, see Krishna's UX cases).
