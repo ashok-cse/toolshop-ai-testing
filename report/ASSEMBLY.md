@@ -8,7 +8,7 @@ Target: at least 25 pages without cover and references (`docs/submission-checkli
 
 | # | Chapter | Source | Status |
 |---|---|---|---|
-| 1 | Introduction: goal, system under test, scope and exclusions | README, PRD | To write (Krishna) |
+| 1 | Introduction: goal, system under test, scope and exclusions | README, PRD; `report/sections/shared.md` | Draft (Krishna) |
 | 2 | Environment and MCP setup | `report/sections/ashok.md` A; `results/environment/*.md` | Draft (Ashok); add Windows notes (Node PATH, Cypress download) |
 | 3 | Method: AI-assisted design, review, supervised execution, evidence and records | Ashok A–B, Krishna D; `lib/recorder.mjs` schema | Drafts to merge |
 | 4 | Requirements and test design, per module | Search/details (Kartik), filter/sort and usability (Krishna A, C), cart (Ashok B), API (its owner) | Kartik and API sections missing |
@@ -19,8 +19,8 @@ Target: at least 25 pages without cover and references (`docs/submission-checkli
 | 9 | Tool comparison CMP01–CMP04 | Ashok E (CMP04), Krishna E (CMP03); CMP01/CMP02 owners | CMP01/CMP02 write-ups missing |
 | 10 | Manual verification MV01–MV04 and usability summary | `results/manual/` | All four not done |
 | 11 | Limitations and threats to validity | Ashok F, Krishna G; shared, changing data | Drafts to merge |
-| 12 | AI assistance disclosure (PRD 9.1) | Every section notes it | To write once, centrally |
-| 13 | Contribution statement | `docs/team-responsibilities.md` | To write |
+| 12 | AI assistance disclosure (PRD 9.1) | `report/sections/shared.md` | Draft (Krishna) |
+| 13 | Contribution statement | `report/sections/shared.md`; each member writes their own row | Krishna's row drafted |
 
 ## Figures to include
 
