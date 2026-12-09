@@ -1,0 +1,250 @@
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - text: View the
+    - link "Documentation" [ref=e4] [cursor=pointer]:
+      - /url: https://testsmith-io.github.io/practice-software-testing/#/
+    - text: for this application.
+  - generic [ref=e5]:
+    - generic [ref=e7]:
+      - generic [ref=e8]: 🐛 Bug Hunting Mode - Find & Report Bugs!
+      - button "Bug Hunting Guide" [ref=e9] [cursor=pointer]
+    - navigation [ref=e10]:
+      - generic [ref=e11]:
+        - link "Practice Software Testing - Toolshop" [ref=e12] [cursor=pointer]:
+          - /url: /
+        - menubar "Main menu" [ref=e15]:
+          - menuitem [ref=e16]:
+            - link "Home" [ref=e17] [cursor=pointer]:
+              - /url: "#/contact"
+          - menuitem [ref=e718]:
+            - button "Categories" [expanded] [active] [ref=e19] [cursor=pointer]
+            - list [ref=e359]:
+              - listitem [ref=e360]:
+                - link "Hand Tools" [ref=e361] [cursor=pointer]:
+                  - /url: "#/category/hand-tools"
+              - listitem [ref=e362]:
+                - link "Power Tools" [ref=e363] [cursor=pointer]:
+                  - /url: "#/category/power-tools"
+              - listitem [ref=e364]:
+                - link "UNDEFINED" [ref=e365] [cursor=pointer]:
+                  - /url: "#/category/undefined"
+              - listitem [ref=e366]:
+                - link "Chainsaws" [ref=e367] [cursor=pointer]:
+                  - /url: "#/chainsaws"
+              - listitem [ref=e368]:
+                - separator [ref=e369]
+              - listitem [ref=e370]:
+                - link "Rentals" [ref=e371] [cursor=pointer]:
+                  - /url: "#/rentals"
+          - menuitem [ref=e20]:
+            - link "Contakt" [ref=e21] [cursor=pointer]:
+              - /url: "#/contact"
+          - menuitem [ref=e22]:
+            - link "Sign in" [ref=e23] [cursor=pointer]:
+              - /url: "#/auth/login"
+  - generic [ref=e373]:
+    - 'heading "Category: Power Tools" [level=2] [ref=e594]'
+    - generic [ref=e376]:
+      - generic [ref=e377]:
+        - heading " Sort" [level=4] [ref=e378]:
+          - generic [ref=e379]: 
+          - text: Sort
+        - separator [ref=e380]
+        - combobox [ref=e383]:
+          - option [selected]
+          - option "Name (A - Z)"
+          - option "Name (Z - A)"
+          - option "Price (High - Low)"
+          - option "Price (Low - High)"
+          - option "CO₂ Rating (Best First)"
+          - option "CO₂ Rating (Worst First)"
+        - heading " Filters" [level=4] [ref=e384]:
+          - generic [ref=e385]: 
+          - text: Filters
+        - separator [ref=e386]
+        - heading "By category:" [level=4] [ref=e387]
+        - generic [ref=e595]:
+          - generic [ref=e596]: Power Tools
+          - list [ref=e597]:
+            - generic [ref=e599]:
+              - checkbox "Grinder" [ref=e600]
+              - text: Grinder
+            - generic [ref=e602]:
+              - checkbox "Sander" [ref=e603]
+              - text: Sander
+            - generic [ref=e605]:
+              - checkbox "Saw" [ref=e606]
+              - text: Saw
+            - generic [ref=e608]:
+              - checkbox "Drill" [ref=e609]
+              - text: Drill
+        - heading "By brand:" [level=4] [ref=e410]
+        - generic [ref=e412]:
+          - checkbox "Brand name 1" [ref=e413]
+          - text: Brand name 1
+        - generic [ref=e415]:
+          - checkbox "Brand name 2" [ref=e416]
+          - text: Brand name 2
+        - generic [ref=e418]:
+          - checkbox "Brand name 3" [ref=e419]
+          - text: Brand name 3
+        - generic [ref=e421]:
+          - checkbox "Brand name 4" [ref=e422]
+          - text: Brand name 4
+        - generic [ref=e424]:
+          - checkbox "Brand name 5" [ref=e425]
+          - text: Brand name 5
+        - generic [ref=e427]:
+          - checkbox "Brand name 6" [ref=e428]
+          - text: Brand name 6
+        - generic [ref=e430]:
+          - checkbox "Brand name 7" [ref=e431]
+          - text: Brand name 7
+        - generic [ref=e433]:
+          - checkbox "Brand name 8" [ref=e434]
+          - text: Brand name 8
+        - generic [ref=e436]:
+          - checkbox "Brand name 9" [ref=e437]
+          - text: Brand name 9
+        - generic [ref=e439]:
+          - checkbox "Brand name 10" [ref=e440]
+          - text: Brand name 10
+        - heading "Sustainability:" [level=4] [ref=e442]
+        - generic [ref=e444]:
+          - checkbox "Show only eco-friendly products" [ref=e445]
+          - text: Show only eco-friendly products
+      - generic [ref=e446]:
+        - text: 
+        - generic [ref=e447]:
+          - 'link "ECO Sheet Sander CO₂: A B C D E $58.48" [ref=e610] [cursor=pointer]':
+            - /url: "#/product/19"
+            - generic [ref=e611]: ECO
+            - generic [ref=e614]:
+              - heading "Sheet Sander" [level=5] [ref=e615]
+              - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e616]:
+                - text: "CO₂:"
+                - generic [ref=e617]: A
+                - generic [ref=e618]: B
+                - generic [ref=e619]: C
+                - generic [ref=e620]: D
+                - generic [ref=e621]: E
+            - generic [ref=e622]: $58.48
+          - 'link "ECO Belt Sander CO₂: A B C D E $73.59" [ref=e624] [cursor=pointer]':
+            - /url: "#/product/20"
+            - generic [ref=e625]: ECO
+            - generic [ref=e628]:
+              - heading "Belt Sander" [level=5] [ref=e629]
+              - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e630]:
+                - text: "CO₂:"
+                - generic [ref=e631]: A
+                - generic [ref=e632]: B
+                - generic [ref=e633]: C
+                - generic [ref=e634]: D
+                - generic [ref=e635]: E
+            - generic [ref=e636]: $73.59
+          - 'link "ECO Circular Saw CO₂: A B C D E $80.19" [ref=e638] [cursor=pointer]':
+            - /url: "#/product/21"
+            - generic [ref=e639]: ECO
+            - generic [ref=e642]:
+              - heading "Circular Saw" [level=5] [ref=e643]
+              - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e644]:
+                - text: "CO₂:"
+                - generic [ref=e645]: A
+                - generic [ref=e646]: B
+                - generic [ref=e647]: C
+                - generic [ref=e648]: D
+                - generic [ref=e649]: E
+            - generic [ref=e650]: $80.19
+          - 'link "ECO Random Orbit Sander CO₂: A B C D E $100.79" [ref=e652] [cursor=pointer]':
+            - /url: "#/product/22"
+            - generic [ref=e653]: ECO
+            - generic [ref=e656]:
+              - heading "Random Orbit Sander" [level=5] [ref=e657]
+              - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e658]:
+                - text: "CO₂:"
+                - generic [ref=e659]: A
+                - generic [ref=e660]: B
+                - generic [ref=e661]: C
+                - generic [ref=e662]: D
+                - generic [ref=e663]: E
+            - generic [ref=e664]: $100.79
+          - 'link "Cordless Drill 20V CO₂: A B C D E $125.23" [ref=e666] [cursor=pointer]':
+            - /url: "#/product/23"
+            - generic [ref=e669]:
+              - heading "Cordless Drill 20V" [level=5] [ref=e670]
+              - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e671]:
+                - text: "CO₂:"
+                - generic [ref=e672]: A
+                - generic [ref=e673]: B
+                - generic [ref=e674]: C
+                - generic [ref=e675]: D
+                - generic [ref=e676]: E
+            - generic [ref=e677]: $125.23
+          - 'link "Cordless Drill 24V CO₂: A B C D E $66.54" [ref=e679] [cursor=pointer]':
+            - /url: "#/product/24"
+            - generic [ref=e682]:
+              - heading "Cordless Drill 24V" [level=5] [ref=e683]
+              - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e684]:
+                - text: "CO₂:"
+                - generic [ref=e685]: A
+                - generic [ref=e686]: B
+                - generic [ref=e687]: C
+                - generic [ref=e688]: D
+                - generic [ref=e689]: E
+            - generic [ref=e690]: $66.54
+          - 'link "Cordless Drill 18V CO₂: A B C D E $119.24" [ref=e692] [cursor=pointer]':
+            - /url: "#/product/25"
+            - generic [ref=e695]:
+              - heading "Cordless Drill 18V" [level=5] [ref=e696]
+              - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e697]:
+                - text: "CO₂:"
+                - generic [ref=e698]: A
+                - generic [ref=e699]: B
+                - generic [ref=e700]: C
+                - generic [ref=e701]: D
+                - generic [ref=e702]: E
+            - generic [ref=e703]: $119.24
+          - 'link "Cordless Drill 12V CO₂: A B C D E $46.5" [ref=e705] [cursor=pointer]':
+            - /url: "#/product/26"
+            - generic [ref=e708]:
+              - heading "Cordless Drill 12V" [level=5] [ref=e709]
+              - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e710]:
+                - text: "CO₂:"
+                - generic [ref=e711]: A
+                - generic [ref=e712]: B
+                - generic [ref=e713]: C
+                - generic [ref=e714]: D
+                - generic [ref=e715]: E
+            - generic [ref=e716]: $46.5
+        - generic:
+          - generic:
+            - generic:
+              - navigation "Pagination"
+  - contentinfo [ref=e75]:
+    - generic [ref=e77]:
+      - generic [ref=e78]: Learn & Explore
+      - generic [ref=e79]:
+        - link "Learn Test Automation Hands-on courses for Playwright, Robot Framework, APIs and more" [ref=e81] [cursor=pointer]:
+          - /url: https://onlinecourses.testsmith.io
+          - generic [ref=e84]:
+            - generic [ref=e85]: Learn Test Automation
+            - text: Hands-on courses for Playwright, Robot Framework, APIs and more
+        - link "API Spector Open-source API testing, mocking and contract testing" [ref=e87] [cursor=pointer]:
+          - /url: https://api-spector.dev
+          - generic [ref=e90]:
+            - generic [ref=e91]: API Spector
+            - text: Open-source API testing, mocking and contract testing
+        - link "GitHub Source code, issues and contributions" [ref=e93] [cursor=pointer]:
+          - /url: https://github.com/testsmith-io/practice-software-testing
+          - generic [ref=e96]:
+            - generic [ref=e97]: GitHub
+            - text: Source code, issues and contributions
+    - paragraph [ref=e99]:
+      - text: This is a DEMO application, used for software testing training purpose. | Banner photo by
+      - link "Barn Images" [ref=e100] [cursor=pointer]:
+        - /url: https://unsplash.com/@barnimages
+      - text: "on"
+      - link "Unsplash" [ref=e101] [cursor=pointer]:
+        - /url: https://unsplash.com/photos/t5YUoHW6zRo
+      - text: .
+  - button "Open chat" [ref=e103] [cursor=pointer]
