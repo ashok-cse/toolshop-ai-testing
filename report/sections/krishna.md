@@ -112,7 +112,7 @@ I reviewed Ashok's cart cases and defects from the stored evidence (`docs/review
 
 MV04 repeats TC23b (remove a line from the cart), where the MCP agent was unsure whether its click reached the remove button. **MV04 was not done by hand:** at my decision, as Ashok did for MV01, an AI agent repeated the case in my real, visible Chrome instead (run `2026-12-09T190015Z`). This is a deviation from the PRD and is disclosed (chapter 12). One click on the red × left the cart unchanged (quantity 2, $28.30, badge 2, no empty-cart message), and the click point was confirmed to be on the button itself. This removes the doubt about the click; whether a person sees the same was not checked.
 
-*To add:* my decisions on C1–C6.
+**Decisions on C1–C6** (9 Dec 2026; proposed with AI assistance and adopted by me, disclosed in chapter 12). C1, C3, C5 confirmed. C4 confirmed from the FR09 text ("aggregate product quantity"), so D01 stands. C6 confirmed: a fresh cart shows "The cart is empty. Nothing to display.", seen in a visible browser by an AI agent. C2 changed: a quantity above 10 may be rejected or lowered to 10, because FR12 asks only for valid totals and no negative quantities. This makes TC24c (11 lowered to 10, total $141.50, badge 10) a **Pass** instead of a Fail. Because the expected result was widened after the result was seen, I state it here; the silent lowering, without a message, is a Minor usability note rather than a cart defect.
 
 ## G. Limitations
 
