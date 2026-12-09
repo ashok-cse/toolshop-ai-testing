@@ -48,5 +48,6 @@ For an interactive, supervised MCP session, open this folder in Claude Code and 
 | `evidence/{run-id}/{case-id}/` | Transcripts and screenshots |
 | `results/runs/` | One record per attempt, including failures |
 | `results/manual/` | Manual verification records |
+| `results/reviews/` | Review records; add one with `npm run review` |
 
 Failed attempts are never deleted or retried automatically. Every automated verdict still needs a human reviewer. Contribution rules are in [CONTRIBUTING.md](CONTRIBUTING.md).

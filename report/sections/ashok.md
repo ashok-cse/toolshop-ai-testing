@@ -104,6 +104,8 @@ Each tool ran three times, with the tool order rotated each round (`results/comp
 | Cost per run | None | None | $0.23–$0.28 |
 | Steps | Fixed | Fixed | 14–18 browser calls |
 
+Both tools chose Combination Pliers: the comparison script picks the first in-stock, non-rental product from the API, while the cart cases pick the first product not labelled "Out of stock" on the listing. The two rules gave the same product in every run.
+
 The timings cover different spans and come from three runs each, so they only describe these runs. They show that the scripts replay the fixed check quickly and identically every time. The agent is slower and varies its steps, but it also reports problems outside the case's checks. Those extra reports still need human confirmation.
 
 *Setup and authoring effort: to be added by Ashok.*

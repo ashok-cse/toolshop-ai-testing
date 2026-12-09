@@ -22,7 +22,8 @@
     "test:selenium": "node --test --test-concurrency=1 selenium/comparison.test.mjs",
     "report:summary": "node scripts/summary.mjs",
     "typecheck": "tsc --noEmit",
-    "prepare": "git config core.hooksPath .githooks"
+    "prepare": "git config core.hooksPath .githooks",
+    "review": "node scripts/review.mjs"
   },
   "allowScripts": {
     "cypress": true
