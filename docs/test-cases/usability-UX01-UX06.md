@@ -50,9 +50,10 @@ Source: run `2026-12-08T215321Z_mcp_nocommit`, folder `TC19/` (snapshots `page-*
 | UX05 | P | Quantity "minus" button has an empty name; quantity field has no name | Moderate | `page-2026-12-08T21-53-49-672Z.yml` |
 | UX05 | C | Remove button has no name; its column header reads "Total", the same as the line-total column; one header is empty | Moderate | last `page-*.yml` in the folder (cart) |
 | UX05 | C | Header cart link is named "cart" with the count only as a number | Minor | same |
+| UX05 | Header | Logo is a broken image on every page (console: 404 for `/broken.png`) | Moderate | every cart screenshot, e.g. `evidence/2026-12-08T215321Z_mcp_nocommit/TC20/TC20b.png`; `console-*.log` |
 | UX06 | L | Not observed yet. An earlier run found an empty listing after 3 s (see TC13–TC18 OPEN step), so check whether a loading indicator is shown | — | — |
 
-Related, not usability: every cart line total reads `$00.00` (D02); the value also has a malformed leading zero. The console logs a 404 for `/broken.png` on every page load (`console-*.log`); note it, and look for a broken image during the run.
+Related, not usability: every cart line total reads `$00.00` (D02); the value also has a malformed leading zero.
 
 ## Execution plan
 
