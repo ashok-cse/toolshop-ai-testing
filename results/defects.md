@@ -65,3 +65,33 @@ Environment as above; MCP runs on `claude-opus-5-5` and `claude-sonnet-5-5`, 9 D
 **D11.** Steps: tick "Show only eco-friendly products". Expected: only products marked ECO. Actual: the listing is unchanged; with the box ticked, page 3 lists the four Cordless Drills, none with an ECO badge. The API matches: `GET /products?is_eco_friendly=1` returned all 26 products on 9 Dec although 19 are flagged eco-friendly. Not covered by TC13–TC18 (a stated gap); found by UX03. Evidence: `evidence/2026-12-09T174518Z_mcp_1438621-dirty/UX03/UX03-4.png`.
 
 Usability issues of Minor severity (spelling, unnamed controls, missing loading indicator) stay in `docs/test-cases/usability-UX01-UX06.md` and are not listed here.
+
+# Search and product-details defects (Karthik, TC01–TC12, CMP01)
+
+**Proposed; numbers to be agreed with Ashok in review.** These were SD01–SD06 in the draft `results/defects-search-details.md` (merged in #15), now numbered after D11. State of all: **New**. Each needs a reviewer (Dereck) and a human reproduction before it is marked Reproduced.
+Environment as above. MCP runs: TC01–TC12 on `claude-opus-5-5` (`2026-12-09T175520Z_mcp_82d5362`); TC09 rerun on `claude-sonnet-5-5`. Severity follows the same reading as D07–D11: wrong results the user asked for = Medium, cosmetic or unclear = Low. Requirement IDs are local labels (SE*, PD*) except FR03; see the traceability note in the case files.
+
+| ID | Title | Cases (run) | Severity | Seen |
+|---|---|---|---|---|
+| D12 | Searching "hammer" misses Sledgehammer, while "ham" finds it | TC03b (2026-12-09T175520Z_mcp_82d5362); TC03a for contrast | Medium | 1 child; also in design checks and the API search |
+| D13 | A multi-word search lists products matching any one word ("Thor Hammer" → 6 hammers) | TC01, TC02 (2026-12-09T175520Z_mcp_82d5362); CMP01 in Cypress (2026-12-09T181112Z_cypress_4c66f26-dirty) and Selenium (2026-12-09T181148Z_selenium_4c66f26-dirty), both Fail | Low until S1 is confirmed | 2 children, 3 tools |
+| D14 | Searching "%" does nothing: no caption, no message, unfiltered listing | TC05b (2026-12-09T175520Z_mcp_82d5362) | Low | 1 |
+| D15 | Submitting an empty search after a search keeps the old results | TC06b (2026-12-09T175520Z_mcp_82d5362) | Low | 1 |
+| D16 | An unknown product ID shows an empty page with no "not found" message | TC07b (2026-12-09T175520Z_mcp_82d5362) | Low | 1 |
+| D17 | The "+" and "−" quantity buttons do not change the quantity | TC08a, TC08b (2026-12-09T175520Z_mcp_82d5362) | Medium | 2 children; also in design checks |
+
+## Details
+
+**D12.** Steps: on `#/`, type `hammer` in the search field, click the search button (labelled "Serch"), wait 3 s. Expected (TC03b, SE1, S1): the 7 catalogue products whose name contains "hammer", Sledgehammer included. Actual: "6 products found for 'hammer'"; Sledgehammer is missing. Searching `ham` lists all 7 (TC03a), so the product is searchable. While designing the cases, the API's `/products/search?q=hammer` also returned 6, so the cause is probably server-side; not established. Evidence: `evidence/2026-12-09T175520Z_mcp_82d5362/TC03/TC03b.png`.
+
+**D13.** Steps: search `Thor Hammer` (TC01) or `thor hammer` (TC02). Expected (S1: the name contains the whole term): Thor Hammer only. Actual: 6 products: Thor Hammer first, then Hammer, Claw Hammer with Fiberglass Handle, Court Hammer, Claw Hammer with Shock Reduction Grip, Claw Hammer. CMP01 gives the same 6 in Cypress and Selenium. **A defect only if the team confirms S1**; if a multi-word search may match any word, this is expected behaviour, but D12 still stands, since "hammer" then still misses Sledgehammer. Evidence: `evidence/2026-12-09T175520Z_mcp_82d5362/TC01/TC01.png`; CMP01 `error.txt` and screenshots in the Cypress and Selenium run folders.
+
+**D14.** Steps: search `%`. Expected (TC05b, SE1, SE3): caption "Searched for: %" and a "no products found" message (no catalogue name contains "%"). Actual: the field shows `%`, but there is no caption and no message, and the unfiltered first page (pages 1–3) stays listed. Whether a request was sent is unknown; the agent could not read network or console. While designing, `<b>x</b>` behaved the same. Evidence: `evidence/2026-12-09T175520Z_mcp_82d5362/TC05/TC05b.png`.
+
+**D15.** Steps: search `Pliers` (4 results); clear the field; click the search button; wait 3 s. Expected (TC06b, SE4): the unfiltered listing, no caption. Actual: "Searched for: Pliers" and the same 4 results stay. The reset button ("X") does restore the listing (TC06a), so there is a workaround. Evidence: `evidence/2026-12-09T175520Z_mcp_82d5362/TC06/TC06b.png`.
+
+**D16.** Steps: open `#/product/999999` directly. Expected (TC07b, assumption D5): a visible "not found" message. Actual: no product data (correct), only the header, an empty "Reltded products" section and the footer; nothing tells the user the product does not exist. The console error count rose from 4 to 8 (messages not read). Evidence: `evidence/2026-12-09T175520Z_mcp_82d5362/TC07/TC07b.png`.
+
+**D17.** Steps: open Combination Pliers; click "+" once (TC08a), or type 3, press Tab, and click "−" once (TC08b). Expected (PD2, D2): 2 in both. Actual: the quantity stays 1 and 3. Typing a quantity works (TC09, TC12), so there is a workaround. Also seen with a scripted click while designing the cases. Evidence: `evidence/2026-12-09T175520Z_mcp_82d5362/TC08/TC08a.png`, `TC08b.png`.
+
+Seen in the same runs and not listed here: "Reltded products", the "Serch" button and "Add to favourites" covering part of "Add to cart" (usability, see UX01–UX06); the cart line total `$00.00` in TC12 (D02); "Home" linking to `#/contact` (noted above); the Slip Joint Pliers card without an image on the listing while its details page has one (to check by hand).
