@@ -1,0 +1,1 @@
+Use the Playwright MCP browser tools to open https://with-bugs.practicesoftwaretesting.com/, take a snapshot, and report the page title and the names of the first three products exactly as shown. Then take a screenshot named mcp-check.png. Do not do anything else.
