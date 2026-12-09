@@ -17,7 +17,7 @@ Target: at least 25 pages without cover and references (`docs/submission-checkli
 | 7 | Review and corrections of AI output | Ashok B and D; Krishna's review notes; Kartik's review of TC13–TC18 (oracle finding) | Drafts to merge |
 | 8 | Prompt refinement (P02) and execution prompts (P03) | Ashok D; Krishna D | Rubric scored (AI-proposed scores adopted by Ashok; disclose) |
 | 9 | Tool comparison CMP01–CMP04 | Ashok E (CMP04), Krishna E (CMP03), Kartik (CMP01); Dereck (CMP02, `docs/comparison-CMP02.md`) | CMP02 report text missing |
-| 10 | Manual verification MV01–MV04 and usability summary | `results/manual/`; `report/sections/shared.md` | Usability summary drafted; MV01 replaced by an AI-driven run (deviation, disclosed); MV02–MV04 not done by hand |
+| 10 | Manual verification MV01–MV04 and usability summary | `results/manual/`; `report/sections/shared.md` | Usability summary drafted; MV01 and MV04 replaced by AI-driven runs (deviation, disclosed); MV02 and MV03 not done by hand |
 | 11 | Limitations and threats to validity | Ashok F, Krishna G; shared, changing data | Drafts to merge |
 | 12 | AI assistance disclosure (PRD 9.1) | `report/sections/shared.md` | Draft (Krishna) |
 | 13 | Contribution statement | `report/sections/shared.md`; each member writes their own row | Krishna's row drafted |
@@ -42,6 +42,6 @@ Segments exist for Ashok, Kartik and Krishna (`presentation/*-segment.md`); Dere
 ## Open before assembly
 
 - PRD chapter structure and requirement IDs (all filter, sort, usability and search IDs are `pending`).
-- Reviewer verdicts: 152 of 160 records await human review (the other 8 are superseded).
-- MV01–MV04.
+- Reviewer verdicts: 155 of 163 records await human review (the other 8 are superseded).
+- MV02 and MV03 (MV01 and MV04 replaced by AI-driven runs, disclosed).
 - Rerun of TC13, TC14b and TC18: done (run `2026-12-09T190822Z_mcp_5bcc737`) after the Hand Tools category returned.
