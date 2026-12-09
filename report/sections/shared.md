@@ -59,7 +59,7 @@ Six inspection checks (UX01–UX06) were run by the agent on 9 Dec; all six fail
 
 The empty-search state is handled well ("0 products found for 'zzqx'").
 
-The check titles are our proposal and their PRD IDs are pending. *To add:* at least one issue confirmed by hand, and the MV01–MV04 results (`results/manual/`).
+The check titles are our proposal and their PRD IDs are pending. UX02 was repeated in a real, visible browser by an AI agent instead of by hand (a deviation, see chapter 12); both of its findings reproduced. *To add:* the MV02 and MV03 results (`results/manual/`); MV01 and MV04 were replaced by AI-driven runs (chapter 12).
 
 ## 12. Use of AI assistance (PRD 9.1)
 
@@ -71,6 +71,7 @@ AI assistance was used throughout and is disclosed here in one place. Every use 
 | Drafting test cases (P01/P02 for search, details and cart; drafts of TC13–TC18 and UX01–UX06) | Claude | Peer review by another member, recorded in `docs/reviews/` and in each case file's corrections section |
 | Writing scripts: runner, recorder, summary, comparison scripts, expected-set generator | Claude Code | Read and reviewed before running; changes merged only through reviewed pull requests |
 | Drafting documents: case files, review notes, report sections, this chapter | Claude Code | Edited and checked against the evidence by the member who owns the section |
+| **Deviation:** checks the PRD asks to be done by hand. MV01 (TC08a, Ashok), MV04 (TC23b, Krishna Kumar) and the usability confirmation (UX02, Krishna Kumar) were run by an AI agent driving the member's real, visible Chrome | Claude in Chrome | The member's own decision; each is recorded as a separate run, kept apart from the manual sheets, and not counted as manual verification |
 
 What AI was not trusted with: expected results were never taken from the agent's own reading of the site; verdicts are not final until a person has reviewed them; defects are recorded as New until reproduced by hand.
 
@@ -82,7 +83,7 @@ Each member writes their own row; the responsibilities are those agreed in `docs
 
 | Member | Contribution |
 |---|---|
-| Krishna Kumar | Filter and sort cases TC13–TC18 (two drafts, three MCP runs) and the expected-set generator; usability checks UX01–UX06 and their MCP run; CMP03 in Cypress and Selenium; the P03 execution prompts for filter/sort and usability, and the runner changes to execute them (model choice included); review of the cart cases TC19–TC24; defects D07–D11; report assembly plan, shared chapters 1, 12, 13 and own sections; presentation segment 7:30–10:00; MV04 *(to do)* |
+| Krishna Kumar | Filter and sort cases TC13–TC18 (two drafts, three MCP runs) and the expected-set generator; usability checks UX01–UX06 and their MCP run; CMP03 in Cypress and Selenium; the P03 execution prompts for filter/sort and usability, and the runner changes to execute them (model choice included); review of the cart cases TC19–TC24; defects D07–D11; report assembly plan, shared chapters 1, 12, 13 and own sections; presentation segment 7:30–10:00; MV04 and the usability confirmation replaced by AI-driven visible-browser runs (deviation, disclosed) |
 | Ashok Kumar Meena | Environment and MCP setup (pinned Playwright MCP, host guard, the MCP case runner and result recorder); cart cases TC19–TC24 (AI draft, six review corrections, runs, defects D01–D06); P02 prompt-refinement experiment; CMP04 in Cypress and Selenium and its three-round comparison; setup guide and environment template for all members; review-record tool; review of Dereck's CMP02; README, team responsibilities and submission checklist; report sections and presentation segment 0:00–2:30; MV01 replaced by an AI-driven visible-browser run (deviation, disclosed) |
 | Kartik | *(to be written by Kartik)* |
 | Fourth member | *(to be written by the member)* |
