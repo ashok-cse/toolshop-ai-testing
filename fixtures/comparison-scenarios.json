@@ -4,6 +4,12 @@
     "width": 1280,
     "height": 900
   },
+  "CMP03": {
+    "case": "TC16",
+    "requirements": [],
+    "author": "Krishna Kumar",
+    "expected": "After choosing 'Price (Low - High)' on the home page, the first page of products is in non-decreasing price order and starts with the first product of GET /products?sort=price,asc."
+  },
   "CMP04": {
     "case": "TC19",
     "requirements": [

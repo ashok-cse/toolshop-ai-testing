@@ -21,8 +21,9 @@ export default defineConfig({
     defaultCommandTimeout: 15_000,
     expose: { api: targets.api },
     setupNodeEvents(on) {
-      let testData: unknown = null;
-      on('task', { testData(d) { testData = d; return null; } });
+      // Keyed by scenario ID ({ CMP04: {...} }), so one scenario's data is not recorded under another.
+      const testData: Record<string, unknown> = {};
+      on('task', { testData(d: Record<string, unknown>) { Object.assign(testData, d); return null; } });
       on('after:spec', (_spec, results) => {
         for (const t of results?.tests ?? []) {
           const id = t.title.at(-1)!.split(' ')[0];
@@ -44,7 +45,7 @@ export default defineConfig({
             run_id: runId, case_id: id, requirement_ids: s.requirements, testing_area: 'Functional UI (comparison)',
             execution_mode: 'scripted', tool: `cypress ${CYPRESS_VERSION}`, target: targets.ui,
             started_at: results.stats.startedAt, ended_at: results.stats.endedAt, duration_ms: t.duration,
-            test_data: testData, expected_result: s.expected,
+            test_data: testData[id] ?? null, expected_result: s.expected,
             actual_result: error ? error.slice(0, 1500) : 'All assertions held.',
             status: t.state === 'pending' || t.state === 'skipped' ? 'Blocked' : verdict(t.state === 'passed', error),
             evidence_paths: evidence, notes: `Reuses ${s.case}. Start/end times are for the whole spec; duration_ms is this test.`,
