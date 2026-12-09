@@ -3,7 +3,7 @@
 Author: Karthik. Reviewer: Dereck (**review pending**).
 Designed from the live site on 9 December 2026 (guest, headless Chrome, 1280×900). What was seen while designing is listed at the end as design notes, not as results.
 
-**OPEN before review:** the PRD's search requirement IDs are not in this repository. The cases cite working requirements SE1–SE4 below; replace them with the PRD IDs once confirmed.
+**OPEN before merge:** the PRD's search requirement IDs are not confirmed yet. The cases cite working requirements SE1–SE4 below until they are; they are not guessed.
 
 ## Shared rules
 

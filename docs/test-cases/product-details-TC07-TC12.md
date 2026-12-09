@@ -3,7 +3,7 @@
 Author: Karthik. Reviewer: Dereck (**review pending**).
 Designed from the live site on 9 December 2026 (guest, headless Chrome, 1280×900). What was seen while designing is listed at the end as design notes, not as results.
 
-**OPEN before review:** the PRD's product-details requirement IDs are not in this repository. The cases cite working requirements PD1–PD6 below; replace them with the PRD IDs (e.g. FR0x) once confirmed.
+**OPEN before merge:** only PD1 has a confirmed PRD ID (FR03, as used by CMP02). PD2–PD6 are working requirements until their PRD IDs are confirmed; they are not guessed.
 
 ## Shared rules
 
@@ -11,7 +11,7 @@ Working requirements (map to PRD IDs):
 
 | ID | Working requirement | PRD ID |
 |---|---|---|
-| PD1 | A product's details page shows the same name and price as its listing card, plus a description and an image. | ? |
+| PD1 | A product's details page shows the same name and price as its listing card, plus a description and an image. | FR03 |
 | PD2 | The quantity can be changed with the plus/minus buttons, one step per click, never below 1. | ? |
 | PD3 | A typed quantity outside the valid range is not kept. | ? |
 | PD4 | An out-of-stock product cannot be added to the cart and says so. | ? |
@@ -63,8 +63,8 @@ Start each child with OPEN. A child fails if any listed check is false; report e
 
 | ID | Req. | Steps | Expected | Technique |
 |---|---|---|---|---|
-| TC07a | PD1 | DETAILS(P1) | E1, E2, E3, E4 | Positive; listing → details agreement (reused by CMP02) |
-| TC07b | PD1 | Go to `/#/product/999999` directly | E13 | Negative; invalid ID |
+| TC07a | FR03 | DETAILS(P1) | E1, E2, E3, E4 | Positive; listing → details agreement (reused by CMP02) |
+| TC07b | FR03 | Go to `/#/product/999999` directly | E13 | Negative; invalid ID |
 | TC08a | PD2 | DETAILS(P1); PLUS | E5: 2 | Valid step up |
 | TC08b | PD2 | DETAILS(P1); TYPE(3); MINUS | E5: 2 | Valid step down |
 | TC08c | PD2 | DETAILS(P1); MINUS | E5: 1 | Lower boundary 1 (D2) |
@@ -101,10 +101,7 @@ Run `2026-12-09T175520Z_mcp_82d5362`, 9 Dec 2026, operator Karthik, model `claud
 | TC08a | Fail | E5 | "+" clicked once: quantity stayed 1 (expected 2) | Agrees (record) |
 | TC08b | Fail | E5 | Typed 3, "−" clicked once: quantity stayed 3 (expected 2) | Agrees (record) |
 | TC08c | Pass | – | "−" at 1: stayed 1 | Weak pass: "−" does nothing at all (TC08b), so this does not show that the minimum is enforced |
-| TC09a | Pass | – | Typed 0 → 1 | Agrees (record) |
-| TC09b | Pass | – | Typed -1 → 1 | Agrees (record) |
-| TC09c | Pass | – | Typed 99 → kept | Agrees (record) |
-| TC09d | Pass | – | Typed 100 → 99 | Agrees (record) |
+| TC09a–d | (superseded) | – | First run used draft 1's lenient E6 (a message alone could pass); see the rerun below | Kept as recorded |
 | TC10 | Pass | – | Long Nose Pliers: "Out of stock" shown; Add to cart, quantity, + and − all disabled | Agrees (record) |
 | TC11a | Pass | – | First related card "Pliers" opened `#/product/2`, same category | Agrees (record) |
 | TC11b | Pass | – | Last related card "Slip Joint Pliers" opened `#/product/5`, same category | Agrees (record) |
@@ -114,3 +111,15 @@ Notes for the reviewer:
 - E4 cannot be read through the accessibility snapshot. For the next draft, reword it as "the product photo is visible in the screenshot", or let the reviewer decide it from the screenshot.
 - TC08c should be rerun once "+" and "−" work, or replaced by typing 2 and then clicking "−" twice.
 - Seen in the run outside the checks: "Reltded products" (TC07–TC11), "Add to favourites" covering part of "Add to cart" (TC07a.png), "Home" links to `#/contact` (known, see `results/defects.md`), and 4 console errors on every page load (not inspected; the agent was not allowed to read the console).
+
+### TC09 rerun after review (stricter E6, new E16)
+
+Run `2026-12-09T181351Z_mcp_590fcef`, 9 Dec 2026, operator Karthik, model `claude-sonnet-5-5` (the runner's new default), same Playwright and browser settings. Records: `results/runs/2026-12-09T181351Z_mcp_590fcef.jsonl`.
+
+| Child | Verdict | What was seen | First check of the evidence |
+|---|---|---|---|
+| TC09a | Pass | Typed 0 → field 1 (Q=1); after Add to cart the badge showed 1 | Agrees (record) |
+| TC09b | Pass | Typed -1 → field 1 (Q=1); badge 1 | Agrees (record) |
+| TC09c | Pass | Typed 99 → kept | Agrees (record) |
+| TC09d | Pass | Typed 100 → field 99 (Q=99); badge 99 | TC09d.png shows 99 in the field; the badge is partly covered by the "Oeps, something went wrong." alert (cart defect D06), so its value comes from the snapshot |
+
