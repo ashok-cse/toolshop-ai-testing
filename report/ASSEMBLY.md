@@ -2,7 +2,7 @@
 
 Working plan for putting the final report and slides together. Krishna assembles (`docs/team-responsibilities.md`); each member writes the sections for their own work. **The chapter list below is a proposal; align it with the PRD's required report structure before writing more.**
 
-Target: at least 25 pages without cover and references (`docs/submission-checklist.md`). At about 400–450 words per page with tables and figures, that is roughly 9,000–11,000 words. Drafts so far: about 7,300 words (Ashok 1,740, Kartik 2,140, Krishna 1,870, shared chapters 1,550), status 9 Dec 2026 evening; Dereck's section is still missing.
+Target: at least 25 pages without cover and references (`docs/submission-checklist.md`). At about 400–450 words per page with tables and figures, that is roughly 9,000–11,000 words. The earlier estimate was about 7,300 words before Dereck's draft was added. His CMP02/method/strategy/risk text is now in `report/sections/dereck.md`; the API results section remains open. Recount after chapter assembly rather than treating draft word counts as final pages.
 
 ## Proposed chapters
 
@@ -10,17 +10,17 @@ Target: at least 25 pages without cover and references (`docs/submission-checkli
 |---|---|---|---|
 | 1 | Introduction: goal, system under test, scope and exclusions | README, PRD; `report/sections/shared.md` | Draft (Krishna) |
 | 2 | Environment and MCP setup | `report/sections/ashok.md` A; `results/environment/*.md` | Draft (Ashok); add Windows notes (Node PATH, Cypress download) |
-| 3 | Method: AI-assisted design, review, supervised execution, evidence and records | Ashok A–B, Krishna D; `lib/recorder.mjs` schema | Drafts to merge |
+| 3 | Method: AI-assisted design, review, supervised execution, evidence and records | Ashok A–B, Krishna D, Dereck A; `lib/recorder.mjs` schema | Drafts to merge |
 | 4 | Requirements and test design, per module | Search/details (Kartik), filter/sort and usability (Krishna A, C), cart (Ashok B), API (Dereck) | API section missing |
 | 5 | Execution results, per module | Krishna B, C; Ashok C; Kartik; `results/SUMMARY.md` | API section missing |
 | 6 | Defects D01–D18 | `results/defects.md`; `report/sections/shared.md` | Summary drafted (Krishna) |
 | 7 | Review and corrections of AI output | Ashok B and D; Krishna's review notes; Kartik's review of TC13–TC18 (oracle finding) | Drafts to merge |
-| 8 | Prompt refinement (P02) and execution prompts (P03) | Ashok D; Krishna D | Rubric scored (AI-proposed scores adopted by Ashok; disclose) |
-| 9 | Tool comparison CMP01–CMP04 | Ashok E (CMP04), Krishna E (CMP03), Kartik (CMP01); Dereck (CMP02, `docs/comparison-CMP02.md`) | CMP02 report text missing |
+| 8 | Prompt refinement (P02), execution prompts (P03), failure analysis (P04) | Ashok D; Krishna D; `prompts/P04-failure-analysis.md` (Dereck) | Rubric scored (AI-proposed scores adopted by Ashok; disclose); P04 draft prepared, with no execution/refinement result claimed |
+| 9 | Tool comparison CMP01–CMP04 | Ashok E (CMP04), Krishna E (CMP03), Kartik (CMP01); `report/sections/dereck.md` B (CMP02) | All four write-ups drafted; API execution remains open |
 | 10 | Manual verification MV01–MV04 and usability summary | `results/manual/`; `report/sections/shared.md` | Usability summary drafted; MV01 replaced by an AI-driven run (deviation, disclosed); MV02–MV04 not done by hand |
-| 11 | Limitations and threats to validity | Ashok F, Krishna G; shared, changing data | Drafts to merge |
+| 11 | Limitations and threats to validity | Ashok F, Krishna G; Dereck C; shared, changing data | Drafts to merge |
 | 12 | AI assistance disclosure (PRD 9.1) | `report/sections/shared.md` | Draft (Krishna) |
-| 13 | Contribution statement | `report/sections/shared.md`; each member writes their own row | Krishna's row drafted |
+| 13 | Contribution statement | `report/sections/shared.md`; each member writes their own row | Dereck's verified work and open scope recorded in his row; each member confirms their own contribution |
 
 ## Figures to include
 
@@ -37,7 +37,7 @@ Also: the architecture diagram from Ashok's segment (prompt → agent → MCP �
 
 ## Slides
 
-Segments exist for Ashok, Kartik and Krishna (`presentation/*-segment.md`); Dereck's 5:00–7:30 segment is still to come. Assemble into one deck once all four exist; keep each segment to its time.
+Segments now exist for all four members (`presentation/*-segment.md`), including Dereck's 5:00–7:30 draft. His API example remains pending execution. Assemble into one deck and keep each segment to its time.
 
 ## Open before assembly
 

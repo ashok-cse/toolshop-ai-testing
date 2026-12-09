@@ -116,16 +116,18 @@ Ownership, peer reviews, manual verification pairs and presentation slots are in
 | Phase | State on 9 Dec 2026 |
 |---|---|
 | Setup and MCP check | Done for Ashok, Kartik, Krishna Kumar; Dereck open |
-| Case design and review | Cart, search/details, filter/sort, usability done; API in progress |
+| Case design and review | Cart, search/details, filter/sort, usability done; Dereck's API case file, runner and results are still open |
 | MCP execution | 24 UI cases and UX01–UX06 run at least once |
 | Comparison | CMP01–CMP04 in Cypress and Selenium (CMP02 merged last, PR #37) |
-| Human review of verdicts | Review tool in place (`npm run review`); no review records yet |
-| Manual verification | MV01, MV03, MV04 sheets prepared; MV02 open; none done by hand yet |
+| Human review of verdicts | Review tool in place (`npm run review`); labelled AI-assisted review records exist; human verdict review remains pending |
+| Manual verification | MV01's AI substitution is disclosed as a deviation; MV02 remains open; MV03/MV04 supporting AI runs remain separate from unfinished hand checks |
 | Report and slides | Drafts per member; assembly by Krishna Kumar |
 
 ## 11. Risks
 
-Dereck owns the test strategy and the risk analysis; this list only names the risks that shaped the plan, for him to merge.
+Dereck owns the test strategy and the risk analysis. His method and extended risk
+contribution is drafted in [report/sections/dereck.md](../report/sections/dereck.md),
+sections A and C. The source PRD alignment and API execution scope remain open.
 
 | Risk | Effect | Mitigation |
 |---|---|---|
