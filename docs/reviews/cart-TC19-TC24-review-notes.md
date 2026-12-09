@@ -1,0 +1,62 @@
+# Review notes: cart cases TC19–TC24 and defects D01–D06
+
+Reviewer: Krishna Kumar. **Status: draft. The decisions below are not made yet.**
+These notes check the recorded evidence against the claims in `docs/test-cases/cart-TC19-TC24.md`, `results/runs/` and `results/defects.md`. They were prepared with AI assistance (disclose under PRD 9.1). Each box is ticked only by the reviewer, after looking at the evidence.
+Nothing was rerun against the website for these notes; they are based only on the stored evidence.
+
+## 1. Assumptions C1–C6
+
+| ID | What the evidence shows | Suggested decision | Decision (Krishna) |
+|---|---|---|---|
+| C1 | In every cart screenshot the badge equals the sum of the quantities (TC20a: 2, TC21b: 5, TC23a: 3). After SET(0) the badge disappeared (TC24a.png). | Confirm | [ ] confirm / [ ] change |
+| C2 | Not shown in any MCP evidence, but the site's own code (`main-*.js`, read 9 Dec) renders the cart field as `type="number" min="0" max="10"`. So 10 is the upper limit, and `min="0"` explains why 0 is accepted (D04). No value above 10 was tried. | Confirm; cite `min="0"` in D04. Check the product-page field in DevTools too | [ ] confirm / [ ] change |
+| C3 | Every cart total agrees with unit price × quantity (5 × 14.15 = 70.75; 2 × 14.15 + 12.01 = 40.31). Line totals do not (D02). | Confirm | [ ] confirm / [ ] change |
+| C4 | Not a property of the site; it is the requirement as the team reads FR09. D01 depends on it entirely. | Confirm only if the FR09 text says that quantities add up; otherwise D01 is not a defect | [ ] confirm / [ ] change |
+| C5 | Either outcome for 0 is accepted, which is reasonable. For -1 only "restore" is accepted; an error message without restoring would fail TC24b. | Confirm, or also accept "a visible error message" for -1 | [ ] confirm / [ ] change |
+| C6 | Never observed: removal never worked (D03), so no empty cart was reached after adding items. | Check by opening the cart link in a new guest session in a normal browser; if no message appears, decide whether E8 still applies | [ ] confirm / [ ] change |
+
+## 2. Test design comments
+
+1. **The upper invalid boundary is missing.** TC21c tests 10, but nothing tests 11. Boundary value analysis needs the value just outside the valid range. Suggest adding **TC24c: ADD(P1,3); CART; SET(11)**, expected "rejected" (E1, E2, E5, E6 for P1×3). Add it after C2 is settled.
+2. Non-numeric or decimal input (for example `2.5`) is not covered. It is optional; record it as a gap if it is left out.
+3. The case table calls the remove control a "red remove button", but its column header in the cart reads "Total", the same as the line-total column (see any cart screenshot). This could be added as a low-severity UI observation (D07?), or left out.
+4. The data rules differ: the comparison fixture uses the API ("stock > 0 and is_rental = 0"), while the cart cases use "not labelled Out of stock". Both chose Combination Pliers in every run, so this is not a problem now, but the report should mention it.
+
+## 3. Verdicts: evidence check
+
+| Child | Recorded verdict | Evidence agrees? | Note |
+|---|---|---|---|
+| TC19 | Pass | Yes (TC19.png, run 215321Z) | The pilot run 215220Z has no screenshots ("missing screenshots" in its notes); count only 215321Z |
+| TC20a | Fail | Yes: TC20a.png shows qty 2, total $28.30, badge 2 | Depends on C4 |
+| TC20b | Fail | Not checked visually (TC20b.png) | Depends on C4 |
+| TC21a–c | Fail (E4 only) | TC21b.png checked: qty 5, line $00.00, total $70.75, badge 5 | Fails only through D02; all other checks pass |
+| TC22 | Fail (E4 only) | Not checked visually | Same as TC21 |
+| TC23a | Fail | TC23a.png: both lines still present, total $40.31, badge 3. The P1 remove button is drawn darker (hover/focus state), which suggests that the click did reach the button | Reproduce by hand (see D03) |
+| TC23b | Fail | Not checked visually | |
+| TC24a | Fail | Yes: TC24a.png shows qty 0, total $0.00, cart icon gone, line still shown | |
+| TC24b | Fail | Not checked visually (TC24b.png) | |
+
+Before ticking "Every cart verdict reviewed by a person", open the screenshots that were not checked here.
+
+## 4. Defects
+
+| ID | Evidence consistent? | Comment | Reproduced by hand (Krishna) |
+|---|---|---|---|
+| D01 | Yes | Valid only if C4 is confirmed. The title says "replaces"; the text correctly says that the cause is not established | [ ] |
+| D02 | Yes, in every cart screenshot | The value is also badly formatted (`$00.00`, not `$0.00`); worth noting in the report | [ ] |
+| D03 | Yes | The hover state in TC23a.png and the scripted triage both point to a real defect, not a missed click | [ ] |
+| D04 | Yes | Severity High is reasonable: the item remains in the cart at $0.00 | [ ] |
+| D05 | No screenshot checked | Medium is reasonable | [ ] |
+| D06 | Snapshots only | Low is reasonable | [ ] |
+
+Record-keeping issues to fix before `npm run report:summary` is final:
+
+- In every run record in `results/runs/`, `defect_ids` is `[]`, including the failed children. The defect links exist only in `cart-TC19-TC24.md` and `defects.md`.
+- `reviewer` is `null` everywhere. Fill it in once the review is actually done. The run files are append-only records, so agree with Ashok whether to edit them or to add review records.
+
+## 5. Sign-off
+
+- [ ] All assumption decisions above made; `cart-TC19-TC24.md` updated to match
+- [ ] Screenshots that were not checked here opened and compared
+- [ ] Defects reproduced by hand in a normal browser, with date and browser noted
+- [ ] "Reviewer: Krishna Kumar (**review pending**)" changed to the date of the review
