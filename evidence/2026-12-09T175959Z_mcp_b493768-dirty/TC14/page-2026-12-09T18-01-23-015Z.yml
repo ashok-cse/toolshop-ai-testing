@@ -1,0 +1,239 @@
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - text: View the
+    - link "Documentation" [ref=e4] [cursor=pointer]:
+      - /url: https://testsmith-io.github.io/practice-software-testing/#/
+    - text: for this application.
+  - generic [ref=e5]:
+    - generic [ref=e7]:
+      - generic [ref=e8]: 🐛 Bug Hunting Mode - Find & Report Bugs!
+      - button "Bug Hunting Guide" [ref=e9] [cursor=pointer]
+    - navigation [ref=e10]:
+      - generic [ref=e11]:
+        - link "Practice Software Testing - Toolshop" [ref=e12] [cursor=pointer]:
+          - /url: /
+        - menubar "Main menu" [ref=e15]:
+          - menuitem [ref=e16]:
+            - link "Home" [ref=e17] [cursor=pointer]:
+              - /url: "#/contact"
+          - menuitem [ref=e18]:
+            - button "Categories" [ref=e19] [cursor=pointer]
+          - menuitem [ref=e20]:
+            - link "Contakt" [ref=e21] [cursor=pointer]:
+              - /url: "#/contact"
+          - menuitem [ref=e22]:
+            - link "Sign in" [ref=e23] [cursor=pointer]:
+              - /url: "#/auth/login"
+  - generic [ref=e25]:
+    - generic [ref=e26]:
+      - paragraph [ref=e27]
+      - separator [ref=e29]
+    - generic [ref=e30]:
+      - generic [ref=e31]:
+        - heading " Sorth" [level=4] [ref=e32]:
+          - generic [ref=e33]: 
+          - text: Sorth
+        - separator [ref=e34]
+        - combobox [ref=e37]:
+          - option [selected]
+          - option "Name (A - Z)"
+          - option "Name (Z - A)"
+          - option "Price (High - Low)"
+          - option "Price (Low - High)"
+          - option "CO₂ Rating (Best First)"
+          - option "CO₂ Rating (Worst First)"
+        - heading " Price Range" [level=4] [ref=e38]:
+          - generic [ref=e39]: 
+          - text: Price Range
+        - separator [ref=e40]
+        - generic "ngx-slider" [ref=e42]:
+          - slider "ngx-slider" [ref=e47] [cursor=pointer]
+          - slider "ngx-slider-max" [ref=e48] [cursor=pointer]
+          - generic [ref=e49]: "0"
+          - generic [ref=e50]: "200"
+          - generic [ref=e51]: "1"
+          - generic [ref=e52]: "100"
+        - heading "Search" [level=4] [ref=e54]
+        - separator [ref=e56]
+        - generic [ref=e58]:
+          - textbox [ref=e59]
+          - button "X" [ref=e60] [cursor=pointer]
+          - button "Serch" [ref=e61] [cursor=pointer]
+        - heading " Filters" [level=4] [ref=e62]:
+          - generic [ref=e63]: 
+          - text: Filters
+        - separator [ref=e64]
+        - heading "By category:" [level=4] [ref=e65]
+        - generic [ref=e253]:
+          - generic [ref=e254]: Hand Tools
+          - list [ref=e255]:
+            - generic [ref=e257]:
+              - checkbox "Hammer" [ref=e258]
+              - text: Hammer
+            - generic [ref=e260]:
+              - checkbox "Hand Saw" [ref=e261]
+              - text: Hand Saw
+            - generic [ref=e263]:
+              - checkbox "Wrench" [ref=e264]
+              - text: Wrench
+            - generic [ref=e266]:
+              - checkbox "Screwdriver" [ref=e267]
+              - text: Screwdriver
+            - generic [ref=e269]:
+              - checkbox "Pliers" [checked] [active] [ref=e270]
+              - text: Pliers
+        - generic [ref=e271]:
+          - generic [ref=e272]: Power Tools
+          - list [ref=e273]:
+            - generic [ref=e275]:
+              - checkbox "Grinder" [ref=e276]
+              - text: Grinder
+            - generic [ref=e278]:
+              - checkbox "Sander" [ref=e279]
+              - text: Sander
+            - generic [ref=e281]:
+              - checkbox "Saw" [ref=e282]
+              - text: Saw
+            - generic [ref=e284]:
+              - checkbox "Drill" [ref=e285]
+              - text: Drill
+        - generic [ref=e287]:
+          - checkbox "Other" [ref=e288]
+          - text: Other
+        - heading "By brand:" [level=4] [ref=e67]
+        - generic [ref=e290]:
+          - checkbox "Brand name 1" [ref=e291]
+          - text: Brand name 1
+        - generic [ref=e293]:
+          - checkbox "Brand name 2" [ref=e294]
+          - text: Brand name 2
+        - generic [ref=e296]:
+          - checkbox "Brand name 3" [ref=e297]
+          - text: Brand name 3
+        - generic [ref=e299]:
+          - checkbox "Brand name 4" [ref=e300]
+          - text: Brand name 4
+        - generic [ref=e302]:
+          - checkbox "Brand name 5" [ref=e303]
+          - text: Brand name 5
+        - generic [ref=e305]:
+          - checkbox "Brand name 6" [ref=e306]
+          - text: Brand name 6
+        - generic [ref=e308]:
+          - checkbox "Brand name 7" [ref=e309]
+          - text: Brand name 7
+        - generic [ref=e311]:
+          - checkbox "Brand name 8" [ref=e312]
+          - text: Brand name 8
+        - generic [ref=e314]:
+          - checkbox "Brand name 9" [ref=e315]
+          - text: Brand name 9
+        - generic [ref=e317]:
+          - checkbox "Brand name 10" [ref=e318]
+          - text: Brand name 10
+        - heading "Sustainability:" [level=4] [ref=e69]
+        - generic [ref=e71]:
+          - checkbox "Show only eco-friendly products" [ref=e72]
+          - text: Show only eco-friendly products
+      - generic [ref=e73]:
+        - text: 
+        - generic [ref=e106]:
+          - 'link "ECO Combination Pliers CO₂: A B C D E $14.15" [ref=e319] [cursor=pointer]':
+            - /url: "#/product/1"
+            - generic [ref=e320]: ECO
+            - generic [ref=e323]:
+              - heading "Combination Pliers" [level=5] [ref=e324]
+              - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e325]:
+                - text: "CO₂:"
+                - generic [ref=e326]: A
+                - generic [ref=e327]: B
+                - generic [ref=e328]: C
+                - generic [ref=e329]: D
+                - generic [ref=e330]: E
+            - generic [ref=e331]: $14.15
+          - 'link "ECO Pliers CO₂: A B C D E $12.01" [ref=e333] [cursor=pointer]':
+            - /url: "#/product/2"
+            - generic [ref=e334]: ECO
+            - generic [ref=e337]:
+              - heading "Pliers" [level=5] [ref=e338]
+              - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e339]:
+                - text: "CO₂:"
+                - generic [ref=e340]: A
+                - generic [ref=e341]: B
+                - generic [ref=e342]: C
+                - generic [ref=e343]: D
+                - generic [ref=e344]: E
+            - generic [ref=e345]: $12.01
+          - 'link "ECO Long Nose Pliers CO₂: A B C D E Out of stock $14.24" [ref=e347] [cursor=pointer]':
+            - /url: "#/product/4"
+            - generic [ref=e348]: ECO
+            - generic [ref=e351]:
+              - heading "Long Nose Pliers" [level=5] [ref=e352]
+              - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e353]:
+                - text: "CO₂:"
+                - generic [ref=e354]: A
+                - generic [ref=e355]: B
+                - generic [ref=e356]: C
+                - generic [ref=e357]: D
+                - generic [ref=e358]: E
+            - generic [ref=e359]:
+              - generic [ref=e360]: Out of stock
+              - generic [ref=e361]: $14.24
+          - 'link "ECO Bolt Cutters CO₂: A B C D E $48.41" [ref=e362] [cursor=pointer]':
+            - /url: "#/product/3"
+            - generic [ref=e363]: ECO
+            - generic [ref=e366]:
+              - heading "Bolt Cutters" [level=5] [ref=e367]
+              - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e368]:
+                - text: "CO₂:"
+                - generic [ref=e369]: A
+                - generic [ref=e370]: B
+                - generic [ref=e371]: C
+                - generic [ref=e372]: D
+                - generic [ref=e373]: E
+            - generic [ref=e374]: $48.41
+          - 'link "ECO Slip Joint Pliers CO₂: A B C D E $9.17" [ref=e376] [cursor=pointer]':
+            - /url: "#/product/5"
+            - generic [ref=e377]: ECO
+            - generic [ref=e379]:
+              - heading "Slip Joint Pliers" [level=5] [ref=e380]
+              - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e381]:
+                - text: "CO₂:"
+                - generic [ref=e382]: A
+                - generic [ref=e383]: B
+                - generic [ref=e384]: C
+                - generic [ref=e385]: D
+                - generic [ref=e386]: E
+            - generic [ref=e387]: $9.17
+        - generic:
+          - generic:
+            - generic:
+              - navigation "Pagination"
+  - contentinfo [ref=e75]:
+    - generic [ref=e77]:
+      - generic [ref=e78]: Learn & Explore
+      - generic [ref=e79]:
+        - link "Learn Test Automation Hands-on courses for Playwright, Robot Framework, APIs and more" [ref=e81] [cursor=pointer]:
+          - /url: https://onlinecourses.testsmith.io
+          - generic [ref=e84]:
+            - generic [ref=e85]: Learn Test Automation
+            - text: Hands-on courses for Playwright, Robot Framework, APIs and more
+        - link "API Spector Open-source API testing, mocking and contract testing" [ref=e87] [cursor=pointer]:
+          - /url: https://api-spector.dev
+          - generic [ref=e90]:
+            - generic [ref=e91]: API Spector
+            - text: Open-source API testing, mocking and contract testing
+        - link "GitHub Source code, issues and contributions" [ref=e93] [cursor=pointer]:
+          - /url: https://github.com/testsmith-io/practice-software-testing
+          - generic [ref=e96]:
+            - generic [ref=e97]: GitHub
+            - text: Source code, issues and contributions
+    - paragraph [ref=e99]:
+      - text: This is a DEMO application, used for software testing training purpose. | Banner photo by
+      - link "Barn Images" [ref=e100] [cursor=pointer]:
+        - /url: https://unsplash.com/@barnimages
+      - text: "on"
+      - link "Unsplash" [ref=e101] [cursor=pointer]:
+        - /url: https://unsplash.com/photos/t5YUoHW6zRo
+      - text: .
+  - button "Open chat" [ref=e103] [cursor=pointer]

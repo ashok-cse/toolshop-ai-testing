@@ -1,5 +1,7 @@
 // Runs cart, filter/sort and usability cases through a real AI session connected to Playwright MCP and keeps the raw transcript.
-// Usage: OPERATOR="Your Name" node scripts/run-mcp-case.mjs TC19 [TC16 ...]
+// Usage: OPERATOR="Your Name" [MCP_MODEL=haiku] node scripts/run-mcp-case.mjs TC19 [TC16 ...]
+// Executing a reviewed case is step-following and list comparison, so Sonnet is the default;
+// set MCP_MODEL (an alias or a model ID) for a cheaper pilot run or a stronger rerun.
 import { spawnSync } from 'node:child_process';
 import { copyFileSync, mkdtempSync, readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -17,6 +19,7 @@ const SUITES = [
   { ids: /^UX0[1-6]$/, prompt: 'prompts/P03-usability-execution.md', cases: 'docs/test-cases/usability-UX01-UX06.md', cut: '## Observations', area: 'Usability' },
 ];
 const suiteOf = (id) => SUITES.find((s) => s.ids.test(id));
+const MODEL = process.env.MCP_MODEL || 'claude-sonnet-5-5';
 if (!cases.length || cases.some((c) => !suiteOf(c))) throw new Error('Give one or more of TC13-TC24, UX01-UX06');
 
 const mcp = JSON.parse(readFileSync(path.join(ROOT, '.mcp.json'), 'utf8')).mcpServers.playwright;
@@ -34,7 +37,7 @@ for (const id of cases) {
   const started = new Date();
   // Run in an empty folder so no project or personal instructions influence the session.
   const cwd = mkdtempSync(path.join(tmpdir(), 'mcp-case-'));
-  const run = spawnSync('claude', ['-p', '--tools', '', '--strict-mcp-config', '--mcp-config', config, '--setting-sources', 'project',
+  const run = spawnSync('claude', ['-p', '--model', MODEL, '--tools', '', '--strict-mcp-config', '--mcp-config', config, '--setting-sources', 'project',
     '--allowedTools', TOOLS.join(','), '--max-budget-usd', '5', '--verbose', '--output-format', 'stream-json'],
   { cwd, input: prompt, encoding: 'utf8', timeout: 20 * 60_000, maxBuffer: 1 << 28 });
   const ended = new Date();
