@@ -24,12 +24,12 @@ Target: at least 25 pages without cover and references (`docs/submission-checkli
 
 ## Figures to include
 
-One representative screenshot per module (checklist item), for example:
+One representative screenshot per module (checklist item). They are placed in chapter 6 by `npm run report:assemble`; each was checked by eye against its caption. An API figure (Dereck) is still to choose.
 
 | Module | Candidate | Shows |
 |---|---|---|
 | Cart | `evidence/2026-12-08T215321Z_mcp_nocommit/TC20/TC20a.png` | D01: quantity 2 instead of 3 |
-| Filter/sort | `evidence/2026-12-09T181036Z_mcp_49ef5d1-dirty/TC16/TC16.png` | D07: "Price (Low - High)" with $125.23 first |
+| Filter/sort | `evidence/2026-12-09T190822Z_mcp_5bcc737/TC18/TC18b.png` (replaces TC16.png, which does not show the selected sort option) | D07: "Price (Low - High)" selected, Hammer prices falling from $20.14 |
 | Usability | `evidence/2026-12-09T174518Z_mcp_1438621-dirty/UX02/UX02-2.png` | D10: 404 page from the Categories menu |
 | Search/details | `evidence/2026-12-09T175520Z_mcp_82d5362/TC03/TC03b.png` (Kartik's choice) | D12: "hammer" finds 6 products, without Sledgehammer |
 
