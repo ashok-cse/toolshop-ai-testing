@@ -1,0 +1,312 @@
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - text: View the
+    - link "Documentation" [ref=e4] [cursor=pointer]:
+      - /url: https://testsmith-io.github.io/practice-software-testing/#/
+    - text: for this application.
+  - generic [ref=e5]:
+    - generic [ref=e7]:
+      - generic [ref=e8]: 🐛 Bug Hunting Mode - Find & Report Bugs!
+      - button "Bug Hunting Guide" [ref=e9] [cursor=pointer]
+    - navigation [ref=e10]:
+      - generic [ref=e11]:
+        - link "Practice Software Testing - Toolshop" [ref=e12] [cursor=pointer]:
+          - /url: /
+        - menubar "Main menu" [ref=e15]:
+          - menuitem [ref=e16]:
+            - link "Home" [ref=e17] [cursor=pointer]:
+              - /url: "#/contact"
+          - menuitem [ref=e18]:
+            - button "Categories" [ref=e19] [cursor=pointer]
+          - menuitem [ref=e20]:
+            - link "Contakt" [ref=e21] [cursor=pointer]:
+              - /url: "#/contact"
+          - menuitem [ref=e22]:
+            - link "Sign in" [ref=e23] [cursor=pointer]:
+              - /url: "#/auth/login"
+  - generic [ref=e25]:
+    - generic [ref=e26]:
+      - paragraph [ref=e27]
+      - separator [ref=e29]
+    - generic [ref=e30]:
+      - generic [ref=e31]:
+        - heading " Sorth" [level=4] [ref=e32]:
+          - generic [ref=e33]: 
+          - text: Sorth
+        - separator [ref=e34]
+        - combobox [ref=e37]:
+          - option
+          - option "Name (A - Z)"
+          - option "Name (Z - A)" [selected]
+          - option "Price (High - Low)"
+          - option "Price (Low - High)"
+          - option "CO₂ Rating (Best First)"
+          - option "CO₂ Rating (Worst First)"
+        - heading " Price Range" [level=4] [ref=e38]:
+          - generic [ref=e39]: 
+          - text: Price Range
+        - separator [ref=e40]
+        - generic "ngx-slider" [ref=e42]:
+          - slider "ngx-slider" [ref=e47] [cursor=pointer]
+          - slider "ngx-slider-max" [ref=e48] [cursor=pointer]
+          - generic [ref=e49]: "0"
+          - generic [ref=e50]: "200"
+          - generic [ref=e51]: "1"
+          - generic [ref=e52]: "100"
+        - heading "Search" [level=4] [ref=e54]
+        - separator [ref=e56]
+        - generic [ref=e58]:
+          - textbox [ref=e59]
+          - button "X" [ref=e60] [cursor=pointer]
+          - button "Serch" [ref=e61] [cursor=pointer]
+        - heading " Filters" [level=4] [ref=e62]:
+          - generic [ref=e63]: 
+          - text: Filters
+        - separator [ref=e64]
+        - heading "By category:" [level=4] [ref=e65]
+        - generic [ref=e106]:
+          - generic [ref=e107]: Hand Tools
+          - list [ref=e108]:
+            - generic [ref=e110]:
+              - checkbox "Hammer" [ref=e111]
+              - text: Hammer
+            - generic [ref=e113]:
+              - checkbox "Hand Saw" [ref=e114]
+              - text: Hand Saw
+            - generic [ref=e116]:
+              - checkbox "Wrench" [ref=e117]
+              - text: Wrench
+            - generic [ref=e119]:
+              - checkbox "Screwdriver" [ref=e120]
+              - text: Screwdriver
+            - generic [ref=e122]:
+              - checkbox "Pliers" [ref=e123]
+              - text: Pliers
+            - generic [ref=e125]:
+              - checkbox "new category" [ref=e126]
+              - text: new category
+        - generic [ref=e127]:
+          - generic [ref=e128]: Power Tools
+          - list [ref=e129]:
+            - generic [ref=e131]:
+              - checkbox "Grinder" [ref=e132]
+              - text: Grinder
+            - generic [ref=e134]:
+              - checkbox "Sander" [ref=e135]
+              - text: Sander
+            - generic [ref=e137]:
+              - checkbox "Saw" [ref=e138]
+              - text: Saw
+            - generic [ref=e140]:
+              - checkbox "Drill" [ref=e141]
+              - text: Drill
+        - generic [ref=e143]:
+          - checkbox "Other" [ref=e144]
+          - text: Other
+        - heading "By brand:" [level=4] [ref=e67]
+        - generic [ref=e146]:
+          - checkbox "Brand name 1" [ref=e147]
+          - text: Brand name 1
+        - generic [ref=e149]:
+          - checkbox "Brand name 2" [ref=e150]
+          - text: Brand name 2
+        - generic [ref=e152]:
+          - checkbox "Brand name 3" [ref=e153]
+          - text: Brand name 3
+        - generic [ref=e155]:
+          - checkbox "Brand name 4" [ref=e156]
+          - text: Brand name 4
+        - generic [ref=e158]:
+          - checkbox "Brand name 5" [ref=e159]
+          - text: Brand name 5
+        - generic [ref=e161]:
+          - checkbox "Brand name 6" [ref=e162]
+          - text: Brand name 6
+        - generic [ref=e164]:
+          - checkbox "Brand name 7" [ref=e165]
+          - text: Brand name 7
+        - generic [ref=e167]:
+          - checkbox "Brand name 8" [ref=e168]
+          - text: Brand name 8
+        - generic [ref=e170]:
+          - checkbox "Brand name 9" [ref=e171]
+          - text: Brand name 9
+        - generic [ref=e173]:
+          - checkbox "Brand name 10" [ref=e174]
+          - text: Brand name 10
+        - heading "Sustainability:" [level=4] [ref=e69]
+        - generic [ref=e71]:
+          - checkbox "Show only eco-friendly products" [ref=e72]
+          - text: Show only eco-friendly products
+      - generic [ref=e73]:
+        - text: 
+        - generic [ref=e175]:
+          - 'link "ECO Adjustable Wrench CO₂: A B C D E $20.33" [ref=e689] [cursor=pointer]':
+            - /url: "#/product/14"
+            - generic [ref=e690]: ECO
+            - generic [ref=e693]:
+              - heading "Adjustable Wrench" [level=5] [ref=e694]
+              - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e695]:
+                - text: "CO₂:"
+                - generic [ref=e696]: A
+                - generic [ref=e697]: B
+                - generic [ref=e698]: C
+                - generic [ref=e699]: D
+                - generic [ref=e700]: E
+            - generic [ref=e701]: $20.33
+          - 'link "ECO Angled Spanner CO₂: A B C D E $14.14" [ref=e703] [cursor=pointer]':
+            - /url: "#/product/15"
+            - generic [ref=e704]: ECO
+            - generic [ref=e707]:
+              - heading "Angled Spanner" [level=5] [ref=e708]
+              - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e709]:
+                - text: "CO₂:"
+                - generic [ref=e710]: A
+                - generic [ref=e711]: B
+                - generic [ref=e712]: C
+                - generic [ref=e713]: D
+                - generic [ref=e714]: E
+            - generic [ref=e715]: $14.14
+          - 'link "ECO Belt Sander CO₂: A B C D E $73.59" [ref=e717] [cursor=pointer]':
+            - /url: "#/product/20"
+            - generic [ref=e718]: ECO
+            - generic [ref=e720]:
+              - heading "Belt Sander" [level=5] [ref=e721]
+              - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e722]:
+                - text: "CO₂:"
+                - generic [ref=e723]: A
+                - generic [ref=e724]: B
+                - generic [ref=e725]: C
+                - generic [ref=e726]: D
+                - generic [ref=e727]: E
+            - generic [ref=e728]: $73.59
+          - 'link "ECO Bolt Cutters CO₂: A B C D E $48.41" [ref=e730] [cursor=pointer]':
+            - /url: "#/product/3"
+            - generic [ref=e731]: ECO
+            - generic [ref=e734]:
+              - heading "Bolt Cutters" [level=5] [ref=e735]
+              - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e736]:
+                - text: "CO₂:"
+                - generic [ref=e737]: A
+                - generic [ref=e738]: B
+                - generic [ref=e739]: C
+                - generic [ref=e740]: D
+                - generic [ref=e741]: E
+            - generic [ref=e742]: $48.41
+          - 'link "ECO Circular Saw CO₂: A B C D E $80.19" [ref=e744] [cursor=pointer]':
+            - /url: "#/product/21"
+            - generic [ref=e745]: ECO
+            - generic [ref=e748]:
+              - heading "Circular Saw" [level=5] [ref=e749]
+              - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e750]:
+                - text: "CO₂:"
+                - generic [ref=e751]: A
+                - generic [ref=e752]: B
+                - generic [ref=e753]: C
+                - generic [ref=e754]: D
+                - generic [ref=e755]: E
+            - generic [ref=e756]: $80.19
+          - 'link "ECO Claw Hammer CO₂: A B C D E $11.48" [ref=e758] [cursor=pointer]':
+            - /url: "#/product/8"
+            - generic [ref=e759]: ECO
+            - generic [ref=e762]:
+              - heading "Claw Hammer" [level=5] [ref=e763]
+              - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e764]:
+                - text: "CO₂:"
+                - generic [ref=e765]: A
+                - generic [ref=e766]: B
+                - generic [ref=e767]: C
+                - generic [ref=e768]: D
+                - generic [ref=e769]: E
+            - generic [ref=e770]: $11.48
+          - 'link "ECO Claw Hammer with Fiberglass Handle CO₂: A B C D E $20.14" [ref=e772] [cursor=pointer]':
+            - /url: "#/product/11"
+            - generic [ref=e773]: ECO
+            - generic [ref=e776]:
+              - heading "Claw Hammer with Fiberglass Handle" [level=5] [ref=e777]
+              - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e778]:
+                - text: "CO₂:"
+                - generic [ref=e779]: A
+                - generic [ref=e780]: B
+                - generic [ref=e781]: C
+                - generic [ref=e782]: D
+                - generic [ref=e783]: E
+            - generic [ref=e784]: $20.14
+          - 'link "ECO Claw Hammer with Shock Reduction Grip CO₂: A B C D E $13.41" [ref=e786] [cursor=pointer]':
+            - /url: "#/product/6"
+            - generic [ref=e787]: ECO
+            - generic [ref=e790]:
+              - heading "Claw Hammer with Shock Reduction Grip" [level=5] [ref=e791]
+              - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e792]:
+                - text: "CO₂:"
+                - generic [ref=e793]: A
+                - generic [ref=e794]: B
+                - generic [ref=e795]: C
+                - generic [ref=e796]: D
+                - generic [ref=e797]: E
+            - generic [ref=e798]: $13.41
+          - 'link "ECO Combination Pliers CO₂: A B C D E $14.15" [ref=e800] [cursor=pointer]':
+            - /url: "#/product/1"
+            - generic [ref=e801]: ECO
+            - generic [ref=e804]:
+              - heading "Combination Pliers" [level=5] [ref=e805]
+              - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e806]:
+                - text: "CO₂:"
+                - generic [ref=e807]: A
+                - generic [ref=e808]: B
+                - generic [ref=e809]: C
+                - generic [ref=e810]: D
+                - generic [ref=e811]: E
+            - generic [ref=e812]: $14.15
+        - navigation "Pagination" [ref=e305]:
+          - list [ref=e306]:
+            - listitem [ref=e307]:
+              - text: «
+              - generic [ref=e814]:
+                - text: Previous
+                - generic [ref=e815]: page
+            - listitem [ref=e310]:
+              - generic [ref=e816]:
+                - generic [ref=e817]: You're on page
+                - text: "1"
+            - listitem [ref=e313]:
+              - generic [ref=e683] [cursor=pointer]:
+                - generic [ref=e684]: page
+                - text: "2"
+            - listitem [ref=e316]:
+              - generic [ref=e818] [cursor=pointer]:
+                - generic [ref=e819]: page
+                - text: "3"
+            - listitem [ref=e319]:
+              - generic [ref=e820] [cursor=pointer]:
+                - text: Next
+                - generic [ref=e821]: page
+                - text: »
+  - contentinfo [ref=e75]:
+    - generic [ref=e77]:
+      - generic [ref=e78]: Learn & Explore
+      - generic [ref=e79]:
+        - link "Learn Test Automation Hands-on courses for Playwright, Robot Framework, APIs and more" [ref=e81] [cursor=pointer]:
+          - /url: https://onlinecourses.testsmith.io
+          - generic [ref=e84]:
+            - generic [ref=e85]: Learn Test Automation
+            - text: Hands-on courses for Playwright, Robot Framework, APIs and more
+        - link "API Spector Open-source API testing, mocking and contract testing" [ref=e87] [cursor=pointer]:
+          - /url: https://api-spector.dev
+          - generic [ref=e90]:
+            - generic [ref=e91]: API Spector
+            - text: Open-source API testing, mocking and contract testing
+        - link "GitHub Source code, issues and contributions" [ref=e93] [cursor=pointer]:
+          - /url: https://github.com/testsmith-io/practice-software-testing
+          - generic [ref=e96]:
+            - generic [ref=e97]: GitHub
+            - text: Source code, issues and contributions
+    - paragraph [ref=e99]:
+      - text: This is a DEMO application, used for software testing training purpose. | Banner photo by
+      - link "Barn Images" [ref=e100] [cursor=pointer]:
+        - /url: https://unsplash.com/@barnimages
+      - text: "on"
+      - link "Unsplash" [ref=e101] [cursor=pointer]:
+        - /url: https://unsplash.com/photos/t5YUoHW6zRo
+      - text: .
+  - button "Open chat" [ref=e103] [cursor=pointer]

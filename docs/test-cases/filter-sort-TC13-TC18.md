@@ -79,8 +79,34 @@ The CO₂ sort options and the "Show only eco-friendly products" filter are not 
 
 ## Execution status
 
-MCP: not run. `scripts/run-mcp-case.mjs` reads only the cart case file and `prompts/P03-cart-execution.md`, which is specific to the cart (it asks for cart screenshots and limits the agent to the cart). The filter/sort variant of the prompt is `prompts/P03-filter-sort-execution.md`. The runner (Ashok's code) still needs these changes, to be agreed with Ashok first:
+First MCP run on 9 Dec 2026, operator Krishna Kumar, model `claude-opus-5-5`, Playwright MCP 0.0.86, headless Chrome 1280×900. Run IDs: `2026-12-09T172941Z_mcp_eb6ebaf-dirty` (TC16, pilot run from the runner branch before PR #10 was merged) and `2026-12-09T173114Z_mcp_bdf1736` (all other cases). **Every verdict awaits human review.**
 
-1. Accept TC13–TC18 and choose the prompt and case file by case ID.
-2. Add `browser_select_option` to the allowed tools; the sort list is a `<select>`.
-3. Pass only the part of this file before `## Open questions`, so the agent does not see the observations above.
+| Child | Status | Failed checks | What was seen |
+|---|---|---|---|
+| TC13 | Pass | – | Pliers: 5 of 5 products, checkbox kept |
+| TC14a | Pass | – | Brand name 1: 27 of 27 products over 3 pages |
+| TC14b | Pass | – | Pliers AND Brand name 1: 3 products (K2 holds) |
+| TC15a | Fail | F1, F3, F4 | Slider 1–100, but all 26 products listed, including $100.79, $119.24, $125.23 |
+| TC15b | Fail | F1, F3, F4 | Slider moved to 1–50; the listing did not change (26 products, 7 above $50) |
+| TC16 | Fail | S1, S5 | "Price (Low - High)" gives $125.23 → $4.92, the exact reverse of `sort=price,asc` |
+| TC17a | Fail | S2, S5 | "Price (High - Low)" gives $4.92 → $125.23 |
+| TC17b | Fail | S3, S5 | "Name (A - Z)" gives Wood Saw → Adjustable Wrench (Z–A) |
+| TC17c | Fail | S4, S5 | "Name (Z - A)" gives Adjustable Wrench → Wood Saw (A–Z) |
+| TC18a | Fail | S1 | Hammer filter correct (7 of 7); prices descend $20.14 → $11.14 |
+| TC18b | Fail | S1 | Same as TC18a when the sort is chosen first (K5: order of actions makes no difference) |
+
+G1 (control still selected) held in every child. Screenshots checked by eye so far (AI-assisted): TC16, TC15b-page3, TC18a.
+
+Defect candidates (numbering to be agreed with Ashok, since `results/defects.md` holds the cart defects):
+
+- **Sort options are reversed** (TC16, TC17a–c, TC18a–b; also CMP03 in Cypress and Selenium). All four sort labels give the opposite order; the site's code pairs each label with the opposite value (Observation 1). Suggested severity: Medium; users get the opposite of what they ask for, but nothing is lost.
+- **The price range filter has no effect** (TC15a, TC15b). Neither the default 1–100 nor a moved handle (1–50) changes the listing. Suggested severity: Medium.
+
+Other things seen during the run, not case results:
+
+- Data changed since the cases were written: B is now Brand name 1 (27 products, by the "first brand with ≥ 2 products" rule), not Brand name 2, and a "new category" checkbox appeared under Hand Tools.
+- With Brand name 1 ticked, the listing showed Excavator ($136.50), Bulldozer ($147.50) and Crane ($153.50). None of them appears in the unfiltered listing of 26 products. Probably rental products; check with Dereck's API work before calling it a defect.
+- Long Nose Pliers was labelled "Out of stock" (TC13).
+- The listing took about 12 s to show cards (TC13), within the 15 s wait.
+
+The runner change was merged in PR #10. Not yet done: manual reproduction (MV03, by Kartik), review of the remaining screenshots, and filling in the requirement IDs.
