@@ -38,15 +38,15 @@ First MCP execution, 9 December 2026 (runs `2026-12-09T172941Z_mcp_eb6ebaf-dirty
 
 **After review (draft 2).** Kartik's review showed that the oracle was the API's own filter, which is under test. With expected sets built from the full catalogue, a second run on Sonnet changed TC14a to **Fail**: Brand name 1 lists 27 products, 3 of them rentals that the unfiltered listing hides, against 24 expected. TC13 and TC14b still pass. TC15–TC17 fail exactly as before, so both faults reproduce on a second model. TC18 was Blocked: during the run, another user of the shared demo removed the Hand Tools category branch (Hammer, Pliers, …) from the category tree, so the Hammer checkbox no longer existed. Shared, changing test data is the main threat to repeatability in this project; regenerating the expected sets before each run handles changed products, but not removed controls. This is the clearest example in our work of a reviewer catching a weak oracle that a passing result had hidden.
 
-Apart from TC14a, the failures come from two faults:
+The failures come from three defects:
 
-| Candidate | Fault | Cases | Suggested severity |
+| Defect | Fault | Cases | Severity |
 |---|---|---|---|
-| D07? | Every sort option gives the reverse order. The site's code pairs each label with the opposite value (`Price (Low - High)` = `price,desc`) | TC16, TC17a–c, TC18a–b, CMP03 | Medium |
-| D08? | The price range has no effect on the listing | TC15a–b | Medium |
-| D09? | The brand filter lists rental products that the unfiltered listing hides | TC14a (second run) | Low until the requirement is read |
+| D07 | Every sort option gives the reverse order. The site's code pairs each label with the opposite value (`Price (Low - High)` = `price,desc`) | TC16, TC17a–c, TC18a–b, CMP03 | Medium |
+| D08 | The price range has no effect on the listing | TC15a–b | Medium |
+| D09 | The brand filter lists rental products that the unfiltered listing hides | TC14a (second run) | Low until the requirement is read |
 
-The numbers are not yet agreed with Ashok, who keeps `results/defects.md`.
+All are recorded in `results/defects.md` (state New), together with D10 (Categories › "Chainsaws" opens a 404 page) and D11 (the eco-friendly filter changes nothing) from the usability checks.
 
 
 ## C. Usability checks (UX01–UX06)
@@ -68,7 +68,7 @@ Results (run `2026-12-09T174518Z_mcp_1438621-dirty`): all six checks fail.
 | UX05 | 7 Moderate, 2 Minor | Unnamed controls; slider handles named "ngx-slider"; pagination not exposed as links |
 | UX06 | 1 Minor | Empty search explained; first load shows an empty listing with no loading indicator |
 
-New findings not in any earlier record: the Chainsaws 404 and the eco-friendly filter that has no effect. Both screenshots were checked by eye.
+New findings not in any earlier record: the Chainsaws 404 (D10) and the eco-friendly filter that has no effect (D11). Both screenshots were checked by eye.
 
 *To add:* one issue confirmed by hand in a normal browser for the usability and manual summary.
 
@@ -76,7 +76,7 @@ New findings not in any earlier record: the Chainsaws 404 and the eco-friendly f
 
 P03 started as a cart-only prompt. I wrote two variants:
 
-- `prompts/P03-filter-sort-execution.md` adds the API oracle and forbids applying a filter by editing the URL, so that only the controls are tested.
+- `prompts/P03-filter-sort-execution.md` forbids applying a filter by editing the URL, so that only the controls are tested. In draft 1 the agent read its expected sets from the API; after Kartik's review it uses only the dated sets written into the case file, and may not open the API at all.
 - `prompts/P03-usability-execution.md` defines what an issue record must contain and spells out the cart steps that UX04 needs.
 
 The runner (`scripts/run-mcp-case.mjs`, changes reviewed by Ashok) chooses the prompt and case file by case ID. Two design points matter for the validity of the results:
@@ -88,18 +88,21 @@ The agent tried to use tools the runner does not allow (opening a tab, running p
 
 ## E. CMP03 comparison (price ascending)
 
-CMP03 reuses page 1 of TC16. All three tools gave the same verdict: Fail.
+CMP03 reuses page 1 of TC16. Every run of every tool gave the same verdict: Fail (D07).
 
 | | Cypress | Selenium | MCP agent (TC16) |
 |---|---|---|---|
-| Verdict | Fail | Fail | Fail |
-| Timed run | 15.6 s | 26.8 s | 75 s |
-| What the time covers | The test, including Cypress's 15 s retry before failing | Page load to failed check | Whole agent session, all three pages |
-| Cost | None | None | $0.71 |
-| Steps | Fixed | Fixed | 26 browser calls |
+| Runs | 4 | 3 | 2 (Opus, Sonnet) |
+| Verdict | Fail every time | Fail every time | Fail both times |
+| Timed run | 15.6–16.0 s | 16.1–26.8 s | 75 s (Opus), 42 s (Sonnet) |
+| What the time covers | The test, including Cypress's 15 s retry before failing | Page load to failed check, including its retry | Whole agent session, all three pages |
+| Cost per run | None | None | $0.71 (Opus), $0.15 (Sonnet) |
+| Steps | Fixed | Fixed | 26 and 18 browser calls |
 | Evidence | Screenshot, error | Screenshot, actual-vs-expected list | Transcript, snapshots, screenshot, full order across pages |
 
-One run each, so the figures only describe these runs. The scripts' times are dominated by waiting for a condition that never came true. The scripts report only that page 1 is out of order. The agent reported the whole order across three pages, noticed that it is the exact reverse of the API's order, and pointed out the slider/price mismatch on its own.
+The figures only describe these runs. The scripts' times are dominated by waiting for a condition that never came true. The scripts report only that page 1 is out of order. The agent reported the whole order across three pages, noticed that it is the exact reverse of the expected order, and pointed out the slider/price mismatch on its own.
+
+After Kartik's review, both scripts take the expected first product from the whole catalogue (the cheapest product, Phillips Screwdriver $4.92) instead of the API's own price sort, and treat a tie at the lowest price as Blocked. The last Cypress and Selenium runs (`2026-12-09T181603Z_cypress_f3e8621`, `2026-12-09T181626Z_selenium_f3e8621`) use this oracle; the verdict did not change.
 
 ## F. Review of the cart cases (TC19–TC24)
 
