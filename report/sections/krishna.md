@@ -14,7 +14,7 @@ Techniques:
 - order checks across page boundaries, not only on page 1 (K1);
 - order of actions: filter then sort, and sort then filter (TC18a/b, K5).
 
-Exact boundary prices were not targeted: with changing data, no product can be relied on to sit exactly at a bound. Assumptions K1–K6 are listed with the cases and await team confirmation; the requirement IDs (`FR-F?`, `FR-S?`) are still to be filled in from the PRD.
+Exact boundary prices were not targeted: with changing data, no product can be relied on to sit exactly at a bound. Assumptions K1–K6 are listed with the cases and await team confirmation; the cases cite local working requirements FL1–FL4 and SO1–SO2; their PRD IDs are pending, and records made before 9 Dec evening carry the placeholders `FR-F?`/`FR-S?`, which are not mappings.
 
 ## B. Filter and sort results
 

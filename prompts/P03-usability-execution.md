@@ -9,6 +9,7 @@ Rules:
 - For every issue, take a screenshot named "{{CASE}}-<n>.png" (n = 1, 2, …) that shows it, and record: page, element, exactly what is shown, why it matters to a user, and a severity (Minor, Moderate or Major, as defined below). For UX05 the snapshot is enough; no screenshot is needed per issue.
 - At the end take a screenshot named "{{CASE}}.png" of the last page.
 - Report everything the check asks about, not only the first issue. Do not guess causes. Do not judge anything outside this check's property; you may list it under notes.
+- In "requirement_ids", list only IDs from the case's "PRD ID" column. If it says "pending", give an empty list and name the local label (for example FL1, or the check ID) in "notes".
 - Pass: no issue found on the pages the check covers. Fail: at least one issue. Blocked: a page could not be reached; say why.
 
 End with exactly one fenced ```json block containing an array with one object:

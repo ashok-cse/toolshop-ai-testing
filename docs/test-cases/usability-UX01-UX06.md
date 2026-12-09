@@ -2,7 +2,7 @@
 
 Author: Krishna Kumar. Reviewer: Kartik (**review pending**).
 Drafted with AI assistance (disclose under PRD 9.1). Observations are taken from stored MCP page snapshots and screenshots only; nothing was rerun against the website for this draft.
-**Check titles are proposed, not taken from the PRD:** the PRD's UX01–UX06 definitions are not in the repo. Only UX04 is fixed already, as "misleading feedback", by D06 in `results/defects.md`. Align the titles with the PRD before review.
+**Traceability (deferred):** the "PRD ID" column holds only confirmed IDs; "pending" means not yet confirmed (rule from PR #21). Records list only confirmed PRD IDs in `requirement_ids`, with the check ID in a note while pending. **Check titles are proposed, not taken from the PRD:** the PRD's UX01–UX06 definitions are not in the repo. Only UX04 is fixed already, as "misleading feedback", by D06 in `results/defects.md`. Align the titles with the PRD before review.
 
 ## Approach
 
@@ -18,14 +18,14 @@ Pages: **L** = home/listing `#/`, **P** = product page `#/product/<id>`, **C** =
 
 ## Checks
 
-| ID | Property (proposed) | Pages | Method | Passes when |
-|---|---|---|---|---|
-| UX01 | Visible text is spelt correctly | L, P, C, header | Read every heading, nav link, button label and alert shown | No misspelt word in user-facing text |
-| UX02 | Navigation goes where its label says | Header | Click each main-menu link; record the resulting URL and page heading | Each link opens the page it names |
-| UX03 | Controls show the state that is applied | L | Compare the sort label, price slider and filter badges with the products listed | What the controls say matches what is listed |
-| UX04 | Feedback after an action is accurate | P, C | Add to cart; change cart quantity to an invalid value (reuse TC19 and TC24 steps) | Success gives success feedback; rejected input gives a visible message; no error shown for a successful action |
-| UX05 | Controls have accessible names | L, P, C | `browser_snapshot`: list every interactive element with an empty or generic name | Every button, input, slider and select has a name that says what it does |
-| UX06 | Empty and loading states are explained | L | Search for a term with no match (e.g. `zzqx`); also note what is shown before cards load | A "no products found" message appears; the page never shows an unexplained empty listing |
+| ID | Property (proposed) | PRD ID | Pages | Method | Passes when |
+|---|---|---|---|---|---|
+| UX01 | Visible text is spelt correctly | pending | L, P, C, header | Read every heading, nav link, button label and alert shown | No misspelt word in user-facing text |
+| UX02 | Navigation goes where its label says | pending | Header | Click each main-menu link; record the resulting URL and page heading | Each link opens the page it names |
+| UX03 | Controls show the state that is applied | pending | L | Compare the sort label, price slider and filter badges with the products listed | What the controls say matches what is listed |
+| UX04 | Feedback after an action is accurate | pending | P, C | Add to cart; change cart quantity to an invalid value (reuse TC19 and TC24 steps) | Success gives success feedback; rejected input gives a visible message; no error shown for a successful action |
+| UX05 | Controls have accessible names | pending | L, P, C | `browser_snapshot`: list every interactive element with an empty or generic name | Every button, input, slider and select has a name that says what it does |
+| UX06 | Empty and loading states are explained | pending | L | Search for a term with no match (e.g. `zzqx`); also note what is shown before cards load | A "no products found" message appears; the page never shows an unexplained empty listing |
 
 ## Observations from stored evidence (candidates, not yet check results)
 
