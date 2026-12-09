@@ -25,7 +25,7 @@ describe('Tool comparison', () => {
   it('CMP01 search for a product by its exact name', () => {
     cy.task('testData', { CMP01: { id: product.id, name: product.name } });
     cy.get('[data-test="search-query"]').clear().type(product.name);
-    cy.get('[data-test="search-submit"]').click();
+    cy.get('button[type="submit"][data-test="search-submit"]').click();
     cy.get('[data-test="search-caption"]').invoke('text').then((t) => expect(t.trim()).to.equal(`Searched for: ${product.name}`));
     cy.get('[data-test="search_completed"] [data-test="product-name"]')
       .should(($n) => expect([...$n].map((e) => e.innerText.trim())).to.include(product.name));

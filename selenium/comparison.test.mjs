@@ -95,7 +95,7 @@ scenario('CMP01', 'search for a product by its exact name', async (d) => {
   const field = await visible(d, '[data-test="search-query"]');
   await field.clear();
   await field.sendKeys(product.name);
-  await (await visible(d, '[data-test="search-submit"]')).click();
+  await (await visible(d, 'button[type="submit"][data-test="search-submit"]')).click();
   await eventually(d, async () => {
     assert.deepEqual(await texts(d, '[data-test="search-caption"]'), [`Searched for: ${product.name}`]);
     assert.ok((await texts(d, '[data-test="search_completed"] [data-test="product-name"]')).includes(product.name), `no card named ${product.name}`);
