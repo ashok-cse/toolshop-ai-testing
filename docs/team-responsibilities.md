@@ -17,7 +17,8 @@ Each member runs or supervises their own MCP cases, writes the results section f
 
 | Item | Owner | Status |
 |---|---|---|
-| MCP setup, cart cases TC19–TC24, CMP04 | Ashok | Done, results await review (PR #1) |
+| MCP setup, cart cases TC19–TC24, CMP04 | Ashok | Done, results await review (PR #1); CMP04 measured over 3 rounds |
+| Setup guide and MCP check for every member | Ashok (guide), everyone (check) | Guide done; each member to complete `docs/setup.md` by 11 Dec |
 | Prompt refinement (P02) | Ashok | Done; rubric scores to fill in |
 | MV01 | Ashok | Not started (manual) |
 | TC01–TC12, CMP01 | Kartik | Not started |
