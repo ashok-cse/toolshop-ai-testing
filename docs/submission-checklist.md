@@ -1,6 +1,7 @@
 # Integration and submission checklist (Ashok)
 
 - [ ] 24 Dec 2026: group members, selection, date and time entered in the course sheet
+- [ ] Every member completed `docs/setup.md` and added `results/environment/<name>.md`
 - [ ] Another member ran `npm ci` and the README commands on their machine
 - [ ] Krishna reviewed the cart cases; assumptions C1–C6 confirmed or changed
 - [ ] Every cart verdict reviewed by a person; failures classified
