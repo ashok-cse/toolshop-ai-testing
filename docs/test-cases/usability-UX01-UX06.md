@@ -2,7 +2,7 @@
 
 Author: Krishna Kumar. Reviewer: Kartik (**review pending**).
 Drafted with AI assistance (disclose under PRD 9.1). Observations are taken from stored MCP page snapshots and screenshots only; nothing was rerun against the website for this draft.
-**Check titles are proposed, not taken from the PRD:** the PRD's UX01–UX06 definitions are not in the repo. Only UX04 is fixed already, as "misleading feedback", by D06 in `results/defects.md`. Align the titles with the PRD before review.
+**Traceability (deferred):** the "PRD ID" column holds only confirmed IDs; "pending" means not yet confirmed (rule from PR #21). Records list only confirmed PRD IDs in `requirement_ids`, with the check ID in a note while pending. **Check titles are proposed, not taken from the PRD:** the PRD's UX01–UX06 definitions are not in the repo. Only UX04 is fixed already, as "misleading feedback", by D06 in `results/defects.md`. Align the titles with the PRD before review.
 
 ## Approach
 
@@ -18,14 +18,14 @@ Pages: **L** = home/listing `#/`, **P** = product page `#/product/<id>`, **C** =
 
 ## Checks
 
-| ID | Property (proposed) | Pages | Method | Passes when |
-|---|---|---|---|---|
-| UX01 | Visible text is spelt correctly | L, P, C, header | Read every heading, nav link, button label and alert shown | No misspelt word in user-facing text |
-| UX02 | Navigation goes where its label says | Header | Click each main-menu link; record the resulting URL and page heading | Each link opens the page it names |
-| UX03 | Controls show the state that is applied | L | Compare the sort label, price slider and filter badges with the products listed | What the controls say matches what is listed |
-| UX04 | Feedback after an action is accurate | P, C | Add to cart; change cart quantity to an invalid value (reuse TC19 and TC24 steps) | Success gives success feedback; rejected input gives a visible message; no error shown for a successful action |
-| UX05 | Controls have accessible names | L, P, C | `browser_snapshot`: list every interactive element with an empty or generic name | Every button, input, slider and select has a name that says what it does |
-| UX06 | Empty and loading states are explained | L | Search for a term with no match (e.g. `zzqx`); also note what is shown before cards load | A "no products found" message appears; the page never shows an unexplained empty listing |
+| ID | Property (proposed) | PRD ID | Pages | Method | Passes when |
+|---|---|---|---|---|---|
+| UX01 | Visible text is spelt correctly | pending | L, P, C, header | Read every heading, nav link, button label and alert shown | No misspelt word in user-facing text |
+| UX02 | Navigation goes where its label says | pending | Header | Click each main-menu link; record the resulting URL and page heading | Each link opens the page it names |
+| UX03 | Controls show the state that is applied | pending | L | Compare the sort label, price slider and filter badges with the products listed | What the controls say matches what is listed |
+| UX04 | Feedback after an action is accurate | pending | P, C | Add to cart; change cart quantity to an invalid value (reuse TC19 and TC24 steps) | Success gives success feedback; rejected input gives a visible message; no error shown for a successful action |
+| UX05 | Controls have accessible names | pending | L, P, C | `browser_snapshot`: list every interactive element with an empty or generic name | Every button, input, slider and select has a name that says what it does |
+| UX06 | Empty and loading states are explained | pending | L | Search for a term with no match (e.g. `zzqx`); also note what is shown before cards load | A "no products found" message appears; the page never shows an unexplained empty listing |
 
 ## Observations from stored evidence (candidates, not yet check results)
 
@@ -55,11 +55,35 @@ Source: run `2026-12-08T215321Z_mcp_nocommit`, folder `TC19/` (snapshots `page-*
 
 Related, not usability: every cart line total reads `$00.00` (D02); the value also has a malformed leading zero.
 
-## Execution plan
+## Execution status
 
-1. Run UX01–UX06 through MCP once the filter/sort execution prompt exists (`run-mcp-case.mjs` currently accepts only TC19–TC24; agree the change with Ashok). Each check takes one fresh browser, a snapshot per page and a screenshot per issue.
-2. Confirm at least one issue by hand in a normal browser for the usability and manual summary.
-3. Move confirmed issues with severity Moderate or higher into `results/defects.md` as D07 onwards, after review.
+First MCP run on 9 Dec 2026, operator Krishna Kumar, model `claude-opus-5-5`, Playwright MCP 0.0.86, headless Chrome 1280×900. Run `2026-12-09T174518Z_mcp_1438621-dirty`. A pilot of UX01 (`2026-12-09T174408Z_mcp_1438621-dirty`) found the same four issues; its prompt still had an unreplaced `{{CASE}}` placeholder, so the full run counts. The agent saw only the sections above "Observations", so the candidates did not steer it. **Every verdict awaits human review.**
+
+| Check | Status | Issues | Main finding |
+|---|---|---|---|
+| UX01 | Fail | 4 Minor | "Contakt", "Sorth", "Serch", "Reltded products" (all four candidates confirmed) |
+| UX02 | Fail | 2 Major | "Home" opens the Contact page; Categories › "Chainsaws" opens a "404 Error / Page Not Found" page |
+| UX03 | Fail | 3 Major, 2 Moderate | Sort options give the reverse order (= TC16/TC17); **"Show only eco-friendly products" changes nothing**: with it ticked, products without an ECO badge are still listed; the slider shows 1–100 while products above $100 are listed (= TC15a) |
+| UX04 | Fail | 3 Moderate | "Oeps, something went wrong." after a successful add (= D06); quantity 0 and -1 accepted without a message (= D04, D05) |
+| UX05 | Fail | 7 Moderate, 2 Minor | Unnamed sort select, search field, quantity field, minus button and related-product links; slider handles named "ngx-slider"; pagination items not exposed as links or buttons |
+| UX06 | Fail | 1 Minor | The empty search result is explained ("0 products found for 'zzqx'"), but during the first load the listing and filter lists are empty with no loading indicator |
+
+Screenshots checked by eye (AI-assisted): UX02-2 (404 page), UX03-4 (eco filter ticked, page 3 lists the Cordless Drills without an ECO badge).
+
+New, not in any earlier record:
+
+- **Categories › "Chainsaws" leads to a 404 page** (UX02-2.png). Defect candidate, Medium.
+- **The eco-friendly filter has no effect** (UX03-4.png). This fits the API's `is_eco_friendly=1` returning all 26 products (see TC13–TC18). Defect candidate, Medium.
+- Categories › "UNDEFINED" opens "Category: Undefined" with no products (UX02, not counted).
+- Pagination items, related-product links and "More information" links (`href="#"`) are not usable with assistive technology (UX05).
+
+Limitations of this run:
+
+- The agent asked for tools the runner does not allow (opening a tab, running page scripts) and was refused, so it closed and reopened the browser instead. The MCP server runs with `--isolated`, so each session still started clean.
+- Load time was not measured in any check; UX06's blank state rests on the snapshot taken when navigation returned.
+- UX05 saw only the empty cart (adding to cart was reserved for UX04), so the cart's remove button and quantity field were not checked for names in this run. The stored cart snapshot from TC19 still shows them unnamed.
+
+Not yet done: confirm at least one issue by hand in a normal browser; after review, move confirmed issues of Moderate or higher into `results/defects.md`.
 
 ## Open questions for the reviewer
 

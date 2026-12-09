@@ -1,0 +1,4 @@
+[     183ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ https://api-with-bugs.practicesoftwaretesting.com/products/999999/related:1
+[     183ms] [ERROR] ERROR Di @ https://with-bugs.practicesoftwaretesting.com/chunk-T2DMJ3NQ.js:7
+[     187ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://api-with-bugs.practicesoftwaretesting.com/products/999999:1
+[     188ms] [ERROR] ERROR Di @ https://with-bugs.practicesoftwaretesting.com/chunk-T2DMJ3NQ.js:7

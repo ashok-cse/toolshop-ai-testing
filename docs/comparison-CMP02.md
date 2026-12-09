@@ -10,6 +10,10 @@ locations follow [team-responsibilities.md](team-responsibilities.md).
 The frozen scenario is in `fixtures/comparison-scenarios.json` with
 `"case": "TC07"` and `"requirements": ["FR03"]`.
 
+FR03 was supplied in the CMP02 task feedback. The checked-in team table confirms
+CMP02 → TC07, but does not contain the source PRD requirement definitions; this
+document does not claim independent verification of the full PRD mapping.
+
 The Cypress case lives in `cypress/e2e/comparison.cy.ts`; the Selenium case lives in
 `selenium/comparison.test.mjs`. Both use `lib/detail-comparison.mjs`, an isolated
 guest browser, the same discovery rule, and a 1280 × 900 app viewport.
@@ -48,7 +52,7 @@ entry is deleted at the same point. Failure evidence remains on disk.
 
 The Chrome launch hook in `cypress.config.ts` applies `--window-size=1600,1200`
 and `--force-device-scale-factor=1` to **all headless Chrome comparison runs,
-including CMP03 and CMP04**. This gives the Cypress runner enough room for the configured
+including CMP01, CMP03 and CMP04**. This gives the Cypress runner enough room for the configured
 1280 × 900 app viewport. It is not a CMP02-only browser option. Selenium retains
 its explicit viewport override. Screenshots may show different scroll positions;
 the recorded JSON contains the exact values used by the shared oracle.
@@ -66,8 +70,8 @@ npm run report:summary
 ```
 
 The Cypress-only command selects CMP02 from the shared comparison file with
-`--expose comparisonCase=CMP02`; it does not register CMP03/CMP04 or create skipped
-results for them. Normal `test:cypress` and `test:selenium` commands run all three cases.
+`--expose comparisonCase=CMP02`; it does not register CMP01/CMP03/CMP04 or create skipped
+results for them. Normal `test:cypress` and `test:selenium` commands run all four cases.
 The CMP02-only Selenium command filters by the test name as before.
 
 If the calling environment sets `ELECTRON_RUN_AS_NODE=1`, unset it for Cypress:
@@ -81,28 +85,25 @@ saved under `evidence/{run-id}/CMP02/`. Regenerate `results/SUMMARY.md` from tho
 records. Reviewer fields remain empty until human review. Timing conventions
 differ between frameworks, so these runs are not a performance benchmark.
 
-## Historical search runs and handoff for Kartik
+## Historical search runs
 
 The initial CMP02 branch mistakenly tested search. Its original artifacts and
 records are retained without relabeling: they describe search, have no FR03
 requirement link, and **do not establish TC07 coverage**. New TC07 records carry
 `requirement_ids: ["FR03"]`, the corrected expected result and `Reuses TC07` notes.
 
-Kartik: you are welcome to reuse or adapt `lib/search-comparison.mjs` and its five
-checks in `tests/search-comparison.test.mjs` for CMP01 / TC01 exact-name search.
-Those unit examples now use their own sample data rather than the CMP02 fixture.
-The helper checks completion, the caption, nonempty results, a known matching
-product and unrelated names. Adapt it to TC01's exact-name oracle and register
-your scenario under CMP01; it is no longer used by either CMP02 browser case.
-This note is an offer of reusable code, not a claim that CMP01 is implemented.
+Kartik's CMP01 now uses the stricter shared `lib/search-oracle.mjs` and its seven
+unit checks from main. The earlier CMP02 search prototype and five duplicate
+checks have been removed from the current source; their history and recorded
+evidence remain intact. CMP02 uses only the detail-agreement oracle.
 
 ## Validation
 
 The corrected detail oracle has six unit cases: matching values with different
 currency formatting; a changed name; a one-cent price difference; equal malformed
-prices; missing baseline/detail/name; and the wrong product route. The five
-retained search-oracle cases remain separate. TypeScript and all eleven unit
-checks pass. Automated verdicts await human review.
+prices; missing baseline/detail/name; and the wrong product route. Main's seven
+search-oracle cases remain separate. TypeScript and all thirteen unit checks
+pass. Automated verdicts await human review.
 
 ## Corrected live results: 9 December 2026
 

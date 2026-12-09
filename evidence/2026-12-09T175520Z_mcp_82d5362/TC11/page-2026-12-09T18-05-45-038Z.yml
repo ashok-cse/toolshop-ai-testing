@@ -1,0 +1,121 @@
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - text: View the
+    - link "Documentation" [ref=e4] [cursor=pointer]:
+      - /url: https://testsmith-io.github.io/practice-software-testing/#/
+    - text: for this application.
+  - generic [ref=e5]:
+    - generic [ref=e7]:
+      - generic [ref=e8]: 🐛 Bug Hunting Mode - Find & Report Bugs!
+      - button "Bug Hunting Guide" [ref=e9] [cursor=pointer]
+    - navigation [ref=e10]:
+      - generic [ref=e11]:
+        - link "Practice Software Testing - Toolshop" [ref=e12] [cursor=pointer]:
+          - /url: /
+        - menubar "Main menu" [ref=e15]:
+          - menuitem [ref=e16]:
+            - link "Home" [ref=e17] [cursor=pointer]:
+              - /url: "#/contact"
+          - menuitem [ref=e18]:
+            - button "Categories" [ref=e19] [cursor=pointer]
+          - menuitem [ref=e20]:
+            - link "Contakt" [ref=e21] [cursor=pointer]:
+              - /url: "#/contact"
+          - menuitem [ref=e22]:
+            - link "Sign in" [ref=e23] [cursor=pointer]:
+              - /url: "#/auth/login"
+  - generic [ref=e319]:
+    - generic [ref=e320]:
+      - figure "Photo by Yasin Hasan on Unsplash." [ref=e382]:
+        - generic [ref=e323]:
+          - img "A generic square placeholder image with rounded corners in a figure." [ref=e324]
+          - generic [ref=e325]: ECO
+        - generic [ref=e326]:
+          - text: Photo by
+          - link "Yasin Hasan" [ref=e383] [cursor=pointer]:
+            - /url: https://unsplash.com/@yasin
+          - text: "on"
+          - link "Unsplash" [ref=e328] [cursor=pointer]:
+            - /url: https://unsplash.com/photos/dwlxTSpfKXg
+          - text: .
+      - generic [ref=e329]:
+        - heading "Slip Joint Pliers" [level=1] [ref=e384]
+        - paragraph [ref=e331]:
+          - generic "category" [ref=e332]: Pliers
+          - generic "brand" [ref=e333]: Brand name 2
+          - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e334]:
+            - text: "CO₂:"
+            - generic [ref=e335]: A
+            - generic [ref=e336]: B
+            - generic [ref=e337]: C
+            - generic [ref=e338]: D
+            - generic [ref=e339]: E
+        - generic [ref=e340]: $9.17
+        - paragraph [ref=e341]: Adjustable slip joint pliers that feature a two-position pivot mechanism for switching between regular and wide jaw openings to accommodate different fastener sizes. The PVC-coated handles offer a comfortable, non-slip grip while the precisely machined jaws securely grasp round, flat, and hexagonal objects without slipping. Constructed from durable drop-forged carbon steel that has been heat-treated to withstand heavy daily use in professional environments. The curved jaw section grips pipes and cylindrical objects, while the flat front surface handles nuts, bolts, and sheet materials. A wire cutter integrated near the pivot handles light cutting tasks without reaching for a separate tool. Perfect for plumbing, automotive, HVAC, and general maintenance work where a single versatile gripping tool saves time.
+        - generic [ref=e342]:
+          - button "" [ref=e343] [cursor=pointer]
+          - spinbutton [ref=e345]: "1"
+          - button "+" [ref=e346] [cursor=pointer]
+        - generic [ref=e348]:
+          - button " Add to cart" [ref=e349] [cursor=pointer]:
+            - generic [ref=e350]: 
+            - text: Add to cart
+          - button " Add to favourites" [ref=e351] [cursor=pointer]:
+            - generic [ref=e352]: 
+            - text: Add to favourites
+    - separator [ref=e353]
+    - generic [ref=e354]:
+      - heading "Reltded products" [level=1] [ref=e355]
+      - generic [ref=e357]:
+        - link [ref=e385] [cursor=pointer]:
+          - /url: "#/product/1"
+          - generic [ref=e388]:
+            - heading "Combination Pliers" [level=5] [ref=e389]
+            - link "More information" [ref=e390]:
+              - /url: "#"
+        - link [ref=e391] [cursor=pointer]:
+          - /url: "#/product/2"
+          - generic [ref=e394]:
+            - heading "Pliers" [level=5] [ref=e395]
+            - link "More information" [ref=e396]:
+              - /url: "#"
+        - link [ref=e397] [cursor=pointer]:
+          - /url: "#/product/4"
+          - generic [ref=e400]:
+            - heading "Long Nose Pliers" [level=5] [ref=e401]
+            - link "More information" [ref=e402]:
+              - /url: "#"
+        - link [ref=e403] [cursor=pointer]:
+          - /url: "#/product/3"
+          - generic [ref=e406]:
+            - heading "Bolt Cutters" [level=5] [ref=e407]
+            - link "More information" [ref=e408]:
+              - /url: "#"
+  - contentinfo [ref=e75]:
+    - generic [ref=e77]:
+      - generic [ref=e78]: Learn & Explore
+      - generic [ref=e79]:
+        - link "Learn Test Automation Hands-on courses for Playwright, Robot Framework, APIs and more" [ref=e81] [cursor=pointer]:
+          - /url: https://onlinecourses.testsmith.io
+          - generic [ref=e84]:
+            - generic [ref=e85]: Learn Test Automation
+            - text: Hands-on courses for Playwright, Robot Framework, APIs and more
+        - link "API Spector Open-source API testing, mocking and contract testing" [ref=e87] [cursor=pointer]:
+          - /url: https://api-spector.dev
+          - generic [ref=e90]:
+            - generic [ref=e91]: API Spector
+            - text: Open-source API testing, mocking and contract testing
+        - link "GitHub Source code, issues and contributions" [ref=e93] [cursor=pointer]:
+          - /url: https://github.com/testsmith-io/practice-software-testing
+          - generic [ref=e96]:
+            - generic [ref=e97]: GitHub
+            - text: Source code, issues and contributions
+    - paragraph [ref=e99]:
+      - text: This is a DEMO application, used for software testing training purpose. | Banner photo by
+      - link "Barn Images" [ref=e100] [cursor=pointer]:
+        - /url: https://unsplash.com/@barnimages
+      - text: "on"
+      - link "Unsplash" [ref=e101] [cursor=pointer]:
+        - /url: https://unsplash.com/photos/t5YUoHW6zRo
+      - text: .
+  - button "Open chat" [ref=e103] [cursor=pointer]

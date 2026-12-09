@@ -1,4 +1,4 @@
-// CMP02 (Dereck), CMP03 (Krishna), CMP04 (Ashok). Same frozen scenarios as Cypress.
+// CMP01 (Karthik), CMP02 (Dereck), CMP03 (Krishna), CMP04 (Ashok). Same frozen scenarios as Cypress.
 // Explicit waits only; every session is closed in a finally block.
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -8,6 +8,7 @@ import { Builder, By, until } from 'selenium-webdriver';
 import { Options } from 'selenium-webdriver/chrome.js';
 import { evidenceDir, newRunId, relative, verdict, writeRecord } from '../lib/recorder.mjs';
 import { resolveTargets } from '../lib/targets.mjs';
+import { catalog, expectedNames, searchFailures } from '../lib/search-oracle.mjs';
 import { detailFailures } from '../lib/detail-comparison.mjs';
 
 const { ui, api } = resolveTargets();
@@ -131,6 +132,36 @@ scenario('CMP02', 'product detail agrees with its listing card', async (d, _data
   });
 });
 
+scenario('CMP01', 'search for a product by its exact name', async (d, { query, expected }) => {
+  const field = await visible(d, '[data-test="search-query"]');
+  await field.clear();
+  await field.sendKeys(query);
+  await (await visible(d, 'button[type="submit"][data-test="search-submit"]')).click();
+  await visible(d, '[data-test="search_completed"]');
+  await eventually(d, async () => {
+    // One script call per attempt, so caption and names come from the same render.
+    const seen = await d.executeScript(`return {
+      caption: document.querySelector('[data-test="search-caption"]')?.innerText.trim() ?? '',
+      names: [...document.querySelectorAll('[data-test="search_completed"] [data-test="product-name"]')].map((e) => e.innerText.trim())
+    }`);
+    assert.deepEqual(searchFailures(seen, query, expected), [], JSON.stringify(seen));
+  });
+}, async () => {
+  const { query } = scenarios.CMP01.test_data;
+  try {
+    const products = await catalog(async (p) => {
+      const res = await fetch(`${api}/products?page=${p}`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(20_000) });
+      if (!res.ok) throw new Error(`catalog page ${p} returned ${res.status}`);
+      return res.json();
+    });
+    const expected = expectedNames(products, query);
+    if (!expected.length) throw new Error(`no catalog product matches "${query}"`);
+    return { query, expected };
+  } catch (e) {
+    throw new Error(`BLOCKED: test data discovery failed: ${e.message}`);
+  }
+});
+
 scenario('CMP04', 'add one product to the cart', async (d) => {
   await (await visible(d, `[data-test="product-${product.id}"]`)).click();
   await visible(d, '[data-test="unit-price"]');
@@ -151,15 +182,25 @@ scenario('CMP03', 'sort by price, low to high', async (d, data) => {
   await eventually(d, async () => {
     const prices = (await texts(d, `${CARD} [data-test="product-price"]`)).map((t) => Number(t.replace(/[^0-9.]/g, '')));
     assert.deepEqual(prices, [...prices].sort((a, b) => a - b), 'page 1 prices in display order');
-    assert.equal((await texts(d, `${CARD} [data-test="product-name"]`))[0], data.api_first.name, 'first product');
+    assert.equal((await texts(d, `${CARD} [data-test="product-name"]`))[0], data.catalogue_cheapest.name, 'first product');
   });
 }, async () => {
   try {
-    const res = await fetch(`${api}/products?sort=price,asc`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(20_000) });
-    if (!res.ok) throw new Error(`sorted catalog returned ${res.status}`);
-    const first = (await res.json()).data?.[0];
-    if (!first) throw new Error('sorted catalog is empty');
-    return { api_first: { id: first.id, name: first.name, price: first.price } };
+    // Oracle: the cheapest product of the whole catalogue, not the API's own price sort (review 2.1 / 4.2).
+    const get = async (n) => {
+      const res = await fetch(`${api}/products?page=${n}`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(20_000) });
+      if (!res.ok) throw new Error(`catalog page ${n} returned ${res.status}`);
+      return res.json();
+    };
+    const first = await get(1);
+    const products = [...(first.data ?? [])];
+    for (let n = 2; n <= first.last_page; n++) products.push(...(await get(n)).data);
+    if (!products.length) throw new Error('catalog is empty');
+    const min = Math.min(...products.map((p) => p.price));
+    const at = products.filter((p) => p.price === min);
+    // A tie at the minimum would make "first product" ambiguous; there is none on 9 Dec 2026 (review 4.3).
+    if (at.length > 1) throw new Error(`${at.length} products share the lowest price ${min}`);
+    return { catalogue_cheapest: { id: at[0].id, name: at[0].name, price: at[0].price } };
   } catch (e) {
     throw new Error(`BLOCKED: test data discovery failed: ${e.message}`);
   }

@@ -4,11 +4,21 @@
     "width": 1280,
     "height": 900
   },
+  "CMP01": {
+    "case": "TC01",
+    "requirements": [],
+    "author": "Karthik",
+    "test_data": {
+      "query": "Thor Hammer"
+    },
+    "expected": "After searching 'Thor Hammer' on the home page, the caption reads 'Searched for: Thor Hammer' and the listed product names equal exactly the catalog products whose name contains 'Thor Hammer', ignoring case (TC01 E1-E3, assumption S1). The expected set is built from every page of GET /products, never from the search endpoint.",
+    "requirements_note": "Local label SE1; PRD ID pending (not guessed)."
+  },
   "CMP03": {
     "case": "TC16",
     "requirements": [],
     "author": "Krishna Kumar",
-    "expected": "After choosing 'Price (Low - High)' on the home page, the first page of products is in non-decreasing price order and starts with the first product of GET /products?sort=price,asc."
+    "expected": "After choosing 'Price (Low - High)' on the home page, the first page of products is in non-decreasing price order and starts with the cheapest product of the whole catalogue (every page of GET /products; changed after review, 9 Dec 2026)."
   },
   "CMP04": {
     "case": "TC19",

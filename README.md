@@ -23,11 +23,11 @@ Tested on 8 December 2026 with macOS 27.2.1, Node 24.22.1, npm 11.19.1, Chrome 1
 
 | Command | What it does |
 |---|---|
-| `npm run test:cypress` | Runs the comparison scenarios in Chrome (CMP02, CMP03 and CMP04) |
-| `npm run test:selenium` | Runs the same scenarios with Selenium (CMP02, CMP03 and CMP04) |
+| `npm run test:cypress` | Runs all four comparison scenarios in Chrome (CMP01–CMP04) |
+| `npm run test:selenium` | Runs the same four scenarios with Selenium (CMP01–CMP04) |
 | `npm run test:cmp02:cypress` | Runs Dereck's TC07 listing/detail comparison in Cypress |
 | `npm run test:cmp02:selenium` | Runs Dereck's TC07 listing/detail comparison in Selenium |
-| `npm run test:unit` | Checks the detail oracle and the retained search handoff oracle |
+| `npm run test:unit` | Checks the shared search and detail oracles against false-pass cases |
 | `npm run typecheck` | Checks the Cypress specs and configuration with TypeScript |
 | `OPERATOR="Your Name" node scripts/run-mcp-case.mjs TC19` | Runs a cart case (TC19–TC24) through Claude and Playwright MCP. Uses your Claude account. |
 | `npm run report:summary` | Rebuilds `results/SUMMARY.md` from the recorded results |
@@ -42,7 +42,7 @@ For an interactive, supervised MCP session, open this folder in Claude Code and 
 | `report/sections/`, `presentation/` | Report and presentation drafts per member |
 | `docs/team-responsibilities.md` | Who owns, reviews and presents what |
 | `docs/test-cases/cart-TC19-TC24.md` | Reviewed cart cases and corrections to the AI draft |
-| `docs/comparison-CMP02.md` | Dereck's TC07/FR03 scenario, evidence, and search-oracle handoff for Kartik |
+| `docs/comparison-CMP02.md` | Dereck's TC07/FR03 scenario, evidence and integration notes |
 | `prompts/` | Cart execution prompt (P03) and the P02 refinement experiment |
 | `fixtures/comparison-scenarios.json` | Frozen comparison scenarios |
 | `evidence/{run-id}/{case-id}/` | Transcripts and screenshots |
