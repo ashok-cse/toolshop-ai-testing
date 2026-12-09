@@ -1,0 +1,451 @@
+{
+  "source": "https://api-with-bugs.practicesoftwaretesting.com/docs",
+  "retrieved_on": "2026-12-09",
+  "source_sha256": "4f3e8d5b1d78c1a5bba104c45964afea9e2a40af7f89daf5dd3e6f596dd3f603",
+  "openapi": "3.0.0",
+  "api_version": "5.0.0",
+  "operations": {
+    "/products": {
+      "tags": [
+        "Product"
+      ],
+      "summary": "Retrieve all products",
+      "description": "Retrieve all products",
+      "operationId": "getProducts",
+      "parameters": [
+        {
+          "name": "by_brand",
+          "in": "query",
+          "description": "Id of brand",
+          "required": false,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "by_category",
+          "in": "query",
+          "description": "Id of category",
+          "required": false,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "is_rental",
+          "in": "query",
+          "description": "Indication if we like to retrieve rentals products",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "between",
+          "in": "query",
+          "description": "Can be used to define a price range, like: price,10,30",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "description": "Can be used to sort based on specific column value, like: name,asc OR name,desc OR price,asc OR price,desc",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "PaginatedProductResponse",
+                "properties": {
+                  "current_page": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "data": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/ProductResponse"
+                    }
+                  },
+                  "next_page_url": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "path": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "per_page": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "prev_page_url": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "to": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "total": {
+                    "type": "integer",
+                    "example": 1
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "404": {
+          "$ref": "#/components/responses/ItemNotFoundResponse"
+        },
+        "405": {
+          "$ref": "#/components/responses/MethodNotAllowedResponse"
+        }
+      }
+    },
+    "/products/{productId}": {
+      "tags": [
+        "Product"
+      ],
+      "summary": "Retrieve specific product",
+      "description": "Retrieve specific product",
+      "operationId": "getProduct",
+      "parameters": [
+        {
+          "name": "productId",
+          "in": "path",
+          "description": "The productId parameter in path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          },
+          "example": 1
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BrandResponse"
+              }
+            }
+          }
+        },
+        "404": {
+          "$ref": "#/components/responses/ItemNotFoundResponse"
+        },
+        "405": {
+          "$ref": "#/components/responses/MethodNotAllowedResponse"
+        }
+      }
+    },
+    "/products/search": {
+      "tags": [
+        "Product"
+      ],
+      "summary": "Retrieve specific products matching the search query",
+      "description": "Search is performed on the `name` column",
+      "operationId": "searchProduct",
+      "parameters": [
+        {
+          "name": "q",
+          "in": "query",
+          "description": "A query phrase",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "PaginatedProductResponse",
+                "properties": {
+                  "current_page": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "data": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/ProductResponse"
+                    }
+                  },
+                  "next_page_url": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "path": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "per_page": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "prev_page_url": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "to": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "total": {
+                    "type": "integer",
+                    "example": 1
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "404": {
+          "$ref": "#/components/responses/ItemNotFoundResponse"
+        },
+        "405": {
+          "$ref": "#/components/responses/MethodNotAllowedResponse"
+        }
+      }
+    },
+    "/brands": {
+      "tags": [
+        "Brand"
+      ],
+      "summary": "Retrieve all brands",
+      "description": "Retrieve all brands",
+      "operationId": "getBrands",
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/BrandResponse"
+                }
+              }
+            }
+          }
+        },
+        "404": {
+          "$ref": "#/components/responses/ResourceNotFoundResponse"
+        },
+        "405": {
+          "$ref": "#/components/responses/MethodNotAllowedResponse"
+        }
+      }
+    },
+    "/categories": {
+      "tags": [
+        "Category"
+      ],
+      "summary": "Retrieve all categories",
+      "description": "Retrieve all categories",
+      "operationId": "getCategories",
+      "responses": {
+        "200": {
+          "description": "Successful operation",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CategoryResponse"
+                }
+              }
+            }
+          }
+        },
+        "404": {
+          "$ref": "#/components/responses/ResourceNotFoundResponse"
+        },
+        "405": {
+          "$ref": "#/components/responses/MethodNotAllowedResponse"
+        }
+      }
+    }
+  },
+  "schemas": {
+    "ProductResponse": {
+      "title": "ProductResponse",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "example": 1
+        },
+        "name": {
+          "type": "string",
+          "example": "new brand"
+        },
+        "description": {
+          "type": "string",
+          "example": "Lorum ipsum"
+        },
+        "price": {
+          "type": "number",
+          "example": 9.99
+        },
+        "is_location_offer": {
+          "type": "integer",
+          "example": 1
+        },
+        "is_rental": {
+          "type": "integer",
+          "example": 0
+        },
+        "co2_rating": {
+          "type": "string",
+          "example": "B",
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        "is_eco_friendly": {
+          "type": "boolean",
+          "example": true
+        },
+        "brand": {
+          "$ref": "#/components/schemas/BrandResponse"
+        },
+        "category": {
+          "$ref": "#/components/schemas/CategoryResponse"
+        },
+        "product_image": {
+          "$ref": "#/components/schemas/ImageResponse"
+        }
+      },
+      "type": "object"
+    },
+    "BrandResponse": {
+      "title": "BrandResponse",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string",
+          "example": "new brand"
+        },
+        "slug": {
+          "type": "string",
+          "example": "new-brand"
+        }
+      },
+      "type": "object"
+    },
+    "CategoryResponse": {
+      "title": "CategoryResponse",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "parent_id": {
+          "type": "integer",
+          "nullable": true
+        },
+        "name": {
+          "type": "string",
+          "example": "new category"
+        },
+        "slug": {
+          "type": "string",
+          "example": "new-category"
+        }
+      },
+      "type": "object"
+    },
+    "ImageResponse": {
+      "title": "ImageResponse",
+      "properties": {
+        "by_name": {
+          "type": "string"
+        },
+        "by_url": {
+          "type": "string"
+        },
+        "source_name": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "file_name": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string",
+          "example": "2022-08-01 08:24:56"
+        },
+        "id": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "local_required_fields": {
+    "ProductResponse": [
+      "id",
+      "name",
+      "description",
+      "price",
+      "is_location_offer",
+      "is_rental",
+      "co2_rating",
+      "is_eco_friendly",
+      "brand",
+      "category",
+      "product_image"
+    ],
+    "BrandResponse": [
+      "id",
+      "name",
+      "slug"
+    ],
+    "CategoryResponse": [
+      "id",
+      "parent_id",
+      "name",
+      "slug"
+    ],
+    "ImageResponse": [
+      "id",
+      "file_name",
+      "title"
+    ]
+  },
+  "notes": [
+    "Selected GET operations and referenced schemas from the live OpenAPI document; not the course PRD.",
+    "Required fields are a proposed local consumer profile. Upstream schemas declare no required list.",
+    "The upstream GET /products/{productId} 200 schema incorrectly references BrandResponse. API03 uses the explicit local ProductResponse profile, not that reference.",
+    "Pagination checks use the documented shared fields plus observed last_page/from fields under local assumptions; omitted optional fields are not failures."
+  ]
+}

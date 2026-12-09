@@ -15,6 +15,7 @@
     "typescript": "7.0.2"
   },
   "scripts": {
+    "test:api": "node scripts/run-api.mjs",
     "test:unit": "node --test tests/*.test.mjs",
     "test:cmp02:cypress": "cypress run --browser chrome --spec cypress/e2e/comparison.cy.ts --expose comparisonCase=CMP02",
     "test:cmp02:selenium": "node --test --test-concurrency=1 --test-name-pattern=CMP02 selenium/comparison.test.mjs",
