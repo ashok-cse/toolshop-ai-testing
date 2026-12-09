@@ -49,7 +49,7 @@ MCP execution, 9 December 2026, run `2026-12-09T175520Z_mcp_82d5362` (`claude-op
 | TC11a–b | Pass | First and last related products open their own pages, same category |
 | TC12 | Pass | Quantity 3 reaches the cart (the line total `$00.00` is cart defect D02) |
 
-Of 22 child cases, 10 passed, 10 failed and 2 were Blocked. As with the cart and filter cases, a high failure rate is expected on a site built with deliberate bugs; the failures are spread over search matching, empty and special inputs, the details page for an unknown ID, and the +/− buttons.
+Of 22 child cases, 12 passed, 8 failed and 2 were Blocked. As with the cart and filter cases, failures are expected on a site built with deliberate bugs; they are spread over search matching, empty and special inputs, the details page for an unknown ID, and the +/− buttons.
 
 **The two Blocked results are a limit of the agent's view, not of the site.** The agent reads the page through an accessibility snapshot. It could not see the value of an empty search field (TC06a, check E6) or whether an image had loaded (TC07a, E4). In both cases the screenshot it saved shows the expected state (an empty field; the product image), so after human review both should become Pass. The checks will be reworded so that they name something in the snapshot.
 
