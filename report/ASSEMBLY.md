@@ -1,8 +1,8 @@
 # Report and slide assembly (Krishna Kumar)
 
-Working plan for putting the final report and slides together. Krishna assembles (`docs/team-responsibilities.md`); each member writes the sections for their own work. **The chapter list below is a proposal; align it with the PRD's required report structure before writing more.**
+Working plan for putting the final report and slides together. `npm run report:assemble` builds `report/REPORT.md` from the sections in this chapter order and lists the missing parts; rerun it after any section changes and never edit `REPORT.md` by hand. Krishna assembles (`docs/team-responsibilities.md`); each member writes the sections for their own work. **The chapter list below is a proposal; align it with the PRD's required report structure before writing more.**
 
-Target: at least 25 pages without cover and references (`docs/submission-checklist.md`). At about 400–450 words per page with tables and figures, that is roughly 9,000–11,000 words. Drafts so far: about 7,300 words (Ashok 1,740, Kartik 2,140, Krishna 1,870, shared chapters 1,550), status 9 Dec 2026 evening; Dereck's section is still missing.
+Target: at least 25 pages without cover and references (`docs/submission-checklist.md`). At about 400–450 words per page with tables and figures, that is roughly 9,000–11,000 words. Assembled draft (`report/REPORT.md`): about 7,800 words, roughly 18 pages, status 9 Dec 2026 evening; Dereck's API and CMP02 parts are still missing.
 
 ## Proposed chapters
 
@@ -10,7 +10,7 @@ Target: at least 25 pages without cover and references (`docs/submission-checkli
 |---|---|---|---|
 | 1 | Introduction: goal, system under test, scope and exclusions | README, PRD; `report/sections/shared.md` | Draft (Krishna) |
 | 2 | Environment and MCP setup | `report/sections/ashok.md` A; `results/environment/*.md` | Draft (Ashok); add Windows notes (Node PATH, Cypress download) |
-| 3 | Method: AI-assisted design, review, supervised execution, evidence and records | Ashok A–B, Krishna D; `lib/recorder.mjs` schema | Drafts to merge |
+| 3 | Method: AI-assisted design, review, supervised execution, evidence and records | `report/sections/shared.md` 3 (draws on Ashok A–B, Krishna D, `lib/recorder.mjs`) | Draft (Krishna) |
 | 4 | Requirements and test design, per module | Search/details (Kartik), filter/sort and usability (Krishna A, C), cart (Ashok B), API (Dereck) | API section missing |
 | 5 | Execution results, per module | Krishna B, C; Ashok C; Kartik; `results/SUMMARY.md` | API section missing |
 | 6 | Defects D01–D18 | `results/defects.md`; `report/sections/shared.md` | Summary drafted (Krishna) |
