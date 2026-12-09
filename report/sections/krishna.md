@@ -112,6 +112,7 @@ I reviewed Ashok's cart cases and defects from the stored evidence (`docs/review
 
 ## G. Limitations
 
+- Several run IDs end in `-dirty`: the case or prompt files had uncommitted changes when they ran. The exact prompt is saved as `prompt.md` in each run's evidence folder, so these runs stay traceable.
 - Every verdict awaits human review. Each case was run once, headless, in Chrome at 1280×900.
 - The expected results depend on assumptions K1–K6 and on the API being a correct oracle (K6).
 - The UX check titles are not yet matched to the PRD.
