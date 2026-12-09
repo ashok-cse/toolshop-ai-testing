@@ -23,7 +23,9 @@ Each member runs or supervises their own MCP cases, writes the results section f
 | MV01 | Ashok | Not started (manual) |
 | TC01–TC12, CMP01 | Kartik | Done, results await review by Dereck (PRs #15, #21); 12 Pass, 8 Fail, 2 Blocked; defects D12–D17 (PR #22); CMP01 strict oracle, Fail in both tools |
 | Requirements and test-plan draft; reviews of Krishna Kumar's work | Kartik | Test plan in review (PR #39); reviews of TC13–TC18 and D07–D11 done (PRs #14, #27); P01/P02 for search and details open |
-| API01–API12, CMP02 | Dereck | Not started |
+| CMP02 (TC07/FR03) | Dereck | Implemented and merged in PR #37; Pass in Cypress and Selenium; independent review of automated verdicts remains pending |
+| API01–API12, data discovery/schema checks | Dereck | Open; API case file, dedicated runner and execution results are not yet committed |
+| Report, P04 and presentation | Dereck | CMP02/method/strategy/risk report text, P04 analysis prompt and 5:00–7:30 presentation draft prepared; API results section remains open |
 | TC13–TC18, UX01–UX06, CMP03 | Krishna Kumar | Done, results await human review; reviewed by Kartik (PRs #14, #27). TC13–TC18 rerun on Sonnet; defects D07–D11; CMP03 Fail in Cypress and Selenium (D07) |
 | MV02 | Dereck | Not started |
 | MV04 | Krishna Kumar | Not done by hand: replaced by the AI-driven visible-browser run of TC23b (PR #44, Fail) at Krishna's decision; deviation disclosed |
