@@ -1,5 +1,5 @@
 // Appends one review record for one run record. Run it yourself after checking the evidence;
-// a review is a person's decision, so never generate these automatically.
+// a review is a person's decision. AI-assisted records are allowed only if the reviewer name says so ("AI check for <name>").
 // Example:
 //   node scripts/review.mjs --run 2026-12-08T215321Z_mcp_nocommit --case TC20a --reviewer "Krishna Kumar" \
 //     --decision confirmed --class "application defect" --defects D01 --checked TC20a.png --note "Screenshot shows qty 2"

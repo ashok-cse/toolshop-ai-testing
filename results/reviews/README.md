@@ -2,7 +2,9 @@
 
 Run records in `results/runs/` are append-only and are never edited. A person's decision about one of them is a separate **review record** here. `npm run report:summary` shows the two side by side.
 
-Add one with `node scripts/review.mjs` **after looking at the evidence yourself**. A review is a person's judgement: never generate review records with an AI tool or a script loop.
+Add one with `node scripts/review.mjs` **after looking at the evidence yourself**. A review is a person's judgement.
+
+**AI-assisted records** are allowed if they are labelled: the reviewer name must start with `AI check for` followed by the member's name, and the note must say what the AI looked at. They are not human reviews, and the report must disclose them (PRD 9.1). Ashok's defect links and the superseded records in `ai-check-for-ashok-kumar-meena.jsonl` were made this way on 9 Dec 2026, at his decision.
 
 | Option | Meaning |
 |---|---|

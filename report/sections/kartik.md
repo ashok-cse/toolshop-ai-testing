@@ -53,7 +53,9 @@ Of 22 child cases, 12 passed, 8 failed and 2 were Blocked. As with the cart and 
 
 **The two Blocked results are a limit of the agent's view, not of the site.** The agent reads the page through an accessibility snapshot. It could not see the value of an empty search field (TC06a, check E6) or whether an image had loaded (TC07a, E4). In both cases the screenshot it saved shows the expected state (an empty field; the product image), so after human review both should become Pass. The checks will be reworded so that they name something in the snapshot.
 
-**TC08c is a weak pass.** "−" at 1 leaves 1, as required, but TC08b shows that "−" does nothing at all, so the case does not show that the minimum is enforced. It will be replaced by a case that types 2 and presses "−" twice.
+**TC08c was a weak pass.** "−" at 1 left 1, as required, but TC08b shows that "−" does nothing at all, so the case did not show that the minimum is enforced. It was replaced by a case that types 2 and presses "−" twice; in the rerun it fails on the first step (D17), as a broken "−" should make it.
+
+**Rewording the two Blocked checks did not help** (rerun `2026-12-09T185610Z_mcp_85ecf61`, Sonnet, $0.55 for three sessions). The checks now asked the agent to judge from a screenshot, but in this runner the screenshot tool saves the image without returning it to the agent, so TC06a and TC07a were Blocked again; TC07a's agent also tried a page script to read the image state, which the runner refused. The lesson for the method: an agent that sees the page only as an accessibility snapshot cannot judge visual properties, and those checks need a person or a runner that returns images. The other children of TC06–TC08 repeated their first-run verdicts on a second model.
 
 Cost and time (the whole agent session): $0.19–$0.56 per session, $3.98 for the 12 Opus sessions, and $0.27 for the Sonnet TC09 rerun; 24–92 s per session, with 8–59 browser calls.
 
@@ -107,8 +109,8 @@ The figures describe these runs only. The scripts' times are mostly the wait for
 - Every verdict awaits human review. Each case was run once (TC09 twice), headless, in Chrome at 1280×900.
 - The expected results depend on S1–S3 and D1–D6, which are not yet confirmed by the team, and on the catalogue of 9 Dec; the shop's data is shared and changed during the project.
 - Only PD1 has a PRD ID. The others are local labels until the PRD mapping is confirmed.
-- The agent could not read empty field values or image loading from the accessibility snapshot (TC06a, TC07a), and could not read the browser console or network, so D14 does not say whether a request was sent.
-- Two models were used: Opus for TC01–TC12, Sonnet for the TC09 rerun. The model is recorded in each record's `tool` field.
+- The agent could not read empty field values or image loading from the accessibility snapshot (TC06a, TC07a), even when the check named a screenshot, and could not read the browser console or network, so D14 does not say whether a request was sent.
+- Two models were used: Opus for TC01–TC12, Sonnet for the TC09 and TC06–TC08 reruns. The model is recorded in each record's `tool` field.
 - Two cited runs end in `-dirty`: files had uncommitted changes when they ran. The exact prompt is saved with each run.
 
 *To add:* MV03 (manual reproduction of a filter/sort case, suggested D07); the human review of the 26 TC01–TC12 records.

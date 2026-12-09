@@ -1,0 +1,121 @@
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - text: View the
+    - link "Documentation" [ref=e4] [cursor=pointer]:
+      - /url: https://testsmith-io.github.io/practice-software-testing/#/
+    - text: for this application.
+  - generic [ref=e5]:
+    - generic [ref=e7]:
+      - generic [ref=e8]: 🐛 Bug Hunting Mode - Find & Report Bugs!
+      - button "Bug Hunting Guide" [ref=e9] [cursor=pointer]
+    - navigation [ref=e10]:
+      - generic [ref=e11]:
+        - link "Practice Software Testing - Toolshop" [ref=e12] [cursor=pointer]:
+          - /url: /
+        - menubar "Main menu" [ref=e15]:
+          - menuitem [ref=e16]:
+            - link "Home" [ref=e17] [cursor=pointer]:
+              - /url: "#/contact"
+          - menuitem [ref=e18]:
+            - button "Categories" [ref=e19] [cursor=pointer]
+          - menuitem [ref=e20]:
+            - link "Contakt" [ref=e21] [cursor=pointer]:
+              - /url: "#/contact"
+          - menuitem [ref=e22]:
+            - link "Sign in" [ref=e23] [cursor=pointer]:
+              - /url: "#/auth/login"
+  - generic [ref=e298]:
+    - generic [ref=e299]:
+      - figure "Photo by Helinton Fantin on Unsplash." [ref=e301]:
+        - generic [ref=e302]:
+          - img "A generic square placeholder image with rounded corners in a figure." [ref=e303]
+          - generic [ref=e304]: ECO
+        - generic [ref=e305]:
+          - text: Photo by
+          - link "Helinton Fantin" [ref=e306] [cursor=pointer]:
+            - /url: https://unsplash.com/@fantin
+          - text: "on"
+          - link "Unsplash" [ref=e307] [cursor=pointer]:
+            - /url: https://unsplash.com/photos/W8BNwvOvW4M
+          - text: .
+      - generic [ref=e308]:
+        - heading "Combination Pliers" [level=1] [ref=e309]
+        - paragraph [ref=e310]:
+          - generic "category" [ref=e311]: Pliers
+          - generic "brand" [ref=e312]: Brand name 1
+          - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e313]:
+            - text: "CO₂:"
+            - generic [ref=e314]: A
+            - generic [ref=e315]: B
+            - generic [ref=e316]: C
+            - generic [ref=e317]: D
+            - generic [ref=e318]: E
+        - generic [ref=e319]: $14.15
+        - paragraph [ref=e320]: Versatile combination pliers designed for gripping, bending, and cutting wire with ease. Featuring chrome vanadium steel construction with induction-hardened cutting edges, these pliers deliver excellent grip and leverage for a wide range of tasks. The precision-machined jaws combine flat gripping surfaces with a pipe-grip section and integrated wire cutter for true multi-purpose functionality. Ergonomic bi-component handles reduce hand fatigue during extended use and provide a secure hold even with oily or gloved hands. The joint is precisely fitted to eliminate play and ensure smooth operation over thousands of cycles. Ideal for electricians, mechanics, and DIY enthusiasts tackling everyday projects around the workshop or job site.
+        - generic [ref=e321]:
+          - button "" [active] [ref=e322] [cursor=pointer]
+          - spinbutton [ref=e324]: "3"
+          - button "+" [ref=e325] [cursor=pointer]
+        - generic [ref=e327]:
+          - button " Add to cart" [ref=e328] [cursor=pointer]:
+            - generic [ref=e329]: 
+            - text: Add to cart
+          - button " Add to favourites" [ref=e330] [cursor=pointer]:
+            - generic [ref=e331]: 
+            - text: Add to favourites
+    - separator [ref=e332]
+    - generic [ref=e333]:
+      - heading "Reltded products" [level=1] [ref=e334]
+      - generic [ref=e336]:
+        - link [ref=e337] [cursor=pointer]:
+          - /url: "#/product/2"
+          - generic [ref=e340]:
+            - heading "Pliers" [level=5] [ref=e341]
+            - link "More information" [ref=e342]:
+              - /url: "#"
+        - link [ref=e343] [cursor=pointer]:
+          - /url: "#/product/4"
+          - generic [ref=e346]:
+            - heading "Long Nose Pliers" [level=5] [ref=e347]
+            - link "More information" [ref=e348]:
+              - /url: "#"
+        - link [ref=e349] [cursor=pointer]:
+          - /url: "#/product/3"
+          - generic [ref=e352]:
+            - heading "Bolt Cutters" [level=5] [ref=e353]
+            - link "More information" [ref=e354]:
+              - /url: "#"
+        - link [ref=e355] [cursor=pointer]:
+          - /url: "#/product/5"
+          - generic [ref=e358]:
+            - heading "Slip Joint Pliers" [level=5] [ref=e359]
+            - link "More information" [ref=e360]:
+              - /url: "#"
+  - contentinfo [ref=e75]:
+    - generic [ref=e77]:
+      - generic [ref=e78]: Learn & Explore
+      - generic [ref=e79]:
+        - link "Learn Test Automation Hands-on courses for Playwright, Robot Framework, APIs and more" [ref=e81] [cursor=pointer]:
+          - /url: https://onlinecourses.testsmith.io
+          - generic [ref=e84]:
+            - generic [ref=e85]: Learn Test Automation
+            - text: Hands-on courses for Playwright, Robot Framework, APIs and more
+        - link "API Spector Open-source API testing, mocking and contract testing" [ref=e87] [cursor=pointer]:
+          - /url: https://api-spector.dev
+          - generic [ref=e90]:
+            - generic [ref=e91]: API Spector
+            - text: Open-source API testing, mocking and contract testing
+        - link "GitHub Source code, issues and contributions" [ref=e93] [cursor=pointer]:
+          - /url: https://github.com/testsmith-io/practice-software-testing
+          - generic [ref=e96]:
+            - generic [ref=e97]: GitHub
+            - text: Source code, issues and contributions
+    - paragraph [ref=e99]:
+      - text: This is a DEMO application, used for software testing training purpose. | Banner photo by
+      - link "Barn Images" [ref=e100] [cursor=pointer]:
+        - /url: https://unsplash.com/@barnimages
+      - text: "on"
+      - link "Unsplash" [ref=e101] [cursor=pointer]:
+        - /url: https://unsplash.com/photos/t5YUoHW6zRo
+      - text: .
+  - button "Open chat" [ref=e103] [cursor=pointer]

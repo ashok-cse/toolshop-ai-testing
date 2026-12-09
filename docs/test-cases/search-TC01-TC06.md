@@ -46,7 +46,7 @@ Checks:
 | E3 | Every listed product is in the expected set (S1) |
 | E4 | No product cards are listed |
 | E5 | A visible message says that no products were found |
-| E6 | The search field is empty |
+| E6 | The search field shows no text. The accessibility snapshot may omit an empty field's value, so judge E6 from a screenshot of the search field taken after the last step: true if the field is visibly empty |
 | E7 | The listing shows the same names, in the same order, as the initial listing |
 | E8 | No search caption is shown |
 
@@ -79,6 +79,10 @@ These shaped the cases. Each needs an MCP run and a human check before it is rep
 - One scripted search for `Pliers` in a fresh page showed the unfiltered 9 cards, while an earlier one showed the 4 pliers. The cause is unknown; check timing before reporting it.
 - The listing has category and brand filters; they belong to TC13–TC18 (Krishna Kumar), not here.
 
+## Revisions after the first run
+
+- **E6 (draft 2, 9 Dec):** in run `2026-12-09T175520Z_mcp_82d5362` the agent marked TC06a Blocked because the snapshot does not show an empty field's value. E6 now names what to observe (a screenshot of the field). Rerun of TC06 below.
+
 ## Execution status (MCP, awaiting human review)
 
 Run `2026-12-09T175520Z_mcp_82d5362`, 9 Dec 2026, operator Karthik, model `claude-opus-5-5`, Playwright MCP 0.0.86, headless Chrome 1280×900. Records: `results/runs/2026-12-09T175520Z_mcp_82d5362.jsonl`; evidence: `evidence/2026-12-09T175520Z_mcp_82d5362/`. **Every verdict awaits human review.** The "first check" column is an AI-assisted look at the stored screenshots and records, not the review itself.
@@ -99,3 +103,15 @@ Notes for the reviewer:
 - TC01 and TC02 fail only through assumption S1 (whole term in the name). If the team decides that a multi-word search may match any word, both become Pass; the exact product was listed first in both.
 - E6 cannot be read through the accessibility snapshot. For the next draft, reword it as "the field shows no text in the screenshot", or let the reviewer decide it from the screenshot.
 - The search button is labelled "Serch" (UX finding, see Krishna's UX cases).
+
+### Rerun of TC06 after the E6 revision
+
+Run `2026-12-09T185610Z_mcp_85ecf61` (`claude-sonnet-5-5`, operator Karthik, $0.21 for the session).
+
+| Child | Verdict | Checks | Observation | Human check of evidence (draft, for the reviewer) |
+|---|---|---|---|---|
+| TC06a | Blocked | E6 not judged; E7, E8 true | Reset restored the initial 9 cards in order and removed the caption | The agent reported that the screenshot tool returned no image to it, so the rewording did not help. `TC06a.png` shows an empty search field: E6 looks true, **suggest Pass after review** |
+| TC06b | Fail | E7, E8 false (E6 not judged) | After clearing the field and clicking Search, "Searched for: Pliers" and its 4 results stayed | Agrees with the first run (D15) |
+
+**Lesson:** in this runner the agent can save a screenshot but cannot see it, so a check can only be judged from the accessibility snapshot. A check the snapshot cannot show (an empty field's value) stays Blocked and is settled by a person from the screenshot. Rewording the check is not enough; a runner that returns screenshot images to the agent would be.
+
