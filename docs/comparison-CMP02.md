@@ -151,3 +151,31 @@ TypeScript and all eleven unit checks pass after integration. These run IDs have
 the `-dirty` suffix because the restored evidence documentation was pending
 commit during validation. All earlier evidence, including the first corrected
 TC07 runs, was restored after the rebase and remains in the generated summary.
+
+## Current-main integration for peer review
+
+Implementation `0004e28` includes main `c6914f0`. All four comparison cases are
+registered in the shared Cypress and Selenium files. CMP01 and CMP03 retain
+main's strict search and catalogue-based sorting logic and frozen contracts.
+The obsolete CMP02 search prototype is absent from the current source.
+
+| Framework | CMP01 | CMP02 | CMP03 | CMP04 | Run |
+|---|---|---|---|---|---|
+| Cypress | Fail | Pass | Fail | Pass | `2026-12-09T184534Z_cypress_0004e28` |
+| Selenium | Fail | Pass | Fail | Pass | `2026-12-09T184534Z_selenium_0004e28` |
+
+CMP02 again observes Combination Pliers at $14.15 on its card and detail page,
+with matching routes and names. Each run includes listing/detail screenshots
+and `observed.json`. The other cases retain their own test data and have no
+CMP02 observation attached. CMP01 reports the existing five extra hammers for
+Thor Hammer; CMP03 reports the existing descending order for Low–High. Both full
+suite commands therefore exit nonzero, while CMP02 and CMP04 each pass.
+
+TypeScript and all thirteen oracle unit checks pass. The generated summary
+preserves all earlier attempts and reports no broken evidence links. The fresh
+runs are tied to the clean implementation commit above. Reviewer fields remain
+pending; this PR requests peer review rather than marking the evidence reviewed.
+
+This contribution covers CMP02. Dereck's API01–API12, broader data/schema checks,
+API report and strategy/risk sections, P04, MV02, setup evidence, contribution
+row and presentation segment remain separate deliverables per the team file.

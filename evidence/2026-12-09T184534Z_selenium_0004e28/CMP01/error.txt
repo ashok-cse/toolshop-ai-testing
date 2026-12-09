@@ -1,0 +1,12 @@
+https://with-bugs.practicesoftwaretesting.com/#/
+AssertionError [ERR_ASSERTION]: {"caption":"Searched for: Thor Hammer","names":["Thor Hammer","Hammer","Claw Hammer with Fiberglass Handle","Court Hammer","Claw Hammer with Shock Reduction Grip","Claw Hammer"]}
++ actual - expected
+
++ [
++   'E3 not matching "Thor Hammer": ["Hammer","Claw Hammer with Fiberglass Handle","Court Hammer","Claw Hammer with Shock Reduction Grip","Claw Hammer"]'
++ ]
+- []
+
+    at file:///Users/cobbyiswinning/toolshop-ai-testing/selenium/comparison.test.mjs:147:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///Users/cobbyiswinning/toolshop-ai-testing/selenium/comparison.test.mjs:50:11
