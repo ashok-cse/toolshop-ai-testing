@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { ascendingFailures, collectPages, pageFailures, productFailures, referenceFailures, schemaFailures, setFailures } from '../lib/api-checks.mjs';
+import { ascendingFailures, collectPages, pageFailures, productFailures, referenceFailures, schemaFailures, searchProductFailures, setFailures } from '../lib/api-checks.mjs';
 import { apiUrl, getApi } from '../lib/api-client.mjs';
 
 const contract = JSON.parse(readFileSync(new URL('../fixtures/api-contract.json', import.meta.url), 'utf8'));
@@ -20,6 +20,11 @@ test('product profile rejects missing fields, malformed money and broken relatio
   for (const patch of [{ price: '14.15' }, { price: NaN }, { price: -1 }, { price: 1.001 }, { price: Number.MAX_SAFE_INTEGER }, { stock: -1 }, { name: '' }, { brand_id: 99 }, { is_rental: true }, { co2_rating: 'Z' }]) assert.ok(productFailures({ ...product, ...patch }, contract).length, JSON.stringify(patch));
   const missing = { ...product }; delete missing.price;
   assert.ok(productFailures(missing, contract).length);
+});
+
+test('search projection requires identity/name/price and checks optional fields without requiring catalog expansions', () => {
+  assert.deepEqual(searchProductFailures({ id: 1, name: 'Pliers', price: 14.15 }, contract), []);
+  for (const p of [{ id: 1, name: 'Pliers' }, { id: 1, name: 'Pliers', price: '14.15' }, { id: 1, name: 'Pliers', price: 14.15, brand: { id: '1' } }]) assert.ok(searchProductFailures(p, contract).length);
 });
 
 test('empty no-match page is valid; malformed JSON structures and omitted arrays are not', () => {

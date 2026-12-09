@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { getApi } from '../lib/api-client.mjs';
-import { ascendingFailures, collectPages, pageFailures, productFailures, referenceFailures, requireChecks, schemaFailures, setFailures } from '../lib/api-checks.mjs';
+import { ascendingFailures, collectPages, pageFailures, productFailures, referenceFailures, requireChecks, schemaFailures, searchProductFailures, setFailures } from '../lib/api-checks.mjs';
 import { evidenceDir, newRunId, relative, ROOT, writeRecord } from '../lib/recorder.mjs';
 import { resolveTargets } from '../lib/targets.mjs';
 
@@ -75,9 +75,11 @@ const handlers = {
   },
   API04: async (c) => {
     const products = await catalog(c);
-    const max = Math.max(...products.map((p) => p.id));
-    assert.ok(max < Number.MAX_SAFE_INTEGER, 'no safe unused ID');
-    c.data.absent_id = max + 1;
+    // max(default catalog)+1 is NOT absent: rentals are excluded by default.
+    // This reserved negative-test ID was observed as 404 during design. Its
+    // continued absence is a test-data assumption, not catalog completeness.
+    c.data.absent_id = 999999999;
+    if (products.some((p) => p.id === c.data.absent_id)) throw new Error('BLOCKED: reserved missing-product ID is now in the catalog');
     const body = await c.request(`/products/${c.data.absent_id}`, 404);
     assert.ok(body && typeof body.message === 'string' && body.message.trim(), '404 must contain a nonempty message');
     assert.equal(body.id, undefined, '404 must not return a product');
@@ -145,7 +147,7 @@ async function search(c, query) {
   if (query === 'zzzz-no-such-tool' && expected.length) throw new Error('BLOCKED: proposed no-match query now matches catalog data');
   const actual = await c.products(`/products/search?q=${encodeURIComponent(query)}`);
   c.data.actual_ids = actual.map((p) => p.id);
-  requireChecks([...actual.flatMap((p) => productFailures(p, contract)), ...setFailures(actual, expected)]);
+  requireChecks([...actual.flatMap((p) => searchProductFailures(p, contract)), ...setFailures(actual, expected)]);
   return { query, expected_ids: c.data.expected_ids, actual_ids: c.data.actual_ids };
 }
 

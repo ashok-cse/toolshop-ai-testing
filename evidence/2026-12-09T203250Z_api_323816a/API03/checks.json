@@ -1,0 +1,13 @@
+{
+  "case_id": "API03",
+  "profile": "fixtures/api-contract.json",
+  "status": "Pass",
+  "test_data": {
+    "product_id": 1
+  },
+  "actual": {
+    "product_id": 1,
+    "name": "Combination Pliers",
+    "price": 14.15
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "case_id": "API04",
+  "profile": "fixtures/api-contract.json",
+  "status": "Fail",
+  "test_data": {
+    "absent_id": 27
+  },
+  "actual": {
+    "error": "/products/27: HTTP 200, expected 404\n\n200 !== 404\n",
+    "stack": "AssertionError [ERR_ASSERTION]: /products/27: HTTP 200, expected 404\n\n200 !== 404\n\n    at Object.request (file:///Users/cobbyiswinning/toolshop-ai-testing/scripts/run-api.mjs:35:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Object.API04 (file:///Users/cobbyiswinning/toolshop-ai-testing/scripts/run-api.mjs:81:18)\n    at async file:///Users/cobbyiswinning/toolshop-ai-testing/scripts/run-api.mjs:155:18"
+  }
+}

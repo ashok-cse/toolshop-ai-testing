@@ -1,0 +1,9 @@
+{
+  "case_id": "API07",
+  "profile": "fixtures/api-contract.json",
+  "status": "Pass",
+  "test_data": {},
+  "actual": {
+    "checked_products": 26
+  }
+}

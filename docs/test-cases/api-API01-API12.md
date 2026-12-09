@@ -22,6 +22,9 @@ the cases, assumptions and recorded evidence have independent review.
 The upstream schemas do not declare required fields. The separate
 `local_required_fields` profile makes consumer requirements explicit: identity,
 name, description, price, flags, embedded resources and their core fields.
+Search uses a separate projection profile requiring only id/name/price, while
+checking other advertised fields when present. Catalog/detail require expanded
+resources because those cases test cross-resource discovery.
 Undocumented `stock`, foreign IDs, `last_page` and `from` are checked under local
 discovery/pagination assumptions. Optional advertised fields are checked when
 present; extra fields are allowed. This is a bounded schema subset, not a complete
@@ -44,7 +47,7 @@ are no accounts, mutations, checkout, performance claims or load tests.
 | API01 | AR1 | Fetch catalog page 1. HTTP 200; consistent page metadata; product field types, required consumer fields, safe nonnegative cent prices, stock, flags and matching embedded/foreign IDs | Schema/consumer profile; positive |
 | API02 | AR2 | Fetch every unfiltered catalog page. Correct page numbers/ranges/lengths; stable totals and page size; total distinct positive product IDs; every product meets the profile | Pagination boundaries and discovery integrity |
 | API03 | AR3 | Discover a catalog ID, then fetch its detail. HTTP 200; local product profile; id/name/description/price/stock/relationship IDs and flags agree with the catalog | Cross-endpoint consistency; mutable data limitation |
-| API04 | AR4 | Discover max catalog ID + 1 and fetch it. HTTP 404; nonempty JSON message; no returned product ID | Negative; documented 404; assumes complete stable catalog |
+| API04 | AR4 | Fetch the reserved missing-product ID `999999999`. HTTP 404; nonempty JSON message; no returned product ID | Negative; documented 404; assumes reserved ID remains unused |
 | API05 | AR5 | Fetch brands. HTTP 200; nonempty typed array; positive unique IDs and nonempty name/slug | Canonical data discovery/schema |
 | API06 | AR6 | Fetch categories. HTTP 200; typed nonempty array; unique positive IDs; nonempty names/slugs; every non-null parent exists; no parent cycles | Nullable boundary and hierarchy integrity |
 | API07 | AR7 | Resolve every catalog product's brand/category in the canonical lists. Embedded id/name/slug must agree | Referential integrity across endpoints |
@@ -59,8 +62,10 @@ Empty results are a valid page 1 with null `from/to`. Required test data is foun
 at run time; names, counts, stock and selected IDs are recorded rather than
 assumed constant. Search requires an existing whole-phrase match; API10 requires
 an absent term. If those preconditions disappear, the corresponding case is
-Blocked. API04's absent ID could be created after discovery; inspect for shared
-data drift before diagnosing a failed 404 check.
+Blocked. The default catalog excludes rentals. API04 therefore does not infer a missing
+ID from its maximum. The reserved high ID was observed as 404 during design; if
+it is created later, revise the test data after review rather than declaring a
+valid resource to be a defect.
 
 ## Execution and evidence
 
@@ -93,11 +98,11 @@ leaves reviewers empty and causes unreviewed, and does not modify prior attempts
 Saved response bodies should be inspected alongside checks before accepting a
 verdict; data drift and unconfirmed assumptions are alternatives to a defect.
 
-Eleven new unit regressions cover missing/nested fields, invalid money, nullable
+Twelve new unit regressions cover missing/nested fields, invalid money, nullable
 parents, malformed/empty pages, cross-page duplicate IDs, drifting totals,
 truncated pages, bounded traversal, extra/missing result members, sorting,
 canonical references, target guards, redirect handling and transport evidence.
-Together with the existing thirteen oracle checks, all 24 pass.
+Together with the existing thirteen oracle checks, all 25 pass.
 
 ## Execution status
 
