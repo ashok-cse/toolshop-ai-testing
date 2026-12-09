@@ -56,6 +56,14 @@ Start each child with OPEN. A child fails if any listed check is false; report e
 | TC24a | FR12 | ADD(P1,3); CART; SET(0) | Either E7–E10 (removed) or E1, E2, E5, E6 for P1×3 (rejected) | Invalid; boundary 0 |
 | TC24b | FR12 | ADD(P1,3); CART; SET(-1) | E1, E2, E5, E6 for P1×3 (rejected) | Invalid; negative |
 
+## Proposed additions (after Krishna's review)
+
+| ID | Req. | Steps | Expected | Technique | Status |
+|---|---|---|---|---|---|
+| TC24c | FR12 | ADD(P1,3); CART; SET(11) | E1, E2, E5, E6 for P1×3 (rejected) | Invalid; just above the maximum (C2) | Not run: waiting for Krishna to confirm C2. Run with `MCP_MODEL=claude-opus-5-5` to match the other cart runs |
+
+Gaps: G1, decimal (2.5), empty and non-numeric quantities in the cart field are not tested; G2, quantities above 10 reached by repeated adds from the product page (which allows 99) are not tested.
+
 ## Corrections made to the AI draft
 
 | # | Draft (v2) | Problem | Correction |
@@ -71,11 +79,11 @@ Start each child with OPEN. A child fails if any listed check is false; report e
 
 | Child | Verdict | Run | Defects |
 |---|---|---|---|
-| TC19 | Pass | 2026-12-08T215321Z_mcp_nocommit (also pilot 2026-12-08T215220Z) | D02, D06 seen outside listed checks |
+| TC19 | Pass | 2026-12-08T215321Z_mcp_nocommit (the pilot 2026-12-08T215220Z does not count) | D02, D06 seen outside listed checks |
 | TC20a, TC20b | Fail | 2026-12-08T215321Z_mcp_nocommit | D01 |
 | TC21a, b, c | Fail | 2026-12-09T052004Z_mcp_nocommit | D02 |
 | TC22 | Fail | 2026-12-08T215321Z_mcp_nocommit | D02 |
-| TC23a, b | Fail | 2026-12-09T052004Z_mcp_nocommit | D03 |
+| TC23a, b | Fail | 2026-12-09T052004Z_mcp_nocommit | D03, D18 |
 | TC24a | Fail | 2026-12-09T052004Z_mcp_nocommit | D04 |
 | TC24b | Fail | 2026-12-09T052004Z_mcp_nocommit | D05 |
 
