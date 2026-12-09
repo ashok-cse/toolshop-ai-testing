@@ -17,10 +17,23 @@ const WAIT = 15_000;
 const CARD = 'a[data-test^="product-"]';
 const css = (s) => By.css(s);
 
-const res = await fetch(`${api}/products`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(20_000) });
-if (!res.ok) throw new Error(`BLOCKED: catalog returned ${res.status}`);
-const product = (await res.json()).data.find((p) => p.stock > 0 && !p.is_rental);
-if (!product) throw new Error('BLOCKED: no in-stock product on page 1');
+// Test data is discovered inside each scenario, so a catalog problem is recorded as Blocked.
+let discovery;
+function discoverProduct() {
+  discovery ??= (async () => {
+    try {
+      const res = await fetch(`${api}/products`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(20_000) });
+      if (!res.ok) throw new Error(`catalog returned ${res.status}`);
+      const found = (await res.json()).data?.find((p) => p.stock > 0 && !p.is_rental);
+      if (!found) throw new Error('no in-stock product on page 1');
+      return found;
+    } catch (e) {
+      throw new Error(`BLOCKED: test data discovery failed: ${e.message}`);
+    }
+  })();
+  return discovery;
+}
+let product;
 
 // Read all texts in one script call so a re-render cannot leave stale elements half way through.
 const texts = (d, sel) => d.executeScript('return [...document.querySelectorAll(arguments[0])].map(e => e.innerText.trim())', sel);
@@ -43,6 +56,7 @@ function scenario(id, title, body) {
     const save = (name, content, enc) => { const f = path.join(dir, name); writeFileSync(f, content, enc); evidence.push(relative(f)); };
     let driver, error, started = new Date(), browser = 'chrome';
     try {
+      product = await discoverProduct();
       const { width, height } = scenarios.viewport;
       driver = await new Builder().forBrowser('chrome').setChromeOptions(new Options().addArguments('--headless=new', `--window-size=${width},${height}`)).build();
       browser = `chrome ${(await driver.getCapabilities()).getBrowserVersion()}`;
@@ -68,7 +82,7 @@ function scenario(id, title, body) {
       writeRecord({
         run_id: runId, case_id: id, requirement_ids: s.requirements, testing_area: 'Functional UI (comparison)', execution_mode: 'scripted',
         tool: `selenium-webdriver ${version} / ${browser}`, target: ui, started_at: started.toISOString(), ended_at: ended.toISOString(), duration_ms: ended - started,
-        test_data: { id: product.id, name: product.name, price: product.price }, expected_result: s.expected,
+        test_data: product ? { id: product.id, name: product.name, price: product.price } : null, expected_result: s.expected,
         actual_result: error ? String(error.message).slice(0, 1500) : 'All assertions held.',
         status: verdict(!error, error ? String(error) : ''), evidence_paths: evidence, notes: `Reuses ${s.case}.`,
       });

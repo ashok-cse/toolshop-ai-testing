@@ -8,8 +8,9 @@ describe('Tool comparison', () => {
   let product: Product;
 
   before(() => {
-    cy.request(`${Cypress.expose('api')}/products`).then(({ body }) => {
-      const found = body.data.find((p: Product) => p.stock > 0 && !p.is_rental);
+    cy.request({ url: `${Cypress.expose('api')}/products`, failOnStatusCode: false }).then(({ status, body }) => {
+      if (status !== 200) throw new Error(`BLOCKED: catalog returned ${status}`);
+      const found = body.data?.find((p: Product) => p.stock > 0 && !p.is_rental);
       if (!found) throw new Error('BLOCKED: no in-stock product on page 1');
       product = found;
       cy.task('testData', { id: found.id, name: found.name, price: found.price });
