@@ -2,9 +2,20 @@
 
 Author: Krishna Kumar. Reviewer: Kartik (reviewed 9 Dec 2026, `docs/reviews/filter-sort-TC13-TC18-review-notes.md`; changes accepted by Krishna Kumar, see "Corrections after review").
 Drafted with AI assistance (disclose under PRD 9.1). The controls are taken from the stored home-page snapshot (`evidence/2026-12-08T215321Z_mcp_nocommit/TC19/page-*.yml`).
-**Requirement IDs are TBD:** the PRD's filter and sort requirement numbers are not in the repo. Replace `FR-F?`/`FR-S?` before the report.
+**Traceability (deferred):** FL1–FL4 and SO1–SO2 are local working labels, not PRD IDs (same rule as the search and details cases, PR #21). The "PRD ID" column holds only confirmed IDs; "pending" means not yet confirmed, and no ID is guessed. Result records list only confirmed PRD IDs in `requirement_ids` (empty while pending, with a note naming the local label). Records made before this rule carry `FR-F?`/`FR-S?` in `requirement_ids`; they are kept as recorded and are not mappings. The report must state this until the PRD mapping is applied.
 
 ## Shared rules
+
+Working requirements (map to PRD IDs):
+
+| ID | Working requirement (local label) | PRD ID |
+|---|---|---|
+| FL1 | Ticking a category lists exactly the products of that category. | pending |
+| FL2 | Ticking a brand lists exactly the products of that brand. | pending |
+| FL3 | A category and a brand ticked together list the products matching both. | pending |
+| FL4 | The listing shows only products priced within the range the slider shows. | pending |
+| SO1 | Each sort option orders the whole listing as its label says. | pending |
+| SO2 | A filter and a sort can be combined in either order, and both stay applied. | pending |
 
 Assumptions (team to confirm):
 
@@ -66,18 +77,18 @@ Start each child with OPEN. A child fails if any listed check is false; report e
 
 ## Cases
 
-| ID | Req. | Steps | Expected | Technique |
-|---|---|---|---|---|
-| TC13 | FR-F? | CAT(Pliers); READ | F1, F2, F3, G1 | Positive; one sub-category |
-| TC14a | FR-F? | BRAND(Brand name 1); READ | F1, F2, F3, G1 | Positive; one brand |
-| TC14b | FR-F? | CAT(Pliers); BRAND(Brand name 1); READ | F1, F2, F3, G1 (K2). The set differs from Pliers alone, the brand alone and OR, so each wrong behaviour gives a different count | Combined filters |
-| TC15a | FR-F? | READ (no change) | F4 for the default range shown; F1–F3 for price 1–100 (K3) | Default state; products above 100 exist |
-| TC15b | FR-F? | PRICE(50); READ | F4; F1–F3 for price 1–50 | Reduced upper bound |
-| TC16 | FR-S? | SORT("Price (Low - High)"); READ | S1, S5, G1 (K1) | Positive; sort ascending (CMP03 reuses page 1) |
-| TC17a | FR-S? | SORT("Price (High - Low)"); READ | S2, S5, G1 | Sort descending |
-| TC17b | FR-S? | SORT("Name (A - Z)"); READ | S3, S5, G1 | Name order |
-| TC18a | FR-F?, FR-S? | CAT(Hammer); SORT("Price (Low - High)"); READ | F1–F3, S1, G1 for both | Filter then sort; state kept |
-| TC18b | FR-F?, FR-S? | SORT("Price (Low - High)"); PAGE(2); CAT(Hammer); READ | P1 (before READ), then as TC18a | Sort then filter, from page 2; order of actions and K5 |
+| ID | Local req. | PRD ID | Steps | Expected | Technique |
+|---|---|---|---|---|---|
+| TC13 | FL1 | pending | CAT(Pliers); READ | F1, F2, F3, G1 | Positive; one sub-category |
+| TC14a | FL2 | pending | BRAND(Brand name 1); READ | F1, F2, F3, G1 | Positive; one brand |
+| TC14b | FL3 | pending | CAT(Pliers); BRAND(Brand name 1); READ | F1, F2, F3, G1 (K2). The set differs from Pliers alone, the brand alone and OR, so each wrong behaviour gives a different count | Combined filters |
+| TC15a | FL4 | pending | READ (no change) | F4 for the default range shown; F1–F3 for price 1–100 (K3) | Default state; products above 100 exist |
+| TC15b | FL4 | pending | PRICE(50); READ | F4; F1–F3 for price 1–50 | Reduced upper bound |
+| TC16 | SO1 | pending | SORT("Price (Low - High)"); READ | S1, S5, G1 (K1) | Positive; sort ascending (CMP03 reuses page 1) |
+| TC17a | SO1 | pending | SORT("Price (High - Low)"); READ | S2, S5, G1 | Sort descending |
+| TC17b | SO1 | pending | SORT("Name (A - Z)"); READ | S3, S5, G1 | Name order |
+| TC18a | FL1, SO1, SO2 | pending | CAT(Hammer); SORT("Price (Low - High)"); READ | F1–F3, S1, G1 for both | Filter then sort; state kept |
+| TC18b | FL1, SO1, SO2 | pending | SORT("Price (Low - High)"); PAGE(2); CAT(Hammer); READ | P1 (before READ), then as TC18a | Sort then filter, from page 2; order of actions and K5 |
 
 The CO₂ sort options and the "Show only eco-friendly products" filter are not covered: a coverage gap. On 9 Dec, `GET /products?is_eco_friendly=1` returned all 26 products although only 19 are flagged eco-friendly, and UX03 found that the filter changes nothing in the UI.
 
@@ -98,7 +109,7 @@ Kartik's review (`docs/reviews/filter-sort-TC13-TC18-review-notes.md`); all acce
 
 ## Open questions for the reviewer
 
-1. Requirement IDs (see the top of this file).
+1. Requirement IDs: local labels FL1–FL4 and SO1–SO2 now, PRD IDs pending (see the top of this file).
 2. The six cases yield 11 children; is that acceptable, or should TC17 be reduced to price only?
 3. Is PRICE() through the keyboard acceptable to the team? Dragging is harder to repeat. Exact boundary prices (a product priced exactly at the maximum) are not targeted, because the data changes.
 

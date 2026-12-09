@@ -7,6 +7,7 @@ Rules:
 - Before every child after the first, call browser_close, so that the next child starts in a new isolated browser.
 - At the end of each child, take a screenshot named "<childID>.png" showing page 1 of the listing with the controls visible. Name any extra screenshot "<childID>-<short-name>.png" (for example "-page2").
 - For every check, report the values it compares: the list read in display order with page boundaries marked, and the expected list or set. Record every check, including those after a failed one. Do not retry to turn a failure into a pass. Do not guess causes.
+- In "requirement_ids", list only IDs from the case's "PRD ID" column. If it says "pending", give an empty list and name the local label (for example FL1, or the check ID) in "notes".
 - Pass: all listed checks observed true. Fail: an observed behaviour contradicts a check. Blocked: you could not reach a verdict (for example, the listing stays empty after 15 s); say why.
 
 End with exactly one fenced ```json block containing an array with one object per child:
