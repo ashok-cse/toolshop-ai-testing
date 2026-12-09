@@ -22,7 +22,7 @@ Version 2 was still not usable as is. It assumed a working header link to the li
 
 ## Rubric scores (0 absent, 1 partial, 2 complete)
 
-**Proposed, not final.** These scores came from an AI review of the two responses. Ashok must check each one against the responses and change any he disagrees with. Final scores are the team's.
+**Status: adopted at Ashok's instruction on 9 Dec 2026, without independent rescoring.** The scores came from an AI review of the two responses (disclose under PRD 9.1). No team member has rescored them; any member may still propose a change with evidence.
 
 | Criterion | V1 | V2 | Evidence |
 |---|---|---|---|

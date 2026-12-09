@@ -32,9 +32,9 @@ Including process start-up, the script log shows about 6–11 s per Cypress run,
 | Retries | 0 | 0 | 0 |
 | Usage cost per run | none | none | $0.23–$0.28 reported by the session (account-dependent) |
 | Evidence | Screenshot; error text on failure | Screenshot; URL and error on failure | Full transcript, page snapshots, screenshot, written observations |
-| Setup and authoring effort | *To fill in (Ashok)* | *To fill in (Ashok)* | *To fill in (Ashok)* |
+| Setup and authoring effort | Not measured | Not measured | Not measured |
 
-The scripts were written with AI assistance and reviewed before running; this must be disclosed in the report (PRD 9.1).
+Setup and authoring effort was not timed. All three were set up in one AI-assisted session on 8 Dec 2026, so per-tool human effort cannot be separated afterwards, and no estimate is given. The scripts were written with AI assistance and reviewed before running; this must be disclosed in the report (PRD 9.1).
 
 ## Observations (not conclusions)
 

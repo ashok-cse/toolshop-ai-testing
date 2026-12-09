@@ -5,7 +5,7 @@
 - [ ] Another member ran `npm ci` and the README commands on their machine
 - [ ] Krishna reviewed the cart cases; assumptions C1–C6 confirmed or changed
 - [ ] Every cart verdict reviewed by a person; failures classified
-- [ ] P02 rubric scored
+- [x] P02 rubric scored (AI-proposed scores adopted by Ashok, 9 Dec; disclose)
 - [ ] MV01 done by hand
 - [ ] CMP01–CMP03 added by Kartik, Dereck and Krishna; Selenium scope decided
 - [ ] All 24 UI cases have a result or an explained gap
