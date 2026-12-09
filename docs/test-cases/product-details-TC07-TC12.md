@@ -43,7 +43,7 @@ Checks:
 | E1 | The page heading equals the name recorded from the card |
 | E2 | The page price equals the price recorded from the card (D1) |
 | E3 | A non-empty description is shown |
-| E4 | A product image is shown (not a broken or empty image) |
+| E4 | A product image is shown. The snapshot does not show whether an image loaded, so judge E4 from a screenshot of the product area: true if a product photo is visible, false if a broken-image icon, alt text alone or an empty box is shown |
 | E5 | The quantity field shows the expected value |
 | E6 | After Tab, the field shows a whole number from 1 to 99, not the typed value; a message alone does not count (D3). Record the value shown as Q |
 | E7 | An "Out of stock" indication is visible |
@@ -67,7 +67,7 @@ Start each child with OPEN. A child fails if any listed check is false; report e
 | TC07b | PD1 | FR03 | Go to `/#/product/999999` directly | E13 | Negative; invalid ID |
 | TC08a | PD2 | pending | DETAILS(P1); PLUS | E5: 2 | Valid step up |
 | TC08b | PD2 | pending | DETAILS(P1); TYPE(3); MINUS | E5: 2 | Valid step down |
-| TC08c | PD2 | pending | DETAILS(P1); MINUS | E5: 1 | Lower boundary 1 (D2) |
+| TC08c | PD2 | pending | DETAILS(P1); TYPE(2); MINUS; record the value as V1; MINUS | E5: V1 = 1, and 1 after the second MINUS | Lower boundary 1 (D2): one valid step down to 1, then one step that must not go below 1 |
 | TC09a | PD3 | pending | DETAILS(P1); TYPE(0); click "Add to cart" once, wait 2 s | E6, E16 | Invalid; just below minimum |
 | TC09b | PD3 | pending | DETAILS(P1); TYPE(-1); click "Add to cart" once, wait 2 s | E6, E16 | Invalid; negative |
 | TC09c | PD3 | pending | DETAILS(P1); TYPE(99) | E5: 99 | Upper boundary (D3) |
@@ -89,6 +89,13 @@ These shaped the cases. Each needs an MCP run and a human check before it is rep
 - "Add to favourites" overlaps the "Add to cart" button, hiding part of its label (button boxes x 652–785 and 735–914).
 - The header logo image is broken (`broken.png`) on every page; the product's own image loads.
 - Product IDs follow listing order on page 1 (P1 is `#/product/1`), but the cases do not depend on it.
+
+## Revisions after the first run
+
+- **E4 (draft 2, 9 Dec):** TC07a was Blocked in run `2026-12-09T175520Z_mcp_82d5362` because the snapshot does not show whether an image loaded. E4 now names what to observe (a screenshot of the product area).
+- **TC08c (draft 2, 9 Dec):** the first version ("−" at 1 stays 1) passed even though "−" does nothing at all (TC08b, D17), so it could not show that the minimum is enforced. TC08c now first steps from 2 to 1, so a broken "−" fails the case instead of passing it. While D17 exists, TC08c is expected to fail on its first step; the boundary itself can be judged only after a fix.
+
+Reruns of TC06, TC07 and TC08 below.
 
 ## Execution status (MCP, awaiting human review)
 
@@ -122,4 +129,18 @@ Run `2026-12-09T181351Z_mcp_590fcef`, 9 Dec 2026, operator Karthik, model `claud
 | TC09b | Pass | Typed -1 → field 1 (Q=1); badge 1 | Agrees (record) |
 | TC09c | Pass | Typed 99 → kept | Agrees (record) |
 | TC09d | Pass | Typed 100 → field 99 (Q=99); badge 99 | TC09d.png shows 99 in the field; the badge is partly covered by the "Oeps, something went wrong." alert (cart defect D06), so its value comes from the snapshot |
+
+### Rerun of TC07 and TC08 after the E4 and TC08c revisions
+
+Run `2026-12-09T185610Z_mcp_85ecf61` (`claude-sonnet-5-5`, operator Karthik; TC07 $0.13, TC08 $0.21).
+
+| Child | Verdict | Checks | Observation | Human check of evidence (draft, for the reviewer) |
+|---|---|---|---|---|
+| TC07a | Blocked | E1–E3 true; E4 not judged | Name, price and description agree with the card | As for TC06a, no screenshot image reached the agent; it also tried to read the image's load state with a page script, which the runner refused. `TC07a.png` shows the product photo: E4 looks true, **suggest Pass after review** |
+| TC07b | Fail | E13 false | `#/product/999999`: empty "Reltded products" section, no "not found" message | Agrees with the first run (D16) |
+| TC08a | Fail | E5 false | "+" once: stayed 1 | Agrees (D17) |
+| TC08b | Fail | E5 false | 3, then "−" once: stayed 3 | Agrees (D17) |
+| TC08c | Fail | E5 false | 2, then "−": stayed 2 (V1 = 2, expected 1); second "−": still 2 | **New TC08c works as intended:** the broken "−" now fails the case instead of giving a weak pass (D17). The lower boundary itself cannot be judged until "−" works |
+
+Also seen: the product photo's alternative text is "A generic square placeholder image with rounded corners in a figure.", which does not describe the product (seen in both runs' snapshots). Passed to the usability checks (UX05) as a note; not a defect here.
 
