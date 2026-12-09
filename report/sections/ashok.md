@@ -1,6 +1,6 @@
 # Report sections: Ashok Kumar Meena (draft 1)
 
-**Status: draft.** The figures come from the records in `results/runs/` and `evidence/`. Verdicts are not yet reviewed by Krishna Kumar; update this draft after that review and after MV01. AI assistance used to write the scripts and this draft must be disclosed in the report's method section (PRD 9.1).
+**Status: draft.** The figures come from the records in `results/runs/` and `evidence/`. Verdicts are not yet reviewed by Krishna Kumar. Ashok's defect links were made with AI assistance and are labelled as such (`results/reviews/ai-check-for-ashok-kumar-meena.jsonl`). **MV01 was not done by hand:** at Ashok's decision it was replaced by an AI-driven run of TC08a in a visible Chrome (Fail; quantity stayed 1 after a click and after keyboard Enter on "+"), which this report discloses as a deviation from the PRD's manual-verification requirement. AI assistance used to write the scripts and this draft must be disclosed in the report's method section (PRD 9.1).
 
 ## A. Environment and MCP setup
 
