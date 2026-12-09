@@ -1,6 +1,6 @@
 # Shared report chapters (assembly draft 1, Krishna Kumar)
 
-**Status: draft.** Chapters 1, 12 and 13 of `report/ASSEMBLY.md`. Facts are taken from the repository on 9 Dec 2026; align the wording with the PRD before the final version. Drafted with AI assistance (see chapter 12).
+**Status: draft.** Chapters 1, 6, 10 (usability part), 12 and 13 of `report/ASSEMBLY.md`. Facts are taken from the repository on 9 Dec 2026; align the wording with the PRD before the final version. Drafted with AI assistance (see chapter 12).
 
 ## 1. Introduction
 
@@ -15,6 +15,50 @@ This project assesses the quality of the Toolshop demo shop in its deliberately 
 **A note on the test data.** The shop is a shared public demo whose data other users change. During this project categories and products were added, and on 9 Dec the whole Hand Tools category group disappeared from the category tree in the middle of a run. Cases therefore compute their expected data shortly before each run, and runs blocked by such changes are recorded as Blocked, not as defects.
 
 **Structure.** Chapter 2 describes the environment, chapter 3 the method; chapters 4–5 the test design and results per module; chapter 6 the defects; chapters 7–8 the review of AI output and the prompts; chapter 9 the tool comparison; chapter 10 manual verification and usability; chapter 11 the limitations.
+
+## 6. Defects (summary)
+
+Seventeen defects are recorded in `results/defects.md`, all in state **New**: each still needs a reviewer and a reproduction by hand before it is marked Reproduced. Details, steps and evidence are in that file; this chapter gives the overview.
+
+| ID | Module | Defect | Severity |
+|---|---|---|---|
+| D01 | Cart | Re-adding a product replaces its quantity instead of adding to it | High |
+| D02 | Cart | Every cart line total shows $00.00 | High |
+| D03 | Cart | The remove button does not remove the line | High |
+| D04 | Cart | Quantity 0 is accepted; the line stays at $0.00 and the cart link disappears | High |
+| D05 | Cart | Quantity -1 is accepted without a message | Medium |
+| D06 | Cart | "Oeps, something went wrong." after every successful add | Low |
+| D07 | Sort | Every sort option gives the reverse order | Medium |
+| D08 | Filter | The price range has no effect on the listing | Medium |
+| D09 | Filter | The brand filter lists rental products the unfiltered listing hides | Low until the requirement is read |
+| D10 | Navigation | Categories › "Chainsaws" opens a 404 page | Medium |
+| D11 | Filter | "Show only eco-friendly products" changes nothing | Medium |
+| D12 | Search | "hammer" misses Sledgehammer, while "ham" finds it | Medium |
+| D13 | Search | A multi-word search matches any one word | Low until the requirement is confirmed |
+| D14 | Search | Searching "%" does nothing visible | Low |
+| D15 | Search | An empty search after a search keeps the old results | Low |
+| D16 | Details | An unknown product ID shows an empty page, no "not found" | Low |
+| D17 | Details | The "+" and "−" quantity buttons do not change the quantity | Medium |
+
+By severity: 4 High, 7 Medium, 6 Low (two of them Low only until a requirement is read). By module: cart 6, filter and sort 4, search 4, product details 2, navigation 1.
+
+The High defects all concern money or contents in the cart, which PRD 13.2 ranks highest. Most Medium defects are controls that do the opposite of what they say (D07) or nothing at all (D08, D11, D17); the site still works, but the user gets a wrong answer without being told. On a site built with deliberate bugs, these counts describe what our cases reached, not the site's total defect density.
+
+Severities follow one reading throughout: a wrong amount in the cart is High, wrong results the user asked for are Medium, and cosmetic or unclear behaviour is Low.
+
+## 10. Usability (summary; manual verification to follow)
+
+Six inspection checks (UX01–UX06) were run by the agent on 9 Dec; all six fail (`docs/test-cases/usability-UX01-UX06.md`). The most important issues by effect on the user:
+
+1. **Controls that mislead.** The sort options give the reverse order and the price and eco-friendly filters change nothing (D07, D08, D11), while the controls themselves show the chosen state. A user has no sign that the listing is wrong.
+2. **Navigation that goes elsewhere.** "Home" opens the Contact page, and "Chainsaws" opens a 404 page (D10).
+3. **Feedback that contradicts the result.** "Oeps, something went wrong." after a successful add (D06); invalid quantities accepted without a message (D04, D05).
+4. **Controls without accessible names.** The sort list, search field, quantity field, minus button and related-product links have no name; the slider handles are named "ngx-slider"; pagination items are not links or buttons. Screen-reader users cannot tell what these do.
+5. **Cosmetic.** "Contakt", "Sorth", "Serch", "Reltded products"; a broken logo on every page; no loading indicator while the listing is empty at first load.
+
+The empty-search state is handled well ("0 products found for 'zzqx'").
+
+The check titles are our proposal and their PRD IDs are pending. *To add:* at least one issue confirmed by hand, and the MV01–MV04 results (`results/manual/`).
 
 ## 12. Use of AI assistance (PRD 9.1)
 

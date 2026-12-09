@@ -13,11 +13,11 @@ Target: at least 25 pages without cover and references (`docs/submission-checkli
 | 3 | Method: AI-assisted design, review, supervised execution, evidence and records | Ashok A–B, Krishna D; `lib/recorder.mjs` schema | Drafts to merge |
 | 4 | Requirements and test design, per module | Search/details (Kartik), filter/sort and usability (Krishna A, C), cart (Ashok B), API (its owner) | Kartik and API sections missing |
 | 5 | Execution results, per module | Krishna B, C; Ashok C; `results/SUMMARY.md` | Kartik and API sections missing |
-| 6 | Defects D01–D17 | `results/defects.md` | Recorded; summary table to write |
+| 6 | Defects D01–D17 | `results/defects.md`; `report/sections/shared.md` | Summary drafted (Krishna) |
 | 7 | Review and corrections of AI output | Ashok B and D; Krishna's review notes; Kartik's review of TC13–TC18 (oracle finding) | Drafts to merge |
 | 8 | Prompt refinement (P02) and execution prompts (P03) | Ashok D; Krishna D | Rubric scores pending |
 | 9 | Tool comparison CMP01–CMP04 | Ashok E (CMP04), Krishna E (CMP03); CMP01/CMP02 owners | CMP01/CMP02 write-ups missing |
-| 10 | Manual verification MV01–MV04 and usability summary | `results/manual/` | All four not done |
+| 10 | Manual verification MV01–MV04 and usability summary | `results/manual/`; `report/sections/shared.md` | Usability summary drafted; MV01–MV04 not done |
 | 11 | Limitations and threats to validity | Ashok F, Krishna G; shared, changing data | Drafts to merge |
 | 12 | AI assistance disclosure (PRD 9.1) | `report/sections/shared.md` | Draft (Krishna) |
 | 13 | Contribution statement | `report/sections/shared.md`; each member writes their own row | Krishna's row drafted |
