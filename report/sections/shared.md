@@ -82,6 +82,6 @@ Each member writes their own row; the responsibilities are those agreed in `docs
 | Member | Contribution |
 |---|---|
 | Krishna Kumar | Filter and sort cases TC13–TC18 (two drafts, three MCP runs) and the expected-set generator; usability checks UX01–UX06 and their MCP run; CMP03 in Cypress and Selenium; the P03 execution prompts for filter/sort and usability, and the runner changes to execute them (model choice included); review of the cart cases TC19–TC24; defects D07–D11; report assembly plan, shared chapters 1, 12, 13 and own sections; presentation segment 7:30–10:00; MV04 *(to do)* |
-| Ashok Kumar Meena | *(to be written by Ashok)* |
+| Ashok Kumar Meena | *Draft, for Ashok to confirm:* environment and MCP setup (pinned Playwright MCP, host guard, the MCP case runner and result recorder); cart cases TC19–TC24 (AI draft, six review corrections, runs, defects D01–D06); P02 prompt-refinement experiment; CMP04 in Cypress and Selenium and its three-round comparison; setup guide and environment template for all members; review-record tool; review of Dereck's CMP02; README, team responsibilities and submission checklist; report sections and presentation segment 0:00–2:30; MV01 *(to do)* |
 | Kartik | *(to be written by Kartik)* |
 | Fourth member | *(to be written by the member)* |
