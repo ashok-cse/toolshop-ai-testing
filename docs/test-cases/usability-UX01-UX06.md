@@ -41,7 +41,7 @@ Source: run `2026-12-08T215321Z_mcp_nocommit`, folder `TC19/` (snapshots `page-*
 | UX02 | Header | "Home" links to `#/contact`, same as "Contakt" (noted in `defects.md`, not counted there) | Moderate | `page-2026-12-08T21-53-25-603Z.yml` |
 | UX03 | L | "Price (Low - High)" lists prices from high to low (CMP03; every sort label is the reverse of its value) | Major | CMP03 screenshots in `evidence/2026-12-09T170015Z_selenium_8e79a00-dirty/` and `evidence/2026-12-09T171457Z_cypress_df1048d/` |
 | UX03 | L | Slider shows 1–100 while $100.79–$125.23 products are listed (TC15a) | Moderate | same screenshots |
-| UX03 | L | Every card shows an "ECO" badge, and the API's eco filter returned all 26 products on 9 Dec; the badge tells the user nothing | Minor; check against the data first | `page-2026-12-08T21-53-28-631Z.yml` |
+| UX03 | L | Some cards show an "ECO" badge and some do not (e.g. Circular Saw, Belt Sander, Cordless Drill 24V have none), yet the API's eco filter returned all 26 products on 9 Dec. Badge and filter may disagree | Minor; check against the data first | `evidence/2026-12-09T172941Z_mcp_eb6ebaf-dirty/TC16/TC16.png` |
 | UX04 | P | "Oeps, something went wrong." after a successful Add to cart (= D06) | Moderate | `page-2026-12-08T21-53-49-672Z.yml` |
 | UX04 | C | Quantity 0 and -1 accepted without a message (= D04, D05) | Linked, not counted again | `evidence/2026-12-09T052004Z_mcp_nocommit/TC24/` |
 | UX05 | L | Sort select has no name (`combobox`); its first option is empty | Moderate | `page-2026-12-08T21-53-25-603Z.yml` |
