@@ -35,6 +35,7 @@ For an interactive, supervised MCP session, open this folder in Claude Code and 
 | Path | Content |
 |---|---|
 | `docs/setup.md` | Install and MCP connection check for each member |
+| `report/sections/`, `presentation/` | Report and presentation drafts per member |
 | `docs/team-responsibilities.md` | Who owns, reviews and presents what |
 | `docs/test-cases/cart-TC19-TC24.md` | Reviewed cart cases and corrections to the AI draft |
 | `prompts/` | Cart execution prompt (P03) and the P02 refinement experiment |
