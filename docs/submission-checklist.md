@@ -1,0 +1,15 @@
+# Integration and submission checklist (Ashok)
+
+- [ ] 24 Dec 2026: group members, selection, date and time entered in the course sheet
+- [ ] Another member ran `npm ci` and the README commands on their machine
+- [ ] Krishna reviewed the cart cases; assumptions C1–C6 confirmed or changed
+- [ ] Every cart verdict reviewed by a person; failures classified
+- [ ] P02 rubric scored
+- [ ] MV01 done by hand
+- [ ] CMP01–CMP03 added by Kartik, Dereck and Krishna; Selenium scope decided
+- [ ] All 24 UI cases have a result or an explained gap
+- [ ] Four extra representative screenshots, one per module
+- [ ] `npm run report:summary` reports no broken evidence links
+- [ ] Report is at least 25 pages, without cover and references; AI assistance disclosed (PRD 9.1)
+- [ ] Contribution statement and slides done
+- [ ] Repository tagged; ZIP named `Group Number_Project_SoftwareQualityAsssuranceWS26.zip` (the brief's spelling), with the real group number

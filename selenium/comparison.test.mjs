@@ -1,0 +1,88 @@
+// CMP04 (Ashok). CMP01-CMP03 are added here by their owners. Same frozen scenarios and oracles as cypress/e2e/comparison.cy.ts.
+// Explicit waits only; every session is closed in a finally block.
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { test } from 'node:test';
+import { Builder, By, until } from 'selenium-webdriver';
+import { Options } from 'selenium-webdriver/chrome.js';
+import { evidenceDir, newRunId, relative, verdict, writeRecord } from '../lib/recorder.mjs';
+import { resolveTargets } from '../lib/targets.mjs';
+
+const { ui, api } = resolveTargets();
+const scenarios = JSON.parse(readFileSync('fixtures/comparison-scenarios.json', 'utf8'));
+const { version } = JSON.parse(readFileSync('node_modules/selenium-webdriver/package.json', 'utf8'));
+const runId = newRunId('selenium');
+const WAIT = 15_000;
+const CARD = 'a[data-test^="product-"]';
+const css = (s) => By.css(s);
+
+const res = await fetch(`${api}/products`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(20_000) });
+if (!res.ok) throw new Error(`BLOCKED: catalog returned ${res.status}`);
+const product = (await res.json()).data.find((p) => p.stock > 0 && !p.is_rental);
+if (!product) throw new Error('BLOCKED: no in-stock product on page 1');
+
+// Read all texts in one script call so a re-render cannot leave stale elements half way through.
+const texts = (d, sel) => d.executeScript('return [...document.querySelectorAll(arguments[0])].map(e => e.innerText.trim())', sel);
+const visible = async (d, sel) => {
+  const el = await d.wait(until.elementLocated(css(sel)), WAIT, `not found: ${sel}`);
+  return d.wait(until.elementIsVisible(el), WAIT, `not visible: ${sel}`);
+};
+/** Retry assertions until they hold; on timeout rethrow the last real assertion error. */
+async function eventually(d, check) {
+  let last;
+  await d.wait(async () => {
+    try { await check(); return true; } catch (e) { last = e; return false; }
+  }, WAIT).catch((e) => { throw last ?? e; });
+}
+
+function scenario(id, title, body) {
+  test(`${id} ${title}`, { timeout: 120_000 }, async () => {
+    const dir = evidenceDir(runId, id);
+    const evidence = [];
+    const save = (name, content, enc) => { const f = path.join(dir, name); writeFileSync(f, content, enc); evidence.push(relative(f)); };
+    let driver, error, started = new Date(), browser = 'chrome';
+    try {
+      const { width, height } = scenarios.viewport;
+      driver = await new Builder().forBrowser('chrome').setChromeOptions(new Options().addArguments('--headless=new', `--window-size=${width},${height}`)).build();
+      browser = `chrome ${(await driver.getCapabilities()).getBrowserVersion()}`;
+      // Headless window size includes browser chrome, so fix the viewport itself.
+      await driver.sendDevToolsCommand('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
+      started = new Date(); // browser start-up is set-up, not scenario time
+      await driver.get(`${ui}/#/`);
+      await visible(driver, CARD);
+      await body(driver);
+    } catch (e) {
+      error = e;
+      throw e;
+    } finally {
+      const ended = new Date();
+      try {
+        if (driver) save(`${id}.png`, await driver.takeScreenshot(), 'base64');
+        if (error) save('error.txt', `${driver ? await driver.getCurrentUrl() : 'no session'}\n${error.stack}\n`);
+      } catch (e) {
+        evidence.push(`(capture failed: ${e.message})`);
+      }
+      await driver?.quit().catch(() => {});
+      const s = scenarios[id];
+      writeRecord({
+        run_id: runId, case_id: id, requirement_ids: s.requirements, testing_area: 'Functional UI (comparison)', execution_mode: 'scripted',
+        tool: `selenium-webdriver ${version} / ${browser}`, target: ui, started_at: started.toISOString(), ended_at: ended.toISOString(), duration_ms: ended - started,
+        test_data: { id: product.id, name: product.name, price: product.price }, expected_result: s.expected,
+        actual_result: error ? String(error.message).slice(0, 1500) : 'All assertions held.',
+        status: verdict(!error, error ? String(error) : ''), evidence_paths: evidence, notes: `Reuses ${s.case}.`,
+      });
+    }
+  });
+}
+
+scenario('CMP04', 'add one product to the cart', async (d) => {
+  await (await visible(d, `[data-test="product-${product.id}"]`)).click();
+  await visible(d, '[data-test="unit-price"]');
+  await (await visible(d, '[data-test="add-to-cart"]')).click();
+  await (await visible(d, '[data-test="nav-cart"]')).click();
+  await eventually(d, async () => {
+    assert.deepEqual(await texts(d, '[data-test="product-title"]'), [product.name]);
+    assert.equal(await d.findElement(css('[data-test="product-quantity"]')).getAttribute('value'), '1');
+  });
+});

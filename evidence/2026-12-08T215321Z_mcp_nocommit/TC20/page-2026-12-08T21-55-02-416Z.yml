@@ -1,0 +1,128 @@
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - text: View the
+    - link "Documentation" [ref=e4] [cursor=pointer]:
+      - /url: https://testsmith-io.github.io/practice-software-testing/#/
+    - text: for this application.
+  - generic [ref=e5]:
+    - generic [ref=e7]:
+      - generic [ref=e8]: 🐛 Bug Hunting Mode - Find & Report Bugs!
+      - button "Bug Hunting Guide" [ref=e9] [cursor=pointer]
+    - navigation [ref=e10]:
+      - generic [ref=e11]:
+        - link "Practice Software Testing - Toolshop" [ref=e12] [cursor=pointer]:
+          - /url: /
+        - menubar "Main menu" [ref=e15]:
+          - menuitem [ref=e16]:
+            - link "Home" [ref=e17] [cursor=pointer]:
+              - /url: "#/contact"
+          - menuitem [ref=e18]:
+            - button "Categories" [ref=e19] [cursor=pointer]
+          - menuitem [ref=e20]:
+            - link "Contakt" [ref=e21] [cursor=pointer]:
+              - /url: "#/contact"
+          - menuitem [ref=e22]:
+            - link "Sign in" [ref=e23] [cursor=pointer]:
+              - /url: "#/auth/login"
+          - menuitem [ref=e382]:
+            - link "cart" [ref=e383] [cursor=pointer]:
+              - /url: "#/checkout"
+              - generic [ref=e384]: 
+              - generic [ref=e385]: "2"
+  - generic [ref=e723]:
+    - generic [ref=e724]:
+      - figure "Photo by Helinton Fantin on Unsplash." [ref=e726]:
+        - generic [ref=e727]:
+          - img "A generic square placeholder image with rounded corners in a figure." [ref=e728]
+          - generic [ref=e729]: ECO
+        - generic [ref=e730]:
+          - text: Photo by
+          - link "Helinton Fantin" [ref=e731] [cursor=pointer]:
+            - /url: https://unsplash.com/@fantin
+          - text: "on"
+          - link "Unsplash" [ref=e732] [cursor=pointer]:
+            - /url: https://unsplash.com/photos/W8BNwvOvW4M
+          - text: .
+      - generic [ref=e733]:
+        - heading "Combination Pliers" [level=1] [ref=e734]
+        - paragraph [ref=e735]:
+          - generic "category" [ref=e736]: Pliers
+          - generic "brand" [ref=e737]: Brand name 1
+          - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e738]:
+            - text: "CO₂:"
+            - generic [ref=e739]: A
+            - generic [ref=e740]: B
+            - generic [ref=e741]: C
+            - generic [ref=e742]: D
+            - generic [ref=e743]: E
+        - generic [ref=e744]: $14.15
+        - paragraph [ref=e745]: Versatile combination pliers designed for gripping, bending, and cutting wire with ease. Featuring chrome vanadium steel construction with induction-hardened cutting edges, these pliers deliver excellent grip and leverage for a wide range of tasks. The precision-machined jaws combine flat gripping surfaces with a pipe-grip section and integrated wire cutter for true multi-purpose functionality. Ergonomic bi-component handles reduce hand fatigue during extended use and provide a secure hold even with oily or gloved hands. The joint is precisely fitted to eliminate play and ensure smooth operation over thousands of cycles. Ideal for electricians, mechanics, and DIY enthusiasts tackling everyday projects around the workshop or job site.
+        - generic [ref=e746]:
+          - button "" [ref=e747] [cursor=pointer]
+          - spinbutton [ref=e749]: "1"
+          - button "+" [ref=e750] [cursor=pointer]
+        - generic [ref=e752]:
+          - button " Add to cart" [active] [ref=e753] [cursor=pointer]:
+            - generic [ref=e754]: 
+            - text: Add to cart
+          - button " Add to favourites" [ref=e755] [cursor=pointer]:
+            - generic [ref=e756]: 
+            - text: Add to favourites
+    - separator [ref=e757]
+    - generic [ref=e758]:
+      - heading "Reltded products" [level=1] [ref=e759]
+      - generic [ref=e761]:
+        - link [ref=e762] [cursor=pointer]:
+          - /url: "#/product/2"
+          - generic [ref=e765]:
+            - heading "Pliers" [level=5] [ref=e766]
+            - link "More information" [ref=e767]:
+              - /url: "#"
+        - link [ref=e768] [cursor=pointer]:
+          - /url: "#/product/4"
+          - generic [ref=e771]:
+            - heading "Long Nose Pliers" [level=5] [ref=e772]
+            - link "More information" [ref=e773]:
+              - /url: "#"
+        - link [ref=e774] [cursor=pointer]:
+          - /url: "#/product/3"
+          - generic [ref=e777]:
+            - heading "Bolt Cutters" [level=5] [ref=e778]
+            - link "More information" [ref=e779]:
+              - /url: "#"
+        - link [ref=e780] [cursor=pointer]:
+          - /url: "#/product/5"
+          - generic [ref=e783]:
+            - heading "Slip Joint Pliers" [level=5] [ref=e784]
+            - link "More information" [ref=e785]:
+              - /url: "#"
+  - contentinfo [ref=e75]:
+    - generic [ref=e77]:
+      - generic [ref=e78]: Learn & Explore
+      - generic [ref=e79]:
+        - link "Learn Test Automation Hands-on courses for Playwright, Robot Framework, APIs and more" [ref=e81] [cursor=pointer]:
+          - /url: https://onlinecourses.testsmith.io
+          - generic [ref=e84]:
+            - generic [ref=e85]: Learn Test Automation
+            - text: Hands-on courses for Playwright, Robot Framework, APIs and more
+        - link "API Spector Open-source API testing, mocking and contract testing" [ref=e87] [cursor=pointer]:
+          - /url: https://api-spector.dev
+          - generic [ref=e90]:
+            - generic [ref=e91]: API Spector
+            - text: Open-source API testing, mocking and contract testing
+        - link "GitHub Source code, issues and contributions" [ref=e93] [cursor=pointer]:
+          - /url: https://github.com/testsmith-io/practice-software-testing
+          - generic [ref=e96]:
+            - generic [ref=e97]: GitHub
+            - text: Source code, issues and contributions
+    - paragraph [ref=e99]:
+      - text: This is a DEMO application, used for software testing training purpose. | Banner photo by
+      - link "Barn Images" [ref=e100] [cursor=pointer]:
+        - /url: https://unsplash.com/@barnimages
+      - text: "on"
+      - link "Unsplash" [ref=e101] [cursor=pointer]:
+        - /url: https://unsplash.com/photos/t5YUoHW6zRo
+      - text: .
+  - alert [ref=e786]:
+    - generic [ref=e787]: Oeps, something went wrong.
+  - button "Open chat" [ref=e103] [cursor=pointer]
