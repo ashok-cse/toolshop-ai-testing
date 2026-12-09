@@ -119,11 +119,23 @@ Kartik's review (`docs/reviews/filter-sort-TC13-TC18-review-notes.md`); all acce
 | TC13 | Pass | – | Pliers: 5 of 5 |
 | TC14a | **Fail** | F1, F3 | Brand name 1: 27 shown, 24 expected. The extra three are Excavator, Bulldozer and Crane (rentals), which the unfiltered listing excludes. Draft 1 passed this child only because it used the API's own brand filter as the oracle (review 2.1) |
 | TC14b | Pass | – | Pliers AND Brand name 1: 3 of 3 |
-| TC15–TC18 | Blocked | – | The account's 5-hour usage limit was reached during TC15 ("You've hit your 5-hour limit"); TC16–TC18 made no browser calls. Not an application result. A retry later the same evening found the shop and API unreachable (connection timeout) |
+| TC15–TC18 | Blocked | – | The account's 5-hour usage limit was reached during TC15; TC16–TC18 made no browser calls. Not an application result |
 
-To finish: regenerate the expected sets and rerun TC15–TC18 when the site and the usage limit allow. Until then, the first run's results for TC15–TC18 below are the latest. Of those, only TC17c (removed in draft 2) and the S5 checks (now judged against the catalogue order, which agreed with the API's order on 9 Dec) are affected by the review changes.
+Rerun of TC15–TC18, same evening: run `2026-12-09T181036Z_mcp_49ef5d1-dirty`, `claude-sonnet-5-5`, expected sets regenerated first (unchanged). The shop and API had been unreachable (connection timeout) for a while before it.
 
-New defect candidate from TC14a (Low until the requirement is read): the brand filter lists rental products that the unfiltered listing hides.
+| Child | Status | Failed checks | What was seen |
+|---|---|---|---|
+| TC15a | Fail | F1, F3, F4 | Slider 1–100; 26 listed, three above $100 |
+| TC15b | Fail | F1, F3, F4 | Slider moved to 1–50 (50 key presses); listing unchanged, 26 products |
+| TC16 | Fail | S1, S5 | "Price (Low - High)" lists $125.23 first, descending |
+| TC17a | Fail | S2, S5 | "Price (High - Low)" lists $4.92 first, ascending |
+| TC17b | Fail | S3, S5 | "Name (A - Z)" lists Z–A |
+| TC18a | Blocked | – | No "Hammer" checkbox: the whole Hand Tools group was missing from "By category:" |
+| TC18b | Blocked | – | Not run, same reason |
+
+**TC18 is blocked by a change to the shared data, not by the site's code or the agent.** Between TC15 (18:10, snapshots still show Hand Tools › Hammer) and TC18 (18:14), the Hand Tools branch disappeared from `GET /categories/tree`: it now lists only Power Tools and Other, while the 26 products still carry their old categories (for example Pliers, id 7). Another user of the public demo probably changed it. TC13, TC14b and TC18 cannot run until the tree is restored; check it with `GET /categories/tree` before the next run. The agent also tried a guessed selector once and ticked "Brand name 3" by mistake; it noticed, closed the browser and restarted, and nothing from that state was used.
+
+Both faults reproduce on a second model: every sort and price child fails the same way on Opus (first run) and Sonnet (this run).
 
 ### First run, on draft 1
 

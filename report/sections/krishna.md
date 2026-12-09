@@ -36,7 +36,7 @@ First MCP execution, 9 December 2026 (runs `2026-12-09T172941Z_mcp_eb6ebaf-dirty
 
 3 of 11 child cases passed and 8 failed; none were Blocked.
 
-**After review (draft 2).** Kartik's review showed that the oracle was the API's own filter, which is under test. With expected sets built from the full catalogue, a second run on Sonnet changed TC14a to **Fail**: Brand name 1 lists 27 products, 3 of them rentals that the unfiltered listing hides, against 24 expected. TC13 and TC14b still pass. TC15–TC18 were Blocked by the account's usage limit and still need the second run. This is the clearest example in our work of a reviewer catching a weak oracle that a passing result had hidden.
+**After review (draft 2).** Kartik's review showed that the oracle was the API's own filter, which is under test. With expected sets built from the full catalogue, a second run on Sonnet changed TC14a to **Fail**: Brand name 1 lists 27 products, 3 of them rentals that the unfiltered listing hides, against 24 expected. TC13 and TC14b still pass. TC15–TC17 fail exactly as before, so both faults reproduce on a second model. TC18 was Blocked: during the run, another user of the shared demo removed the Hand Tools category branch (Hammer, Pliers, …) from the category tree, so the Hammer checkbox no longer existed. Shared, changing test data is the main threat to repeatability in this project; regenerating the expected sets before each run handles changed products, but not removed controls. This is the clearest example in our work of a reviewer catching a weak oracle that a passing result had hidden.
 
 Apart from TC14a, the failures come from two faults:
 
@@ -114,5 +114,5 @@ I reviewed Ashok's cart cases and defects from the stored evidence (`docs/review
 - The UX check titles are not yet matched to the PRD.
 - The twelve counted MCP sessions (six filter/sort, six usability) cost $8.32 in total, $0.29–$1.91 each, plus $0.31 for the UX01 pilot. The TC16 pilot is one of the twelve. Cost depends on the account and the model.
 - Two models were used: the first filter/sort run and the UX run on `claude-opus-5-5`, the second filter/sort run on `claude-sonnet-5-5` (runner default since PR #17). On the same cases Sonnet cost $0.12–$0.26 per session, about a third of Opus. The model is recorded in every run record's `tool` field.
-- The second run was cut short by the account's 5-hour usage limit, which then blocked TC15–TC18.
+- The second run was cut short by the account's 5-hour usage limit, which blocked TC15–TC18; they were rerun the same evening, when TC18 was blocked instead by the removed Hand Tools category.
 - On Windows, Node.js was installed but not on the shell's path, so the Playwright MCP server could not start from Claude Code until the path was set. This environment problem delayed the filter runs.
