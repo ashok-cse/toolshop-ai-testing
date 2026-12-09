@@ -103,3 +103,15 @@ Notes for the reviewer:
 - TC01 and TC02 fail only through assumption S1 (whole term in the name). If the team decides that a multi-word search may match any word, both become Pass; the exact product was listed first in both.
 - E6 cannot be read through the accessibility snapshot. For the next draft, reword it as "the field shows no text in the screenshot", or let the reviewer decide it from the screenshot.
 - The search button is labelled "Serch" (UX finding, see Krishna's UX cases).
+
+### Rerun of TC06 after the E6 revision
+
+Run `2026-12-09T185610Z_mcp_85ecf61` (`claude-sonnet-5-5`, operator Karthik, $0.21 for the session).
+
+| Child | Verdict | Checks | Observation | Human check of evidence (draft, for the reviewer) |
+|---|---|---|---|---|
+| TC06a | Blocked | E6 not judged; E7, E8 true | Reset restored the initial 9 cards in order and removed the caption | The agent reported that the screenshot tool returned no image to it, so the rewording did not help. `TC06a.png` shows an empty search field: E6 looks true, **suggest Pass after review** |
+| TC06b | Fail | E7, E8 false (E6 not judged) | After clearing the field and clicking Search, "Searched for: Pliers" and its 4 results stayed | Agrees with the first run (D15) |
+
+**Lesson:** in this runner the agent can save a screenshot but cannot see it, so a check can only be judged from the accessibility snapshot. A check the snapshot cannot show (an empty field's value) stays Blocked and is settled by a person from the screenshot. Rewording the check is not enough; a runner that returns screenshot images to the agent would be.
+
