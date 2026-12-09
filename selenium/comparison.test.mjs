@@ -1,4 +1,4 @@
-// CMP04 (Ashok). CMP01-CMP03 are added here by their owners. Same frozen scenarios and oracles as cypress/e2e/comparison.cy.ts.
+// CMP03 (Krishna), CMP04 (Ashok). CMP01-CMP02 are added here by their owners. Same frozen scenarios and oracles as cypress/e2e/comparison.cy.ts.
 // Explicit waits only; every session is closed in a finally block.
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -49,14 +49,15 @@ async function eventually(d, check) {
   }, WAIT).catch((e) => { throw last ?? e; });
 }
 
-function scenario(id, title, body) {
+// `discover` returns this scenario's test data; a failure there is recorded as Blocked.
+function scenario(id, title, body, discover = async () => { product = await discoverProduct(); return { id: product.id, name: product.name, price: product.price }; }) {
   test(`${id} ${title}`, { timeout: 120_000 }, async () => {
     const dir = evidenceDir(runId, id);
     const evidence = [];
     const save = (name, content, enc) => { const f = path.join(dir, name); writeFileSync(f, content, enc); evidence.push(relative(f)); };
-    let driver, error, started = new Date(), browser = 'chrome';
+    let driver, error, data = null, started = new Date(), browser = 'chrome';
     try {
-      product = await discoverProduct();
+      data = await discover();
       const { width, height } = scenarios.viewport;
       driver = await new Builder().forBrowser('chrome').setChromeOptions(new Options().addArguments('--headless=new', `--window-size=${width},${height}`)).build();
       browser = `chrome ${(await driver.getCapabilities()).getBrowserVersion()}`;
@@ -65,7 +66,7 @@ function scenario(id, title, body) {
       started = new Date(); // browser start-up is set-up, not scenario time
       await driver.get(`${ui}/#/`);
       await visible(driver, CARD);
-      await body(driver);
+      await body(driver, data);
     } catch (e) {
       error = e;
       throw e;
@@ -82,7 +83,7 @@ function scenario(id, title, body) {
       writeRecord({
         run_id: runId, case_id: id, requirement_ids: s.requirements, testing_area: 'Functional UI (comparison)', execution_mode: 'scripted',
         tool: `selenium-webdriver ${version} / ${browser}`, target: ui, started_at: started.toISOString(), ended_at: ended.toISOString(), duration_ms: ended - started,
-        test_data: product ? { id: product.id, name: product.name, price: product.price } : null, expected_result: s.expected,
+        test_data: data, expected_result: s.expected,
         actual_result: error ? String(error.message).slice(0, 1500) : 'All assertions held.',
         status: verdict(!error, error ? String(error) : ''), evidence_paths: evidence, notes: `Reuses ${s.case}.`,
       });
@@ -99,4 +100,27 @@ scenario('CMP04', 'add one product to the cart', async (d) => {
     assert.deepEqual(await texts(d, '[data-test="product-title"]'), [product.name]);
     assert.equal(await d.findElement(css('[data-test="product-quantity"]')).getAttribute('value'), '1');
   });
+});
+
+scenario('CMP03', 'sort by price, low to high', async (d, data) => {
+  assert.ok((await texts(d, CARD)).length > 1, 'fewer than two products listed');
+  // Choose by visible label, as a user would.
+  await visible(d, '[data-test="sort"]');
+  const option = await d.findElement(By.xpath('//select[@data-test="sort"]/option[normalize-space()="Price (Low - High)"]'));
+  await option.click();
+  await eventually(d, async () => {
+    const prices = (await texts(d, `${CARD} [data-test="product-price"]`)).map((t) => Number(t.replace(/[^0-9.]/g, '')));
+    assert.deepEqual(prices, [...prices].sort((a, b) => a - b), 'page 1 prices in display order');
+    assert.equal((await texts(d, `${CARD} [data-test="product-name"]`))[0], data.api_first.name, 'first product');
+  });
+}, async () => {
+  try {
+    const res = await fetch(`${api}/products?sort=price,asc`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(20_000) });
+    if (!res.ok) throw new Error(`sorted catalog returned ${res.status}`);
+    const first = (await res.json()).data?.[0];
+    if (!first) throw new Error('sorted catalog is empty');
+    return { api_first: { id: first.id, name: first.name, price: first.price } };
+  } catch (e) {
+    throw new Error(`BLOCKED: test data discovery failed: ${e.message}`);
+  }
 });
