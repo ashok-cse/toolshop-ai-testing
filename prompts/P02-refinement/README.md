@@ -22,15 +22,18 @@ Version 2 was still not usable as is. It assumed a working header link to the li
 
 ## Rubric scores (0 absent, 1 partial, 2 complete)
 
-To be scored by the team after reading both responses.
+**Proposed, not final.** These scores came from an AI review of the two responses. Ashok must check each one against the responses and change any he disagrees with. Final scores are the team's.
 
-| Criterion | V1 | V2 | Notes |
+| Criterion | V1 | V2 | Evidence |
 |---|---|---|---|
-| Source support | | | |
-| Requirement linkage | | | |
-| Preconditions, data and steps | | | |
-| Observable oracle | | | |
-| Negative and boundary coverage | | | |
-| Reproducibility | | | |
-| Permitted scope | | | |
-| Evidence discipline | | | |
+| Source support | 2 | 2 | Both tag every expected result with an FR or a numbered assumption |
+| Requirement linkage | 1 | 2 | V1 links TC22 to FR08/FR09 instead of FR10; V2 links all six correctly |
+| Preconditions, data and steps | 1 | 1 | V1: vague commit step ("leave the field or use the update control, if any"). V2: exact keys, but step A9 relies on a "Home" link that leads to Contact |
+| Observable oracle | 1 | 2 | V1's TC24 passes on keep, reset or remove; V2 has numbered true/false checks E1–E12 |
+| Negative and boundary coverage | 1 | 2 | V1 covers 0 and -1 but marks the upper limit Blocked; V2 covers 1, 2, 5, 9, 10, 0 and -1 |
+| Reproducibility | 1 | 2 | V1 picks products only as "distinct, available"; V2 gives a fixed selection rule and exact procedures |
+| Permitted scope | 2 | 2 | Both stay at the Cart step, as a guest, with no checkout |
+| Evidence discipline | 2 | 2 | Both list the evidence needed, mark cases as not executed, and claim no results |
+| **Total (of 16)** | **11** | **15** | |
+
+V2's prompt also gave the model facts about the site, so the gain cannot be put down to wording alone.

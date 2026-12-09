@@ -91,7 +91,7 @@ Prompt 2 named these weaknesses, supplied the observed controls and limits, and 
 
 Part of the improvement came from giving the model more facts about the site, not only from better wording.
 
-*Rubric scores (0–2 per criterion): to be added after scoring by the team.*
+*Rubric scores (0–2 per criterion): proposed 11/16 for V1 and 15/16 for V2, awaiting confirmation (`prompts/P02-refinement/README.md`).*
 
 ## E. CMP04 comparison (cart addition)
 
