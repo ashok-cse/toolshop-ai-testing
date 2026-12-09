@@ -83,7 +83,7 @@ Limitations of this run:
 - Load time was not measured in any check; UX06's blank state rests on the snapshot taken when navigation returned.
 - UX05 saw only the empty cart (adding to cart was reserved for UX04), so the cart's remove button and quantity field were not checked for names in this run. The stored cart snapshot from TC19 still shows them unnamed.
 
-Not yet done: confirm at least one issue by hand in a normal browser; after review, move confirmed issues of Moderate or higher into `results/defects.md`.
+Confirming one issue by hand was **replaced by an AI-driven check at Krishna Kumar's decision** (9 Dec 2026; a deviation, disclosed): run `2026-12-09T191641Z_claude-in-chrome_364e9aa` repeated UX02 in Krishna's real, visible Chrome, and both findings reproduced ("Home" opens Contact; Categories › "Chainsaws" opens a 404 page, D10). Still to do after review: move confirmed issues of Moderate or higher into `results/defects.md`.
 
 ## Open questions for the reviewer
 

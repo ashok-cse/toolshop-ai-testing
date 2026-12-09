@@ -112,6 +112,7 @@ Kartik's review (`docs/reviews/filter-sort-TC13-TC18-review-notes.md`); all acce
 1. Requirement IDs: local labels FL1–FL4 and SO1–SO2 now, PRD IDs pending (see the top of this file).
 2. The six cases yield 11 children; is that acceptable, or should TC17 be reduced to price only?
 3. Is PRICE() through the keyboard acceptable to the team? Dragging is harder to repeat. Exact boundary prices (a product priced exactly at the maximum) are not targeted, because the data changes.
+4. **P1 cannot be observed in TC18b** (third run): the shop hides the pagination when the results fit on one page, and Hammer has 7 products, so "page 1 is current" has nothing to show. Proposal: (a) P1 applies only when the filtered set has more than 9 products, and TC18b records it as not observable; (b) a new child **TC18c**: SORT("Price (Low - High)"); PAGE(2); BRAND(Brand name 1); check P1, then F1–F3 and S1. Brand name 1 has 24 products (27 shown, D09), so the pagination stays visible and K5 can be checked. Needs the reviewer's agreement before it is run.
 
 ## Observations so far (not yet case results)
 
@@ -147,6 +148,22 @@ Rerun of TC15–TC18, same evening: run `2026-12-09T181036Z_mcp_49ef5d1-dirty`, 
 **TC18 is blocked by a change to the shared data, not by the site's code or the agent.** Between TC15 (18:10, snapshots still show Hand Tools › Hammer) and TC18 (18:14), the Hand Tools branch disappeared from `GET /categories/tree`: it now lists only Power Tools and Other, while the 26 products still carry their old categories (for example Pliers, id 7). Another user of the public demo probably changed it. TC13, TC14b and TC18 cannot run until the tree is restored; check it with `GET /categories/tree` before the next run. The agent also tried a guessed selector once and ticked "Brand name 3" by mistake; it noticed, closed the browser and restarted, and nothing from that state was used.
 
 Both faults reproduce on a second model: every sort and price child fails the same way on Opus (first run) and Sonnet (this run).
+
+### Third run, after the Hand Tools category returned
+
+9 Dec 2026, operator Krishna Kumar, `claude-sonnet-5-5`, run `2026-12-09T190822Z_mcp_5bcc737` ($0.52 for three sessions). By 19:08 UTC `GET /categories/tree` listed Hand Tools again; the regenerated expected sets were identical to those above. **Every verdict awaits human review.**
+
+| Child | Status | Failed checks | What was seen |
+|---|---|---|---|
+| TC13 | Pass | – | Pliers: 5 of 5 |
+| TC14a | Fail | F1, F3 | Brand name 1: 27 shown, 24 expected (D09), as in the second run |
+| TC14b | Pass | – | Pliers AND Brand name 1: 3 of 3 |
+| TC18a | Fail | S1 | Hammer: the 7 expected products, in descending order under "Price (Low - High)" (D07) |
+| TC18b | Fail | P1, S1 | Same set and order after sorting first from page 2. P1 was recorded false, but no pagination is shown for 7 products, so P1 is **not observable** here (open question 4) |
+
+With this run every child of draft 2 (ten children; TC17c was removed by correction 3.1) has a non-Blocked result.
+
+Repeat of TC17, same evening: run `2026-12-09T191527Z_mcp_364e9aa-dirty`, `claude-sonnet-5-5`, $0.25, expected sets unchanged (the case file had uncommitted notes below the agent's cut). TC17a Fail (S2, S5: ascending under "Price (High - Low)") and TC17b Fail (S3, S5: Z–A under "Name (A - Z)"), as before.
 
 ### First run, on draft 1
 

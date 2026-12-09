@@ -1,6 +1,6 @@
 # Review notes: cart cases TC19–TC24 and defects D01–D06
 
-Reviewer: Krishna Kumar. **Status: draft. The decisions below are not made yet.**
+Reviewer: Krishna Kumar. **Status: assumption decisions made on 9 Dec 2026 (section 1).** The decisions were proposed by AI and adopted at Krishna Kumar's decision, as Ashok did with the P02 rubric scores; this is disclosed under PRD 9.1. Verdicts (section 3) and the defect reproductions (section 4) are not signed off here.
 These notes check the recorded evidence against the claims in `docs/test-cases/cart-TC19-TC24.md`, `results/runs/` and `results/defects.md`. They were prepared with AI assistance (disclose under PRD 9.1). Each box is ticked only by the reviewer, after looking at the evidence.
 Nothing was rerun against the website for these notes; they are based only on the stored evidence.
 
@@ -8,12 +8,14 @@ Nothing was rerun against the website for these notes; they are based only on th
 
 | ID | What the evidence shows | Suggested decision | Decision (Krishna) |
 |---|---|---|---|
-| C1 | In every cart screenshot the badge equals the sum of the quantities (TC20a: 2, TC21b: 5, TC23a: 3). After SET(0) the badge disappeared (TC24a.png). | Confirm | [ ] confirm / [ ] change |
-| C2 | Not shown in any MCP evidence, but the site's own code (`main-*.js`, read 9 Dec) renders the cart field as `type="number" min="0" max="10"`. So 10 is the upper limit, and `min="0"` explains why 0 is accepted (D04). No value above 10 was tried. | Confirm; cite `min="0"` in D04. Check the product-page field in DevTools too | [ ] confirm / [ ] change |
-| C3 | Every cart total agrees with unit price × quantity (5 × 14.15 = 70.75; 2 × 14.15 + 12.01 = 40.31). Line totals do not (D02). | Confirm | [ ] confirm / [ ] change |
-| C4 | Not a property of the site; it is the requirement as the team reads FR09. D01 depends on it entirely. | Confirm only if the FR09 text says that quantities add up; otherwise D01 is not a defect | [ ] confirm / [ ] change |
-| C5 | Either outcome for 0 is accepted, which is reasonable. For -1 only "restore" is accepted; an error message without restoring would fail TC24b. | Confirm, or also accept "a visible error message" for -1 | [ ] confirm / [ ] change |
-| C6 | Never observed: removal never worked (D03), so no empty cart was reached after adding items. | Check by opening the cart link in a new guest session in a normal browser; if no message appears, decide whether E8 still applies | [ ] confirm / [ ] change |
+| C1 | In every cart screenshot the badge equals the sum of the quantities (TC20a: 2, TC21b: 5, TC23a: 3). After SET(0) the badge disappeared (TC24a.png). | Confirm | [x] confirm |
+| C2 | Not shown in any MCP evidence, but the site's own code (`main-*.js`, read 9 Dec) renders the cart field as `type="number" min="0" max="10"`. So 10 is the upper limit, and `min="0"` explains why 0 is accepted (D04). No value above 10 was tried. | Confirm; cite `min="0"` in D04. Check the product-page field in DevTools too | [x] change: valid quantities are 1–10; **a value above 10 is either rejected (previous quantity kept) or lowered to 10**, as long as quantity, total and badge agree. Reason: FR12 asks only that invalid quantities do not produce invalid totals or negative quantities. Settles TC24c (see below) |
+| C3 | Every cart total agrees with unit price × quantity (5 × 14.15 = 70.75; 2 × 14.15 + 12.01 = 40.31). Line totals do not (D02). | Confirm | [x] confirm |
+| C4 | Not a property of the site; it is the requirement as the team reads FR09. D01 depends on it entirely. | Confirm only if the FR09 text says that quantities add up; otherwise D01 is not a defect | [x] confirm: FR09 reads "Repeated addition updates aggregate product quantity without losing items or double-counting totals" (`prompts/P02-refinement/v1-prompt.md`), so quantities add up and D01 stands |
+| C5 | Either outcome for 0 is accepted, which is reasonable. For -1 only "restore" is accepted; an error message without restoring would fail TC24b. | Confirm, or also accept "a visible error message" for -1 | [x] confirm as written (FR12: no negative quantities) |
+| C6 | Never observed: removal never worked (D03), so no empty cart was reached after adding items. | Check by opening the cart link in a new guest session in a normal browser; if no message appears, decide whether E8 still applies | [x] confirm: a fresh session opening `#/checkout` (9 Dec 2026, 19:21 UTC, AI agent in a visible Chrome 159) shows "The cart is empty. Nothing to display.", no rows and no badge (`docs/reviews/cart-C6-empty-cart.jpg`). E8 applies |
+
+**TC24c decision.** With C2 as changed, lowering 11 to 10 is an acceptable rejection: run `2026-12-09T185627Z_mcp_8505d9e` shows quantity 10, total $141.50 (= 10 × $14.15) and badge 10, all consistent (TC24c.png). TC24c should therefore be **Pass**, not Fail. This widens the expected result *after* the result was seen; the reason is the FR12 text, and the change is disclosed in the report. The silent change (no message that 11 was too many) is a usability note for UX04, Minor, not a cart defect. The verdict change still needs a reviewer record (`npm run review`), and Ashok updates the case file.
 
 ## 2. Test design comments
 
@@ -58,7 +60,7 @@ Record-keeping issues to fix before `npm run report:summary` is final:
 
 ## 5. Sign-off
 
-- [ ] All assumption decisions above made; `cart-TC19-TC24.md` updated to match
+- [x] All assumption decisions above made (9 Dec 2026, AI-proposed, adopted by Krishna Kumar); `cart-TC19-TC24.md` still to be updated by Ashok
 - [ ] Screenshots that were not checked here opened and compared
 - [ ] Defects reproduced by hand in a normal browser, with date and browser noted
 - [ ] "Reviewer: Krishna Kumar (**review pending**)" changed to the date of the review

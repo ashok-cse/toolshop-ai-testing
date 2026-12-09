@@ -28,7 +28,7 @@ Each member runs or supervises their own MCP cases, writes the results section f
 | Report, P04 and presentation | Dereck | CMP02/method/strategy/risk report text, P04 analysis prompt and 5:00–7:30 presentation draft prepared; API results section remains open |
 | TC13–TC18, UX01–UX06, CMP03 | Krishna Kumar | Done, results await human review; reviewed by Kartik (PRs #14, #27). TC13–TC18 rerun on Sonnet; defects D07–D11; CMP03 Fail in Cypress and Selenium (D07) |
 | MV02 | Dereck | Not started |
-| MV04 | Krishna Kumar | Sheet ready (PR #25); AI-driven visible-browser run of TC23b recorded as supporting evidence (PR #44, Fail); not done by hand yet |
+| MV04 | Krishna Kumar | Not done by hand: replaced by the AI-driven visible-browser run of TC23b (PR #44, Fail) at Krishna's decision; deviation disclosed |
 | MV03 | Kartik | Sheet ready (PR #32); not done by hand yet |
 
 ## Peer review

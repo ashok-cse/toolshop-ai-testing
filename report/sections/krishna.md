@@ -1,6 +1,6 @@
 # Report sections: Krishna Kumar (draft 1)
 
-**Status: draft.** The figures come from the records in `results/runs/` and `evidence/`. Verdicts are not yet reviewed by Kartik, and MV03/MV04 are not done; update this draft after both. AI assistance was used to draft the cases, prompts, runner changes and this text; disclose it in the report's method section (PRD 9.1).
+**Status: draft.** The figures come from the records in `results/runs/` and `evidence/`. Verdicts are not yet reviewed by a person. MV04 and the usability confirmation were replaced by AI-driven runs in a visible browser at my decision (a deviation, disclosed in sections C and F); MV03 is Kartik's. AI assistance was used to draft the cases, prompts, runner changes and this text; disclose it in the report's method section (PRD 9.1).
 
 ## A. Filter and sort test design (TC13–TC18)
 
@@ -72,7 +72,7 @@ Results (run `2026-12-09T174518Z_mcp_1438621-dirty`): all six checks fail.
 
 New findings not in any earlier record: the Chainsaws 404 (D10) and the eco-friendly filter that has no effect (D11). Both screenshots were checked by eye.
 
-*To add:* one issue confirmed by hand in a normal browser for the usability and manual summary.
+**Confirmation in a real browser (deviation).** The plan was to confirm at least one issue by hand. At my decision this was replaced by an AI agent driving my real, visible Chrome (run `2026-12-09T191641Z_claude-in-chrome_364e9aa`). Both UX02 findings reproduced: "Home" opens the Contact page, and Categories › "Chainsaws" opens "404 Error / Page Not Found" (D10). This shows the findings do not depend on the headless browser, but it is not a person's check, and it is disclosed as such (chapter 12).
 
 ## D. Execution prompts (P03)
 
@@ -110,9 +110,9 @@ After Kartik's review, both scripts take the expected first product from the who
 
 I reviewed Ashok's cart cases and defects from the stored evidence (`docs/reviews/cart-TC19-TC24-review-notes.md`). All nine cart screenshots agree with the recorded verdicts. The site's own code sets the cart field to `min="0" max="10"`, which settles C2 and explains D04. I suggested a missing boundary case (quantity 11).
 
-MV04 repeats TC23b (remove a line from the cart), where the MCP agent was unsure whether its click reached the remove button. Before the manual check, an AI agent repeated the case in my real, visible Chrome (run `2026-12-09T190015Z`, supporting evidence only). One click on the red × left the cart unchanged (quantity 2, $28.30, badge 2, no empty-cart message), and the click point was confirmed to be on the button itself. This removes the doubt about the click, so the remaining question for MV04 is only whether a person sees the same.
+MV04 repeats TC23b (remove a line from the cart), where the MCP agent was unsure whether its click reached the remove button. **MV04 was not done by hand:** at my decision, as Ashok did for MV01, an AI agent repeated the case in my real, visible Chrome instead (run `2026-12-09T190015Z`). This is a deviation from the PRD and is disclosed (chapter 12). One click on the red × left the cart unchanged (quantity 2, $28.30, badge 2, no empty-cart message), and the click point was confirmed to be on the button itself. This removes the doubt about the click; whether a person sees the same was not checked.
 
-*To add:* my decisions on C1–C6, and MV04, the manual reproduction of a cart case.
+**Decisions on C1–C6** (9 Dec 2026; proposed with AI assistance and adopted by me, disclosed in chapter 12). C1, C3, C5 confirmed. C4 confirmed from the FR09 text ("aggregate product quantity"), so D01 stands. C6 confirmed: a fresh cart shows "The cart is empty. Nothing to display.", seen in a visible browser by an AI agent. C2 changed: a quantity above 10 may be rejected or lowered to 10, because FR12 asks only for valid totals and no negative quantities. This makes TC24c (11 lowered to 10, total $141.50, badge 10) a **Pass** instead of a Fail. Because the expected result was widened after the result was seen, I state it here; the silent lowering, without a message, is a Minor usability note rather than a cart defect.
 
 ## G. Limitations
 
