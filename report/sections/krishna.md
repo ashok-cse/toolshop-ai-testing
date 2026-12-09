@@ -108,6 +108,8 @@ After Kartik's review, both scripts take the expected first product from the who
 
 I reviewed Ashok's cart cases and defects from the stored evidence (`docs/reviews/cart-TC19-TC24-review-notes.md`). All nine cart screenshots agree with the recorded verdicts. The site's own code sets the cart field to `min="0" max="10"`, which settles C2 and explains D04. I suggested a missing boundary case (quantity 11).
 
+MV04 repeats TC23b (remove a line from the cart), where the MCP agent was unsure whether its click reached the remove button. Before the manual check, an AI agent repeated the case in my real, visible Chrome (run `2026-12-09T190015Z`, supporting evidence only). One click on the red × left the cart unchanged (quantity 2, $28.30, badge 2, no empty-cart message), and the click point was confirmed to be on the button itself. This removes the doubt about the click, so the remaining question for MV04 is only whether a person sees the same.
+
 *To add:* my decisions on C1–C6, and MV04, the manual reproduction of a cart case.
 
 ## G. Limitations
