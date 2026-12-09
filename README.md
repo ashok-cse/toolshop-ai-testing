@@ -1,0 +1,44 @@
+# toolshop-ai-testing
+
+Quality assurance of the Toolshop "with bugs" demo site: an AI agent (Claude) connected to Playwright MCP, plus a small Cypress and Selenium comparison. Course: Software Quality Assurance, WS 2026–27.
+
+| Target | URL |
+|---|---|
+| Website | https://with-bugs.practicesoftwaretesting.com |
+| API | https://api-with-bugs.practicesoftwaretesting.com |
+
+The scripts refuse any other host. Guest use only: no accounts, checkout, payment or load testing.
+
+## Install
+
+Needs Node.js 24 (24.22.1 or newer), Google Chrome, Git and, for MCP runs, Claude Code or Claude Desktop.
+
+```sh
+npm ci
+```
+
+Tested on 8 December 2026 with macOS 27.2.1, Node 24.22.1, npm 11.19.1, Chrome 158.0.8127.108, Claude Code 2.1.339, Playwright MCP 0.0.86, Cypress 16.5.1 and selenium-webdriver 4.54.0. Other platforms are untested.
+
+## Run
+
+| Command | What it does |
+|---|---|
+| `npm run test:cypress` | Runs the comparison scenarios in Chrome (CMP04 so far) |
+| `npm run test:selenium` | Runs the same scenarios with Selenium (CMP04 so far) |
+| `OPERATOR="Your Name" node scripts/run-mcp-case.mjs TC19` | Runs a cart case (TC19–TC24) through Claude and Playwright MCP. Uses your Claude account. |
+| `npm run report:summary` | Rebuilds `results/SUMMARY.md` from the recorded results |
+
+For an interactive, supervised MCP session, open this folder in Claude Code and approve the `playwright` server from `.mcp.json`. In Claude Desktop, add that same entry to your existing MCP settings.
+
+## Where things are
+
+| Path | Content |
+|---|---|
+| `docs/test-cases/cart-TC19-TC24.md` | Reviewed cart cases and corrections to the AI draft |
+| `prompts/` | Cart execution prompt (P03) and the P02 refinement experiment |
+| `fixtures/comparison-scenarios.json` | Frozen comparison scenarios |
+| `evidence/{run-id}/{case-id}/` | Transcripts and screenshots |
+| `results/runs/` | One record per attempt, including failures |
+| `results/manual/` | Manual verification records |
+
+Failed attempts are never deleted or retried automatically. Every automated verdict still needs a human reviewer. Contribution rules are in [CONTRIBUTING.md](CONTRIBUTING.md).

@@ -1,0 +1,114 @@
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - text: View the
+    - link "Documentation" [ref=e4] [cursor=pointer]:
+      - /url: https://testsmith-io.github.io/practice-software-testing/#/
+    - text: for this application.
+  - generic [ref=e5]:
+    - generic [ref=e7]:
+      - generic [ref=e8]: 🐛 Bug Hunting Mode - Find & Report Bugs!
+      - button "Bug Hunting Guide" [ref=e9] [cursor=pointer]
+    - navigation [ref=e10]:
+      - generic [ref=e11]:
+        - link "Practice Software Testing - Toolshop" [ref=e12] [cursor=pointer]:
+          - /url: /
+        - menubar "Main menu" [ref=e15]:
+          - menuitem [ref=e16]:
+            - link "Home" [ref=e17] [cursor=pointer]:
+              - /url: "#/contact"
+          - menuitem [ref=e18]:
+            - button "Categories" [ref=e19] [cursor=pointer]
+          - menuitem [ref=e20]:
+            - link "Contakt" [ref=e21] [cursor=pointer]:
+              - /url: "#/contact"
+          - menuitem [ref=e22]:
+            - link "Sign in" [ref=e23] [cursor=pointer]:
+              - /url: "#/auth/login"
+          - menuitem [ref=e382]:
+            - link "cart" [active] [ref=e383] [cursor=pointer]:
+              - /url: "#/checkout"
+              - generic [ref=e384]: 
+              - generic [ref=e385]: "3"
+  - generic [ref=e716]:
+    - list [ref=e718]:
+      - listitem:
+        - generic:
+          - generic: Cart
+          - generic: "1"
+      - listitem:
+        - generic:
+          - generic: Sign in
+          - generic: "2"
+      - listitem:
+        - generic:
+          - generic: Address
+          - generic: "3"
+      - listitem:
+        - generic:
+          - generic: Payment
+          - generic: "4"
+    - generic [ref=e721]:
+      - table [ref=e722]:
+        - rowgroup [ref=e723]:
+          - row [ref=e724]:
+            - columnheader "Item" [ref=e725]
+            - columnheader [ref=e726]
+            - columnheader "Quantity" [ref=e727]
+            - columnheader "Price" [ref=e728]
+            - columnheader "Total" [ref=e729]
+            - columnheader "Total" [ref=e730]
+        - rowgroup [ref=e731]:
+          - row [ref=e732]:
+            - cell "Combination Pliers" [ref=e733]
+            - cell [ref=e734]
+            - cell [ref=e735]:
+              - spinbutton [ref=e736]: "2"
+            - cell "$14.15" [ref=e737]
+            - cell "$00.00" [ref=e738]
+            - cell "" [ref=e739]
+          - row [ref=e742]:
+            - cell "Pliers" [ref=e743]
+            - cell [ref=e744]
+            - cell [ref=e745]:
+              - spinbutton [ref=e746]: "1"
+            - cell "$12.01" [ref=e747]
+            - cell "$00.00" [ref=e748]
+            - cell "" [ref=e749]
+        - rowgroup [ref=e752]:
+          - row [ref=e753]:
+            - cell [ref=e754]
+            - cell [ref=e755]
+            - cell [ref=e756]
+            - cell [ref=e757]:
+              - strong [ref=e758]: Total
+            - cell "$40.31" [ref=e759]
+            - cell [ref=e760]
+      - button "Proceed to checkout" [ref=e762] [cursor=pointer]
+  - contentinfo [ref=e288]:
+    - generic [ref=e290]:
+      - generic [ref=e291]: Learn & Explore
+      - generic [ref=e292]:
+        - link "Learn Test Automation Hands-on courses for Playwright, Robot Framework, APIs and more" [ref=e294] [cursor=pointer]:
+          - /url: https://onlinecourses.testsmith.io
+          - generic [ref=e297]:
+            - generic [ref=e298]: Learn Test Automation
+            - text: Hands-on courses for Playwright, Robot Framework, APIs and more
+        - link "API Spector Open-source API testing, mocking and contract testing" [ref=e300] [cursor=pointer]:
+          - /url: https://api-spector.dev
+          - generic [ref=e303]:
+            - generic [ref=e304]: API Spector
+            - text: Open-source API testing, mocking and contract testing
+        - link "GitHub Source code, issues and contributions" [ref=e306] [cursor=pointer]:
+          - /url: https://github.com/testsmith-io/practice-software-testing
+          - generic [ref=e309]:
+            - generic [ref=e310]: GitHub
+            - text: Source code, issues and contributions
+    - paragraph [ref=e312]:
+      - text: This is a DEMO application, used for software testing training purpose. | Banner photo by
+      - link "Barn Images" [ref=e313] [cursor=pointer]:
+        - /url: https://unsplash.com/@barnimages
+      - text: "on"
+      - link "Unsplash" [ref=e314] [cursor=pointer]:
+        - /url: https://unsplash.com/photos/t5YUoHW6zRo
+      - text: .
+  - button "Open chat" [ref=e316] [cursor=pointer]

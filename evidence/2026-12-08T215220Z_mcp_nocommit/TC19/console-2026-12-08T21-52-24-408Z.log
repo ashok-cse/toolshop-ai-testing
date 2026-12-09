@@ -1,0 +1,7 @@
+[     339ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://with-bugs.practicesoftwaretesting.com/broken.png:1
+[     523ms] [ERROR] Failed to load resource: the server responded with a status of 401 () @ https://api-with-bugs.practicesoftwaretesting.com/users/me:1
+[     525ms] [ERROR] ERROR {message: Unauthorized} @ https://with-bugs.practicesoftwaretesting.com/chunk-T2DMJ3NQ.js:7
+[     571ms] [ERROR] Failed to load resource: the server responded with a status of 401 () @ https://api-with-bugs.practicesoftwaretesting.com/users/me:1
+[   33883ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ https://with-bugs.practicesoftwaretesting.com/#/checkout:1
+[   34007ms] [ERROR] Failed to load resource: the server responded with a status of 401 () @ https://api-with-bugs.practicesoftwaretesting.com/users/me:1
+[   34008ms] [ERROR] ERROR {message: Unauthorized} @ https://with-bugs.practicesoftwaretesting.com/chunk-T2DMJ3NQ.js:7

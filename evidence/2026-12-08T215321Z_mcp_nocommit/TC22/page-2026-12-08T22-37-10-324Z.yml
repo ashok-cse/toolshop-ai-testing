@@ -1,0 +1,196 @@
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - text: View the
+    - link "Documentation" [ref=e4] [cursor=pointer]:
+      - /url: https://testsmith-io.github.io/practice-software-testing/#/
+    - text: for this application.
+  - generic [ref=e5]:
+    - generic [ref=e7]:
+      - generic [ref=e8]: 🐛 Bug Hunting Mode - Find & Report Bugs!
+      - button "Bug Hunting Guide" [ref=e9] [cursor=pointer]
+    - navigation [ref=e10]:
+      - generic [ref=e11]:
+        - link "Practice Software Testing - Toolshop" [ref=e12] [cursor=pointer]:
+          - /url: /
+        - menubar "Main menu" [ref=e15]:
+          - menuitem [ref=e16]:
+            - link "Home" [ref=e17] [cursor=pointer]:
+              - /url: "#/contact"
+          - menuitem [ref=e18]:
+            - button "Categories" [ref=e19] [cursor=pointer]
+          - menuitem [ref=e20]:
+            - link "Contakt" [ref=e21] [cursor=pointer]:
+              - /url: "#/contact"
+          - menuitem [ref=e22]:
+            - link "Sign in" [ref=e23] [cursor=pointer]:
+              - /url: "#/auth/login"
+          - menuitem [ref=e382]:
+            - link "cart" [ref=e383] [cursor=pointer]:
+              - /url: "#/checkout"
+              - generic [ref=e384]: 
+              - generic [ref=e385]: "2"
+  - generic [ref=e388]:
+    - generic [ref=e389]:
+      - paragraph [ref=e390]
+      - separator [ref=e392]
+    - generic [ref=e393]:
+      - generic [ref=e394]:
+        - heading " Sorth" [level=4] [ref=e395]:
+          - generic [ref=e396]: 
+          - text: Sorth
+        - separator [ref=e397]
+        - combobox [ref=e400]:
+          - option [selected]
+          - option "Name (A - Z)"
+          - option "Name (Z - A)"
+          - option "Price (High - Low)"
+          - option "Price (Low - High)"
+          - option "CO₂ Rating (Best First)"
+          - option "CO₂ Rating (Worst First)"
+        - heading " Price Range" [level=4] [ref=e401]:
+          - generic [ref=e402]: 
+          - text: Price Range
+        - separator [ref=e403]
+        - generic "ngx-slider" [ref=e405]:
+          - slider "ngx-slider" [ref=e410] [cursor=pointer]
+          - slider "ngx-slider-max" [ref=e411] [cursor=pointer]
+          - generic [ref=e412]: "0"
+          - generic [ref=e413]: "200"
+          - generic [ref=e414]: "1"
+          - generic [ref=e415]: "100"
+        - heading "Search" [level=4] [ref=e417]
+        - separator [ref=e419]
+        - generic [ref=e421]:
+          - textbox [ref=e422]
+          - button "X" [ref=e423] [cursor=pointer]
+          - button "Serch" [ref=e424] [cursor=pointer]
+        - heading " Filters" [level=4] [ref=e425]:
+          - generic [ref=e426]: 
+          - text: Filters
+        - separator [ref=e427]
+        - heading "By category:" [level=4] [ref=e428]
+        - generic [ref=e429]:
+          - generic [ref=e430]: Hand Tools
+          - list [ref=e431]:
+            - generic [ref=e433]:
+              - checkbox "Hammer" [ref=e434]
+              - text: Hammer
+            - generic [ref=e436]:
+              - checkbox "Hand Saw" [ref=e437]
+              - text: Hand Saw
+            - generic [ref=e439]:
+              - checkbox "Wrench" [ref=e440]
+              - text: Wrench
+            - generic [ref=e442]:
+              - checkbox "Screwdriver" [ref=e443]
+              - text: Screwdriver
+            - generic [ref=e445]:
+              - checkbox "Pliers" [ref=e446]
+              - text: Pliers
+        - generic [ref=e447]:
+          - generic [ref=e448]: Power Tools
+          - list [ref=e449]:
+            - generic [ref=e451]:
+              - checkbox "Grinder" [ref=e452]
+              - text: Grinder
+            - generic [ref=e454]:
+              - checkbox "Sander" [ref=e455]
+              - text: Sander
+            - generic [ref=e457]:
+              - checkbox "Saw" [ref=e458]
+              - text: Saw
+            - generic [ref=e460]:
+              - checkbox "Drill" [ref=e461]
+              - text: Drill
+        - generic [ref=e463]:
+          - checkbox "Other" [ref=e464]
+          - text: Other
+        - heading "By brand:" [level=4] [ref=e466]
+        - generic [ref=e468]:
+          - checkbox "Brand name 1" [ref=e469]
+          - text: Brand name 1
+        - generic [ref=e471]:
+          - checkbox "Brand name 2" [ref=e472]
+          - text: Brand name 2
+        - generic [ref=e474]:
+          - checkbox "Brand name 3" [ref=e475]
+          - text: Brand name 3
+        - generic [ref=e477]:
+          - checkbox "Brand name 4" [ref=e478]
+          - text: Brand name 4
+        - generic [ref=e480]:
+          - checkbox "Brand name 5" [ref=e481]
+          - text: Brand name 5
+        - generic [ref=e483]:
+          - checkbox "Brand name 6" [ref=e484]
+          - text: Brand name 6
+        - generic [ref=e486]:
+          - checkbox "Brand name 7" [ref=e487]
+          - text: Brand name 7
+        - generic [ref=e489]:
+          - checkbox "Brand name 8" [ref=e490]
+          - text: Brand name 8
+        - generic [ref=e492]:
+          - checkbox "Brand name 9" [ref=e493]
+          - text: Brand name 9
+        - generic [ref=e495]:
+          - checkbox "Brand name 10" [ref=e496]
+          - text: Brand name 10
+        - heading "Sustainability:" [level=4] [ref=e498]
+        - generic [ref=e500]:
+          - checkbox "Show only eco-friendly products" [ref=e501]
+          - text: Show only eco-friendly products
+      - generic [ref=e502]:
+        - text: 
+        - navigation "Pagination" [ref=e506]:
+          - list [ref=e507]:
+            - listitem [ref=e508]:
+              - text: «
+              - generic [ref=e509]:
+                - text: Previous
+                - generic [ref=e510]: page
+            - listitem [ref=e511]:
+              - generic [ref=e512]:
+                - generic [ref=e513]: You're on page
+                - text: "1"
+            - listitem [ref=e514]:
+              - generic [ref=e515] [cursor=pointer]:
+                - generic [ref=e516]: page
+                - text: "2"
+            - listitem [ref=e517]:
+              - generic [ref=e518] [cursor=pointer]:
+                - generic [ref=e519]: page
+                - text: "3"
+            - listitem [ref=e520]:
+              - generic [ref=e521] [cursor=pointer]:
+                - text: Next
+                - generic [ref=e522]: page
+                - text: »
+  - contentinfo [ref=e288]:
+    - generic [ref=e290]:
+      - generic [ref=e291]: Learn & Explore
+      - generic [ref=e292]:
+        - link "Learn Test Automation Hands-on courses for Playwright, Robot Framework, APIs and more" [ref=e294] [cursor=pointer]:
+          - /url: https://onlinecourses.testsmith.io
+          - generic [ref=e297]:
+            - generic [ref=e298]: Learn Test Automation
+            - text: Hands-on courses for Playwright, Robot Framework, APIs and more
+        - link "API Spector Open-source API testing, mocking and contract testing" [ref=e300] [cursor=pointer]:
+          - /url: https://api-spector.dev
+          - generic [ref=e303]:
+            - generic [ref=e304]: API Spector
+            - text: Open-source API testing, mocking and contract testing
+        - link "GitHub Source code, issues and contributions" [ref=e306] [cursor=pointer]:
+          - /url: https://github.com/testsmith-io/practice-software-testing
+          - generic [ref=e309]:
+            - generic [ref=e310]: GitHub
+            - text: Source code, issues and contributions
+    - paragraph [ref=e312]:
+      - text: This is a DEMO application, used for software testing training purpose. | Banner photo by
+      - link "Barn Images" [ref=e313] [cursor=pointer]:
+        - /url: https://unsplash.com/@barnimages
+      - text: "on"
+      - link "Unsplash" [ref=e314] [cursor=pointer]:
+        - /url: https://unsplash.com/photos/t5YUoHW6zRo
+      - text: .
+  - button "Open chat" [ref=e316] [cursor=pointer]

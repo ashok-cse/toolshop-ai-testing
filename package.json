@@ -1,0 +1,27 @@
+{
+  "name": "toolshop-ai-testing",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.22.1 <25"
+  },
+  "devDependencies": {
+    "@playwright/mcp": "0.0.86",
+    "@playwright/test": "1.65.2",
+    "@types/node": "24.19.4",
+    "cypress": "16.5.1",
+    "selenium-webdriver": "4.54.0",
+    "typescript": "7.0.2"
+  },
+  "scripts": {
+    "test:cypress": "cypress run --browser chrome",
+    "test:selenium": "node --test --test-concurrency=1 selenium/comparison.test.mjs",
+    "report:summary": "node scripts/summary.mjs",
+    "typecheck": "tsc --noEmit",
+    "prepare": "git config core.hooksPath .githooks"
+  },
+  "allowScripts": {
+    "cypress": true
+  }
+}
