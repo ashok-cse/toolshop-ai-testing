@@ -48,7 +48,7 @@ entry is deleted at the same point. Failure evidence remains on disk.
 
 The Chrome launch hook in `cypress.config.ts` applies `--window-size=1600,1200`
 and `--force-device-scale-factor=1` to **all headless Chrome comparison runs,
-including CMP04**. This gives the Cypress runner enough room for the configured
+including CMP03 and CMP04**. This gives the Cypress runner enough room for the configured
 1280 × 900 app viewport. It is not a CMP02-only browser option. Selenium retains
 its explicit viewport override. Screenshots may show different scroll positions;
 the recorded JSON contains the exact values used by the shared oracle.
@@ -66,8 +66,8 @@ npm run report:summary
 ```
 
 The Cypress-only command selects CMP02 from the shared comparison file with
-`--expose comparisonCase=CMP02`; it does not register CMP04 or create a skipped
-CMP04 result. Normal `test:cypress` and `test:selenium` commands run both cases.
+`--expose comparisonCase=CMP02`; it does not register CMP03/CMP04 or create skipped
+results for them. Normal `test:cypress` and `test:selenium` commands run all three cases.
 The CMP02-only Selenium command filters by the test name as before.
 
 If the calling environment sets `ELECTRON_RUN_AS_NODE=1`, unset it for Cypress:
@@ -102,5 +102,51 @@ The corrected detail oracle has six unit cases: matching values with different
 currency formatting; a changed name; a one-cent price difference; equal malformed
 prices; missing baseline/detail/name; and the wrong product route. The five
 retained search-oracle cases remain separate. TypeScript and all eleven unit
-checks pass. Corrected live results will be recorded separately from this harness
-validation, with automated verdicts awaiting human review.
+checks pass. Automated verdicts await human review.
+
+## Corrected live results: 9 December 2026
+
+Validated implementation commit: `abc4f1d`, rebased onto main `57589bb`.
+Environment: Node 24.24.0, Cypress 16.5.1, selenium-webdriver 4.54.0,
+Chrome 158.0.8127.109, macOS 26.3.
+
+| Suite | CMP02 / TC07 / FR03 | CMP04 regression | Run |
+|---|---|---|---|
+| Cypress | Pass | Pass | `2026-12-09T173738Z_cypress_abc4f1d` |
+| Selenium | Pass | Pass | `2026-12-09T173735Z_selenium_abc4f1d` |
+
+Both observed the selected card at `#/product/1`, named `Combination Pliers`,
+priced `$14.15`; the detail route and name matched and the detail price was
+`14.15`, equal to the card to the cent. Each CMP02 run saves the listing and
+detail screenshots plus observed JSON. Cypress's CMP02 test data retains the
+card baseline and CMP04's separate record retains its own discovery data with
+no CMP02 observation attached.
+
+No application disagreement was detected by these checks. These are fresh TC07
+results, not relabeled search runs. See the generated `results/SUMMARY.md` for
+all attempts, including main's existing records and the earlier search attempts.
+
+## Validation after pulling the newer main
+
+The next pull brought in main `1438621`, including CMP03 and the updated shared
+recorders. The implementation was rebased again as `8674050`. CMP03's Cypress
+assertions, Selenium assertions/discovery and frozen fixture were checked against
+main and preserved exactly. Cypress now uses main's keyed `testData` task contract;
+Selenium retains main's per-scenario discovery callback and passes the data to
+each body before the optional CMP02 observation/capture callbacks.
+
+| Suite | CMP02 / TC07 / FR03 | CMP03 | CMP04 | Run |
+|---|---|---|---|---|
+| Cypress | Pass | Fail | Pass | `2026-12-09T175005Z_cypress_8674050-dirty` |
+| Selenium | Pass | Fail | Pass | `2026-12-09T175002Z_selenium_8674050-dirty` |
+
+CMP02 again matched the selected card's name and price to the detail page.
+CMP03 reproduced the descending-price result already retained in main's sorting
+attempts: choosing “Price (Low - High)” produced 125.23 through 46.50 on page 1.
+The real failed verdicts and screenshots are retained for review; the combined
+suite exits with a failure because CMP03 fails. CMP02 and CMP04 each pass.
+
+TypeScript and all eleven unit checks pass after integration. These run IDs have
+the `-dirty` suffix because the restored evidence documentation was pending
+commit during validation. All earlier evidence, including the first corrected
+TC07 runs, was restored after the rebase and remains in the generated summary.

@@ -23,8 +23,8 @@ Tested on 8 December 2026 with macOS 27.2.1, Node 24.22.1, npm 11.19.1, Chrome 1
 
 | Command | What it does |
 |---|---|
-| `npm run test:cypress` | Runs the comparison scenarios in Chrome (CMP02 and CMP04) |
-| `npm run test:selenium` | Runs the same scenarios with Selenium (CMP02 and CMP04) |
+| `npm run test:cypress` | Runs the comparison scenarios in Chrome (CMP02, CMP03 and CMP04) |
+| `npm run test:selenium` | Runs the same scenarios with Selenium (CMP02, CMP03 and CMP04) |
 | `npm run test:cmp02:cypress` | Runs Dereck's TC07 listing/detail comparison in Cypress |
 | `npm run test:cmp02:selenium` | Runs Dereck's TC07 listing/detail comparison in Selenium |
 | `npm run test:unit` | Checks the detail oracle and the retained search handoff oracle |
