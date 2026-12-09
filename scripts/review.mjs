@@ -25,7 +25,11 @@ oneOf(a.role, ROLES, 'role');
 oneOf(a.decision, DECISIONS, 'decision');
 const record = readRuns().find((r) => key(r) === `${a.run} ${a.case}`);
 if (!record) fail(`no run record ${a.run} / ${a.case} in results/runs/`);
-if (a.decision !== 'superseded' && a.role === 'reviewer' && record.operator && record.operator.includes(a.reviewer)) {
+// Compare names case-insensitively, with spaces collapsed, and in both directions, so that
+// "krishna kumar", "Karthik " or a longer form of the operator's name is still recognised.
+const norm = (s) => s.toLowerCase().replace(/\s+/g, ' ').trim();
+const [reviewer, operator] = [norm(a.reviewer), norm(record.operator ?? '')];
+if (a.decision !== 'superseded' && a.role === 'reviewer' && operator && (operator.includes(reviewer) || reviewer.includes(operator))) {
   fail('the operator of a run cannot review it (PRD 14.2)');
 }
 
