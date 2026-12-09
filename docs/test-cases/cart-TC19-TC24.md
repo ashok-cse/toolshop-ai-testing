@@ -84,7 +84,8 @@ Gaps: G1, decimal (2.5), empty and non-numeric quantities in the cart field are 
 | TC21a, b, c | Fail | 2026-12-09T052004Z_mcp_nocommit | D02 |
 | TC22 | Fail | 2026-12-08T215321Z_mcp_nocommit | D02 |
 | TC23a, b | Fail | 2026-12-09T052004Z_mcp_nocommit | D03, D18 |
-| TC24a | Fail | 2026-12-09T052004Z_mcp_nocommit | D04 |
-| TC24b | Fail | 2026-12-09T052004Z_mcp_nocommit | D05 |
+| TC24a | Fail | 2026-12-09T052004Z_mcp_nocommit; reproduced on 2026-12-09T185627Z_mcp_8505d9e | D04 |
+| TC24b | Fail | 2026-12-09T052004Z_mcp_nocommit; reproduced on 2026-12-09T185627Z_mcp_8505d9e | D05 |
+| TC24c | Fail (oracle question) | 2026-12-09T185627Z_mcp_8505d9e | none yet; depends on C2/C5 |
 
 Earlier Blocked attempts are kept and linked through `retry_of`; they were caused by the computer sleeping. See `results/defects.md`.
