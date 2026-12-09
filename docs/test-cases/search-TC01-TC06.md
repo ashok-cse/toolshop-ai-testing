@@ -46,7 +46,7 @@ Checks:
 | E3 | Every listed product is in the expected set (S1) |
 | E4 | No product cards are listed |
 | E5 | A visible message says that no products were found |
-| E6 | The search field is empty |
+| E6 | The search field shows no text. The accessibility snapshot may omit an empty field's value, so judge E6 from a screenshot of the search field taken after the last step: true if the field is visibly empty |
 | E7 | The listing shows the same names, in the same order, as the initial listing |
 | E8 | No search caption is shown |
 
@@ -78,6 +78,10 @@ These shaped the cases. Each needs an MCP run and a human check before it is rep
 - Reset emptied the field, removed the caption and restored 9 cards.
 - One scripted search for `Pliers` in a fresh page showed the unfiltered 9 cards, while an earlier one showed the 4 pliers. The cause is unknown; check timing before reporting it.
 - The listing has category and brand filters; they belong to TC13–TC18 (Krishna Kumar), not here.
+
+## Revisions after the first run
+
+- **E6 (draft 2, 9 Dec):** in run `2026-12-09T175520Z_mcp_82d5362` the agent marked TC06a Blocked because the snapshot does not show an empty field's value. E6 now names what to observe (a screenshot of the field). Rerun of TC06 below.
 
 ## Execution status (MCP, awaiting human review)
 
