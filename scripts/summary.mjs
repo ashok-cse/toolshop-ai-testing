@@ -17,6 +17,6 @@ ${records.length} recorded attempts, repeats included: ${n('Pass')} Pass, ${n('F
 
 | Run | Case | Status | Observed | Evidence |
 |---|---|---|---|---|
-${records.map((r) => `| ${r.run_id} | ${r.case_id} | ${r.status} | ${cell(r.actual_result).slice(0, 400)} | ${r.evidence_paths.map((p) => `[${path.basename(p)}](../${p})`).join(', ')} |`).join('\n')}
+${records.map((r) => `| ${r.run_id} | ${r.case_id} | ${r.status} | ${cell(r.actual_result).slice(0, 400)} | ${r.evidence_paths.map((p) => `[${path.basename(p)}](${encodeURI(`../${p.replaceAll('\\', '/')}`)})`).join(', ')} |`).join('\n')}
 `);
 console.log(`results/SUMMARY.md: ${records.length} records`);
