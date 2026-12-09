@@ -7,7 +7,7 @@ import path from 'node:path';
 import { ROOT } from '../lib/recorder.mjs';
 
 const DIR = path.join(ROOT, 'report/sections');
-const AUTHORS = { ashok: 'Ashok Kumar Meena', kartik: 'Karthik', krishna: 'Krishna Kumar', shared: null };
+const AUTHORS = { ashok: 'Ashok Kumar Meena', kartik: 'Karthik', krishna: 'Krishna Kumar', dereck: 'Dereck Boateng', shared: null };
 
 // Each section file is split at its "## " headings. The key is the file name plus the
 // heading's prefix ("A", "B", … or "1", "6", …), e.g. "ashok A" or "shared 6".
@@ -27,15 +27,15 @@ for (const f of readdirSync(DIR).filter((n) => n.endsWith('.md'))) {
 const CHAPTERS = [
   ['Introduction', ['shared 1']],
   ['Environment and MCP setup', ['ashok A']],
-  ['Method', ['shared 3']],
-  ['Requirements and test design', ['kartik A', 'krishna A', 'ashok B', { missing: 'API test design, API01–API12 (Dereck).' }]],
-  ['Execution results', ['kartik B', 'krishna B', 'krishna C', 'ashok C', { missing: 'API results (Dereck).' }]],
+  ['Method', ['shared 3', 'dereck A']],
+  ['Requirements and test design', ['kartik A', 'krishna A', 'ashok B', 'dereck D']],
+  ['Execution results', ['kartik B', 'krishna B', 'krishna C', 'ashok C', 'dereck E']],
   ['Defects', ['shared 6', 'kartik C']],
   ['Review and corrections of AI output', ['kartik D', 'krishna F']],
-  ['Prompt refinement and execution prompts', ['ashok D', 'krishna D']],
-  ['Tool comparison CMP01–CMP04', ['kartik E', { missing: 'CMP02 listing/detail comparison (Dereck; source `docs/comparison-CMP02.md`).' }, 'krishna E', 'ashok E']],
+  ['Prompt refinement, execution prompts and failure analysis', ['ashok D', 'krishna D', 'dereck F']],
+  ['Tool comparison CMP01–CMP04', ['kartik E', 'dereck B', 'krishna E', 'ashok E']],
   ['Manual verification and usability', ['shared 10']],
-  ['Limitations and threats to validity', ['ashok F', 'kartik F', 'krishna G']],
+  ['Limitations and threats to validity', ['ashok F', 'kartik F', 'krishna G', 'dereck C', 'dereck G']],
   ['Use of AI assistance', ['shared 12']],
   ['Contribution statement', ['shared 13']],
 ];
@@ -53,6 +53,13 @@ const NOT_PLACED_ON_PURPOSE = new Set(['kartik Figure']); // figure choices are 
 
 const used = new Set();
 const missing = [];
+// Inline links are authored relative to report/sections/. Rebase them for
+// report/REPORT.md, so inserted evidence and document links stay navigable.
+const rebaseLinks = (body) => body.replace(/(!?\[[^\]\n]*\]\()([^\s)]+)(\))/g, (all, before, target, after) => {
+  if (/^(?:[a-z][a-z0-9+.-]*:|#|\/)/i.test(target)) return all;
+  const [, file, suffix] = target.match(/^([^?#]*)(.*)$/);
+  return `${before}${path.posix.relative('report', path.posix.join('report/sections', file))}${suffix}${after}`;
+});
 const out = [
   '# Software quality assurance project: Toolshop (assembled draft)',
   '',
@@ -67,7 +74,7 @@ CHAPTERS.forEach(([title, parts], i) => {
     if (!s) { missing.push(`section "${part}"`); out.push(`> **Missing:** section "${part}" not found.`, ''); continue; }
     used.add(part);
     if (s.who !== 'shared') out.push(`### ${s.title} (${AUTHORS[s.who] ?? s.who})`, '');
-    out.push(s.body.replace(/^### /gm, '#### '), '');
+    out.push(rebaseLinks(s.body).replace(/^### /gm, '#### '), '');
     if (part === FIGURES_AFTER) {
       out.push('### Representative screenshots', '');
       FIGURES.forEach(([file, caption], n) => {

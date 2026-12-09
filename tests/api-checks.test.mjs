@@ -44,7 +44,7 @@ test('pagination rejects data drift, wrong page numbers, truncation and unbounde
   const first = page([{ id: 1 }, { id: 2 }], 1, 3);
   for (const second of [page([{ id: 3 }], 1, 3), page([{ id: 3 }, { id: 4 }], 2, 4), page([], 2, 3)]) await assert.rejects(collectPages(async (n) => n === 1 ? first : second));
   let calls = 0;
-  await assert.rejects(collectPages(async () => { calls++; return { ...first, total: 10000, last_page: 5000 }; }), /safety bound/);
+  await assert.rejects(collectPages(async () => { calls++; return { ...first, total: 10000, last_page: 5000 }; }), /^Error: BLOCKED: .*safety bound/);
   assert.equal(calls, 1);
 });
 

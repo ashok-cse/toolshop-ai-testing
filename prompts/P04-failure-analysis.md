@@ -2,7 +2,9 @@
 
 Owner: Dereck Boateng. Prepared with AI assistance; peer review pending.
 Purpose: propose an explanation and next check for an observed failed or blocked
-test. This is an analysis template, not a claim that the prompt has been run.
+test. Its first application is documented as AI-assisted author analysis in
+[Dereck's report](../report/sections/dereck.md), section F. That application is
+not an independent review or a measured refinement experiment.
 
 ## Prompt
 

@@ -1,0 +1,11 @@
+
+> toolshop-ai-testing@0.1.0 prepare
+> git config core.hooksPath .githooks
+
+
+added 196 packages, and audited 197 packages in 4s
+
+53 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities

@@ -1,0 +1,23 @@
+{
+  "case_id": "API09",
+  "profile": "fixtures/api-contract.json",
+  "status": "Fail",
+  "test_data": {
+    "query": "thor hammer",
+    "expected_ids": [
+      9
+    ],
+    "actual_ids": [
+      9,
+      7,
+      11,
+      12,
+      6,
+      8
+    ]
+  },
+  "actual": {
+    "error": "product IDs: expected [9], got [6,7,8,9,11,12]\n+ actual - expected\n\n+ [\n+   'product IDs: expected [9], got [6,7,8,9,11,12]'\n+ ]\n- []\n",
+    "stack": "AssertionError [ERR_ASSERTION]: product IDs: expected [9], got [6,7,8,9,11,12]\n+ actual - expected\n\n+ [\n+   'product IDs: expected [9], got [6,7,8,9,11,12]'\n+ ]\n- []\n\n    at requireChecks (file:///Users/cobbyiswinning/toolshop-ai-testing/lib/api-checks.mjs:82:10)\n    at search (file:///Users/cobbyiswinning/toolshop-ai-testing/scripts/run-api.mjs:150:3)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/cobbyiswinning/toolshop-ai-testing/scripts/run-api.mjs:157:18"
+  }
+}

@@ -44,7 +44,7 @@ The PRD's functional requirement IDs were only partly available to the team. Eac
 | Filter and sort | FL1–FL4, SO1–SO2 | pending |
 | Cart | (cases cite PRD IDs directly) | FR08–FR12 |
 | Usability | UX01–UX06 (check titles proposed by the team) | pending |
-| API | (Dereck's case file) | open |
+| API | AR1–AR11 (local consumer-profile labels) | pending |
 
 Assumptions that fill gaps in the requirements are written next to the cases and need team confirmation: S1–S3 (search), D1–D6 (details), K1–K6 (filter and sort), C1–C6 (cart). A verdict that depends on an unconfirmed assumption says so (for example D13 depends on S1).
 
@@ -115,19 +115,21 @@ Ownership, peer reviews, manual verification pairs and presentation slots are in
 
 | Phase | State on 9 Dec 2026 |
 |---|---|
-| Setup and MCP check | Done for Ashok, Kartik, Krishna Kumar; Dereck open |
-| Case design and review | Cart, search/details, filter/sort, usability done; Dereck's API case file, runner and results are still open |
+| Setup and MCP check | Done for Ashok, Kartik, Krishna Kumar; Dereck installation/environment recorded, required MCP browser check blocked |
+| Case design and review | Cart, search/details, filter/sort, usability done; API01–API12 case file and scripted runner implemented, cases/assumptions awaiting peer review and PRD alignment |
 | MCP execution | 24 UI cases and UX01–UX06 run at least once |
+| API execution | Twelve read-only scripted API cases recorded; corrected run 10 Pass, 2 Fail, 0 Blocked; independent result review pending |
 | Comparison | CMP01–CMP04 in Cypress and Selenium (CMP02 merged last, PR #37) |
 | Human review of verdicts | Review tool in place (`npm run review`); labelled AI-assisted review records exist; human verdict review remains pending |
-| Manual verification | MV01/MV04 AI substitutions are disclosed as deviations; MV02/MV03 remain open and supporting AI runs are not counted as hand checks |
+| Manual verification | MV01/MV04 AI substitutions are disclosed as deviations; MV02/MV03 sheets prepared but hand checks remain open; supporting AI runs do not count as hand checks |
 | Report and slides | Drafts per member; assembly by Krishna Kumar |
 
 ## 11. Risks
 
 Dereck owns the test strategy and the risk analysis. His method and extended risk
 contribution is drafted in [report/sections/dereck.md](../report/sections/dereck.md),
-sections A and C. The source PRD alignment and API execution scope remain open.
+sections A and C. API case design/results are in sections D and E; source PRD
+alignment and independent review remain open.
 
 | Risk | Effect | Mitigation |
 |---|---|---|
@@ -143,5 +145,5 @@ sections A and C. The source PRD alignment and API execution scope remain open.
 
 1. Map this plan to the PRD's required test-plan structure, if it prescribes one.
 2. Fill the PRD ID columns and confirm S1–S3, D1–D6, K1–K6 and C1–C6.
-3. Add the API scope and its traceability once Dereck's cases are merged.
+3. Review the API consumer-profile assumptions and map API01–API12 to the source PRD before claiming requirement coverage.
 4. Agree the reviewer of this plan.

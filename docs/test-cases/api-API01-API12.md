@@ -58,6 +58,7 @@ are no accounts, mutations, checkout, performance claims or load tests.
 | API12 | AR11 | Discover a populated leaf category and filter `by_category=<id>` across all pages. Exactly the unfiltered catalog members of that category | Partition/filter; leaf avoids descendant ambiguity |
 
 Pagination uses `last_page = max(1, ceil(total/per_page))`, with at most 20 pages.
+A valid larger catalog is Blocked by this local coverage limit, not a Fail.
 Empty results are a valid page 1 with null `from/to`. Required test data is found
 at run time; names, counts, stock and selected IDs are recorded rather than
 assumed constant. Search requires an existing whole-phrase match; API10 requires
@@ -106,6 +107,22 @@ Together with the existing thirteen oracle checks, all 25 pass.
 
 ## Execution status
 
-The first live run and its observed outcomes will be added after the committed
-implementation is executed. No live result or independent review is claimed by
-the case design alone.
+Both attempts are retained, with blank reviewers and unreviewed causes:
+
+| Run / implementation | Pass | Fail | Blocked | Interpretation |
+|---|---|---|---|---|
+| `2026-12-09T203250Z_api_323816a` / `323816a` | 9 | 3 | 0 | API04 used a real rental ID; API08/API09 required catalog expansions from search as well as exact membership. These design problems do not establish three application defects. |
+| `2026-12-09T203857Z_api_51fe159` / `51fe159` | 10 | 2 | 0 | API04 uses the reserved missing ID; search uses its projection profile. API08/API09 still fail exact membership. This explicit full-suite rerun links the first attempt through `retry_of`. |
+
+Default catalog: 26 non-rental products across three pages. API03 matched
+Combination Pliers, ID 1, price 14.15. API04's first ID 27 returned the rental
+Excavator, which explains the invalid absence assumption; the corrected reserved
+ID returned 404. API08/API09 expected only ID 9, but received IDs 6, 7, 8, 9, 11
+and 12. Both failures depend on the whole-phrase assumption S1. API11 returned
+all 26 catalog products in ascending price order, 4.92 through 125.23. API12's
+selected leaf was Hammer (ID 3), returning the seven expected product IDs.
+
+The code, assertions and raw evidence remain available for Ashok's review. The
+first result rows are not rewritten or presented as confirmed defects. See
+[Dereck's report](../../report/sections/dereck.md), sections E and F, for the
+outcomes and P04 author analysis.
