@@ -71,7 +71,7 @@ Usability issues of Minor severity (spelling, unnamed controls, missing loading 
 
 # Search and product-details defects (Karthik, TC01–TC12, CMP01)
 
-**Proposed; numbers to be agreed with Ashok in review.** These were SD01–SD06 in the draft `results/defects-search-details.md` (merged in #15), now numbered after D11. State of all: **New**. Each needs a reviewer (Dereck) and a human reproduction before it is marked Reproduced.
+**Numbering D12–D17 awaits Ashok's confirmation**; D18 was numbered after them (PR #38). These were SD01–SD06 in the draft `results/defects-search-details.md` (merged in #15), now numbered after D11. State of all: **New**. Each needs a reviewer (Dereck) and a human reproduction before it is marked Reproduced.
 Environment as above. MCP runs: TC01–TC12 on `claude-opus-5-5` (`2026-12-09T175520Z_mcp_82d5362`); TC09 rerun on `claude-sonnet-5-5`. Severity follows the same reading as D07–D11: wrong results the user asked for = Medium, cosmetic or unclear = Low. Requirement IDs are local labels (SE*, PD*) except FR03; see the traceability note in the case files.
 
 | ID | Title | Cases (run) | Severity | Seen |
