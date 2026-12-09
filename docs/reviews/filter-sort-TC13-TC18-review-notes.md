@@ -45,7 +45,7 @@ On 9 Dec 2026 the facts below were checked against the API (`GET /products` page
 
 ## 5. Running the cases through MCP
 
-The case file lists three runner changes (choose prompt and case file by ID, allow `browser_select_option`, cut the file before `## Open questions`). Branch `kartik/product-details` already makes the first and a version of the third: a table of suites (case IDs, prompt, case file), with the case file cut before the first non-case section. Adding TC13–TC18 is one more row plus `Open questions` in the cut pattern; `browser_select_option` can be added to the tool list at the same time. Agree on that single change with Ashok, so the runner is not changed twice in different ways.
+Done in PR #10: the runner now picks the prompt and case file by case ID, allows `browser_select_option`, and cuts the filter/sort file before `## Open questions`. Branch `kartik/product-details` adds the search and product-details rows to the same table instead of changing the runner a second way. Nothing further is needed here.
 
 ## 6. Summary
 
