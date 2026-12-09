@@ -7,7 +7,8 @@
 - [ ] Every cart verdict reviewed by a person; failures classified
 - [ ] P02 rubric scored
 - [ ] MV01 done by hand
-- [ ] CMP01–CMP03 added by Kartik, Dereck and Krishna; Selenium scope decided
+- [x] CMP02 search comparison implemented by Dereck in Cypress and Selenium; human result review pending
+- [ ] CMP01 and CMP03 added by their owners; remaining Selenium scope decided
 - [ ] All 24 UI cases have a result or an explained gap
 - [ ] Four extra representative screenshots, one per module
 - [ ] `npm run report:summary` reports no broken evidence links

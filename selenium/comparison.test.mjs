@@ -1,4 +1,4 @@
-// CMP03 (Krishna), CMP04 (Ashok). CMP01-CMP02 are added here by their owners. Same frozen scenarios and oracles as cypress/e2e/comparison.cy.ts.
+// CMP02 (Dereck), CMP03 (Krishna), CMP04 (Ashok). Same frozen scenarios as Cypress.
 // Explicit waits only; every session is closed in a finally block.
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -8,6 +8,7 @@ import { Builder, By, until } from 'selenium-webdriver';
 import { Options } from 'selenium-webdriver/chrome.js';
 import { evidenceDir, newRunId, relative, verdict, writeRecord } from '../lib/recorder.mjs';
 import { resolveTargets } from '../lib/targets.mjs';
+import { searchFailures } from '../lib/search-comparison.mjs';
 
 const { ui, api } = resolveTargets();
 const scenarios = JSON.parse(readFileSync('fixtures/comparison-scenarios.json', 'utf8'));
@@ -55,7 +56,8 @@ function scenario(id, title, body, discover = async () => { product = await disc
     const dir = evidenceDir(runId, id);
     const evidence = [];
     const save = (name, content, enc) => { const f = path.join(dir, name); writeFileSync(f, content, enc); evidence.push(relative(f)); };
-    let driver, error, data = null, started = new Date(), browser = 'chrome';
+    let driver, error, observation, data = null, started = new Date(), browser = 'chrome';
+    product = undefined;
     try {
       data = await discover();
       const { width, height } = scenarios.viewport;
@@ -66,13 +68,16 @@ function scenario(id, title, body, discover = async () => { product = await disc
       started = new Date(); // browser start-up is set-up, not scenario time
       await driver.get(`${ui}/#/`);
       await visible(driver, CARD);
-      await body(driver, data);
+      await body(driver, data, (actual) => { observation = actual; }, async (name) => {
+        save(name, await driver.takeScreenshot(), 'base64');
+      });
     } catch (e) {
       error = e;
       throw e;
     } finally {
       const ended = new Date();
       try {
+        if (observation) save('observed.json', JSON.stringify(observation, null, 2) + '\n');
         if (driver) save(`${id}.png`, await driver.takeScreenshot(), 'base64');
         if (error) save('error.txt', `${driver ? await driver.getCurrentUrl() : 'no session'}\n${error.stack}\n`);
       } catch (e) {
@@ -83,13 +88,38 @@ function scenario(id, title, body, discover = async () => { product = await disc
       writeRecord({
         run_id: runId, case_id: id, requirement_ids: s.requirements, testing_area: 'Functional UI (comparison)', execution_mode: 'scripted',
         tool: `selenium-webdriver ${version} / ${browser}`, target: ui, started_at: started.toISOString(), ended_at: ended.toISOString(), duration_ms: ended - started,
-        test_data: data, expected_result: s.expected,
-        actual_result: error ? String(error.message).slice(0, 1500) : 'All assertions held.',
+        test_data: id === 'CMP02' ? { id: data?.id ?? null, listing: observation?.listing ?? null } : data, expected_result: s.expected,
+        actual_result: error ? String(error.message).slice(0, 1500) : observation ? JSON.stringify(observation) : 'All assertions held.',
         status: verdict(!error, error ? String(error) : ''), evidence_paths: evidence, notes: `Reuses ${s.case}.`,
       });
     }
   });
 }
+
+scenario('CMP02', 'search for products by name', async (d, _data, observe) => {
+  const data = scenarios.CMP02.test_data;
+  const namesSelector = `${CARD} [data-test="product-name"]`;
+  await visible(d, namesSelector).catch((error) => {
+    throw new Error(`BLOCKED: initial catalog has no product cards: ${error.message}`);
+  });
+  if (!(await texts(d, namesSelector)).includes(data.expected_product)) {
+    throw new Error(`BLOCKED: baseline catalog does not contain ${data.expected_product}`);
+  }
+  const query = await visible(d, '[data-test="search-query"]');
+  await query.clear();
+  await query.sendKeys(data.query);
+  await (await visible(d, 'button[type="submit"][data-test="search-submit"]')).click();
+  await visible(d, '[data-test="search_completed"]');
+  await eventually(d, async () => {
+    const actual = await d.executeScript(`return {
+      completed: !!document.querySelector('[data-test="search_completed"]'),
+      term: document.querySelector('[data-test="search-term"]')?.innerText.trim() ?? '',
+      names: [...document.querySelectorAll(arguments[0])].map(e => e.innerText.trim())
+    }`, namesSelector);
+    observe(actual);
+    assert.deepEqual(searchFailures(actual, data), [], JSON.stringify(actual));
+  });
+});
 
 scenario('CMP04', 'add one product to the cart', async (d) => {
   await (await visible(d, `[data-test="product-${product.id}"]`)).click();
