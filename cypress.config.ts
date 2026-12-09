@@ -21,9 +21,27 @@ export default defineConfig({
     defaultCommandTimeout: 15_000,
     expose: { api: targets.api },
     setupNodeEvents(on) {
+      // Leave enough room for the 1280x900 app viewport and the Cypress runner;
+      // otherwise headless Chrome clips viewport screenshots vertically.
+      on('before:browser:launch', (browser, launchOptions) => {
+        if (browser.name === 'chrome' && browser.isHeadless) {
+          launchOptions.args.push('--window-size=1600,1200', '--force-device-scale-factor=1');
+        }
+        return launchOptions;
+      });
       // Keyed by scenario ID ({ CMP04: {...} }), so one scenario's data is not recorded under another.
       const testData: Record<string, unknown> = {};
-      on('task', { testData(d: Record<string, unknown>) { Object.assign(testData, d); return null; } });
+      const observations = new Map<string, { actual: unknown; evidence: string }>();
+      on('task', {
+        testData(d: Record<string, unknown>) { Object.assign(testData, d); return null; },
+        observation({ case_id, actual }: { case_id: string; actual: unknown }) {
+          if (!scenarios[case_id]) throw new Error(`Unknown comparison scenario: ${case_id}`);
+          const file = path.join(evidenceDir(runId, case_id), 'observed.json');
+          writeFileSync(file, JSON.stringify(actual, null, 2) + '\n');
+          observations.set(case_id, { actual, evidence: relative(file) });
+          return null;
+        },
+      });
       on('after:spec', (_spec, results) => {
         for (const t of results?.tests ?? []) {
           const id = t.title.at(-1)!.split(' ')[0];
@@ -36,6 +54,8 @@ export default defineConfig({
             return relative(to);
           });
           const error = t.displayError ?? '';
+          const observation = observations.get(id);
+          if (observation) evidence.push(observation.evidence);
           if (error) {
             const f = path.join(dir, 'error.txt');
             writeFileSync(f, error + '\n');
@@ -46,10 +66,12 @@ export default defineConfig({
             execution_mode: 'scripted', tool: `cypress ${CYPRESS_VERSION}`, target: targets.ui,
             started_at: results.stats.startedAt, ended_at: results.stats.endedAt, duration_ms: t.duration,
             test_data: testData[id] ?? null, expected_result: s.expected,
-            actual_result: error ? error.slice(0, 1500) : 'All assertions held.',
+            actual_result: error ? error.slice(0, 1500) : observation ? JSON.stringify(observation.actual) : 'All assertions held.',
             status: t.state === 'pending' || t.state === 'skipped' ? 'Blocked' : verdict(t.state === 'passed', error),
             evidence_paths: evidence, notes: `Reuses ${s.case}. Start/end times are for the whole spec; duration_ms is this test.`,
           });
+          observations.delete(id);
+          delete testData[id];
         }
         console.log(`Records: results/runs/${runId}.jsonl`);
       });

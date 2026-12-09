@@ -1,0 +1,12 @@
+{
+  "listing": {
+    "name": "Combination Pliers",
+    "price": "$14.15",
+    "route": "#/product/1"
+  },
+  "detail": {
+    "route": "#/product/1",
+    "name": "Combination Pliers",
+    "price": "14.15"
+  }
+}

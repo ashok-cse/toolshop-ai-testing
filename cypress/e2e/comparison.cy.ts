@@ -1,12 +1,31 @@
-// CMP01 (Karthik), CMP03 (Krishna), CMP04 (Ashok). CMP02 is added here by its owner. Scenario definitions are frozen in fixtures/comparison-scenarios.json.
+// CMP01 (Karthik), CMP02 (Dereck), CMP03 (Krishna), CMP04 (Ashok). Frozen scenarios: fixtures/comparison-scenarios.json.
 // Runs against the real service; nothing is mocked.
 import { expectedNames, searchFailures } from '../../lib/search-oracle.mjs';
+import { detailFailures } from '../../lib/detail-comparison.mjs';
 interface Product { id: number; name: string; price: number; stock: number; is_rental: number }
 
+interface DisplayedProduct { name: string; price: string; route: string }
+
+function readDetail(doc: Document): DisplayedProduct {
+  const offer = doc.querySelector<HTMLElement>('[data-test="offer-price"]');
+  const price = offer?.getClientRects().length ? offer : doc.querySelector<HTMLElement>('[data-test="unit-price"]');
+  return {
+    route: doc.location.hash,
+    name: doc.querySelector<HTMLElement>('[data-test="product-name"]')?.innerText.trim() ?? '',
+    price: price?.innerText.trim() ?? '',
+  };
+}
+
 const card = 'a[data-test^="product-"]';
+const selectedCase = Cypress.expose('comparisonCase');
+if (selectedCase && !['CMP01', 'CMP02', 'CMP03', 'CMP04'].includes(selectedCase)) {
+  throw new Error(`Unknown implemented comparison case: ${selectedCase}`);
+}
+
 
 describe('Tool comparison', () => {
   let product: Product;
+  let listing: DisplayedProduct | null = null;
 
   before(() => {
     cy.request({ url: `${Cypress.expose('api')}/products`, failOnStatusCode: false }).then(({ status, body }) => {
@@ -18,12 +37,47 @@ describe('Tool comparison', () => {
     });
   });
 
-  beforeEach(() => {
+  beforeEach(function () {
+    listing = null;
+    const id = this.currentTest!.title.split(' ')[0];
+    cy.task('testData', { [id]: { id: product.id, name: product.name, price: product.price } });
     cy.visit('/#/');
     cy.get(card).should('have.length.greaterThan', 0);
   });
 
-  it('CMP01 search for a product by its exact name', () => {
+  afterEach(function () {
+    if (!this.currentTest!.title.startsWith('CMP02 ')) return;
+    cy.document().then((doc) => {
+      return cy.task('observation', {
+        case_id: 'CMP02',
+        actual: { listing, detail: readDetail(doc) },
+      });
+    });
+  });
+
+  if (!selectedCase || selectedCase === 'CMP02') it('CMP02 product detail agrees with its listing card', () => {
+    const selector = `[data-test="product-${product.id}"]`;
+    cy.get(selector).scrollIntoView().then(($card) => {
+      const discount = $card.find('[data-test="product-discount-price"]:visible');
+      listing = {
+        name: $card.find('[data-test="product-name"]').text().trim(),
+        price: (discount.length ? discount : $card.find('[data-test="product-price"]')).text().trim(),
+        route: new URL($card[0].getAttribute('href')!, $card[0].ownerDocument.location.href).hash,
+      };
+      cy.task('testData', { CMP02: { id: product.id, listing } });
+    });
+    cy.screenshot('CMP02-listing', { capture: 'viewport' });
+    cy.get(selector).click();
+    cy.get('[data-test="unit-price"]').should('be.visible');
+    cy.get('[data-test="product-name"]').should('be.visible');
+    cy.document().should((doc) => {
+      const actual = { listing, detail: readDetail(doc) };
+      expect(detailFailures(actual), JSON.stringify(actual)).to.deep.equal([]);
+    });
+    cy.screenshot('CMP02-detail', { capture: 'viewport' });
+  });
+
+  if (!selectedCase || selectedCase === 'CMP01') it('CMP01 search for a product by its exact name', () => {
     cy.readFile('fixtures/comparison-scenarios.json').then((scenarios) => {
       const query: string = scenarios.CMP01.test_data.query;
       const pages: { last_page?: number; data?: { name: string }[] }[] = [];
@@ -53,7 +107,7 @@ describe('Tool comparison', () => {
     });
   });
 
-  it('CMP04 add one product to the cart', () => {
+  if (!selectedCase || selectedCase === 'CMP04') it('CMP04 add one product to the cart', () => {
     cy.get(`[data-test="product-${product.id}"]`).click();
     cy.get('[data-test="unit-price"]').should('be.visible');
     cy.get('[data-test="add-to-cart"]').click();
@@ -64,7 +118,7 @@ describe('Tool comparison', () => {
   });
 });
 
-describe('Tool comparison: sorting', () => {
+if (!selectedCase || selectedCase === 'CMP03') describe('Tool comparison: sorting', () => {
   let cheapest: { id: number; name: string; price: number };
 
   // Oracle: the cheapest product of the whole catalogue (every page of GET /products), not the
