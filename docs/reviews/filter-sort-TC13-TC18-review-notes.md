@@ -1,7 +1,7 @@
 # Review notes: filter and sort cases TC13–TC18 and CMP03
 
 Reviewer: Karthik. **Status: draft. The decisions below are not made yet.**
-Reviewed: `docs/test-cases/filter-sort-TC13-TC18.md` and the CMP03 code on branch `krishna/filter-sort-cases` (commits 4c97b4b, 8546f74).
+Reviewed: `docs/test-cases/filter-sort-TC13-TC18.md`, `prompts/P03-filter-sort-execution.md` and the CMP03 code, as merged in PR #8 (commits 4c97b4b, 8546f74, f7fd830). The review came after the merge, so any accepted change needs a follow-up pull request.
 Prepared with AI assistance (disclose under PRD 9.1). Each box is ticked only by the reviewer or the author after reading the evidence.
 On 9 Dec 2026 the facts below were checked against the API (`GET /products` pages 1–3, `/categories/tree`, `/brands`) and the live home page in headless Chrome. These are design checks, not case results.
 
@@ -22,7 +22,7 @@ On 9 Dec 2026 the facts below were checked against the API (`GET /products` page
 | # | Issue | Suggested change | Decision (Krishna) |
 |---|---|---|---|
 | 2.1 | **The oracle is the API's own filter and sort (K6, S5).** If the backend filter is wrong, the UI shows the same wrong set and the case passes. The API already ignores one filter: `is_eco_friendly=1` returns all 26 products, not the 19 flagged ones. CMP02 (Dereck) takes the same position: the search API is never the oracle. | Build the expected sets from the full catalog's fields (`category_id`, `brand_id`, `price`, `name`), read from `GET /products` pages 1–3. For S5, sort the catalog yourself. Then drop K6. | [ ] accept / [ ] reject |
-| 2.2 | **The MCP agent cannot read the API.** The runner allows only browser tools, and the execution prompt limits the agent to the website. "At the start of each child, record ... from `GET /products?...`" cannot be done by the agent. | Compute the expected sets before the run and write them into the case file, with the date (as `docs/test-cases/search-TC01-TC06.md` does). Re-check them just before each run, because the shop's data changes. | [ ] accept / [ ] reject |
+| 2.2 | **The agent works out its own expected sets.** `P03-filter-sort-execution.md` (f7fd830) lets the agent open the API in the browser and read every page, which makes the cases runnable. But the agent then both builds the expected set and judges against it, from up to 3 pages of JSON per child, so a reading mistake can pass or fail a child and nobody can check the expected set independently afterwards. | Compute the expected sets before the run with a small script from the catalog (see 2.1) and write them into the case file with the date, as `docs/test-cases/search-TC01-TC06.md` does. Re-check them just before each run, because the shop's data changes. Then the prompt does not need API access. | [ ] accept / [ ] reject |
 | 2.3 | **TC14b cannot tell AND from "brand only".** Both Brand name 2 products are pliers, so Pliers AND Brand name 2 gives the same 2 products as Brand name 2 alone. Separately, the rule "first brand from `GET /brands` with at least two products" selects Brand name 1 (24 products), not Brand name 2 as stated. | Use Brand name 1 for TC14b: Pliers ∩ Brand name 1 = Combination Pliers, Pliers, Long Nose Pliers (3). That differs from Pliers alone (5), the brand alone (24) and OR (26), so each wrong behaviour gives a different count. Name B explicitly instead of using a rule. (Ticking both boxes on the live site showed those 3 products; this is a design check, not a result.) | [ ] accept / [ ] reject |
 | 2.4 | **TC15a depends on K3, which the observations contradict.** Whether the 1–100 default should filter at page load is a reading of the requirement, not a fact about the site. | Settle K3 against the PRD text before running TC15a. If the slider is not meant to filter until it is moved, change TC15a to "no filter at load: all 26 listed" or remove it. | [ ] accept / [ ] reject |
 
@@ -45,8 +45,8 @@ On 9 Dec 2026 the facts below were checked against the API (`GET /products` page
 
 ## 5. Running the cases through MCP
 
-The draft notes that `scripts/run-mcp-case.mjs` reads only the cart files. Branch `kartik/product-details` already changes it to a table of suites (one row per module: case IDs, prompt, case file). TC13–TC18 then need one more row and a filter/sort prompt. Agree on that single change with Ashok, so the runner is not changed twice in different ways.
+The case file lists three runner changes (choose prompt and case file by ID, allow `browser_select_option`, cut the file before `## Open questions`). Branch `kartik/product-details` already makes the first and a version of the third: a table of suites (case IDs, prompt, case file), with the case file cut before the first non-case section. Adding TC13–TC18 is one more row plus `Open questions` in the cut pattern; `browser_select_option` can be added to the tool list at the same time. Agree on that single change with Ashok, so the runner is not changed twice in different ways.
 
 ## 6. Summary
 
-The cases are clear and well grounded, and the reversed sort labels are a strong, well-documented defect candidate. Before execution: the oracle must not be the endpoint under test (2.1), the expected sets must be computed before the run (2.2), TC14b needs a brand that splits the category (2.3), and K3 must be settled (2.4).
+The cases are clear and well grounded, and the reversed sort labels are a strong, well-documented defect candidate. Before execution: the oracle must not be the endpoint under test (2.1), the expected sets should be fixed before the run rather than read by the agent (2.2), TC14b needs a brand that splits the category (2.3), and K3 must be settled (2.4).
