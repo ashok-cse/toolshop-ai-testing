@@ -2,7 +2,7 @@
 // order of report/ASSEMBLY.md. Rerun after any section changes; never edit REPORT.md by hand.
 // Missing parts are shown as placeholders, and sections not placed in any chapter are reported.
 // Usage: node scripts/assemble-report.mjs
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { ROOT } from '../lib/recorder.mjs';
 
@@ -39,6 +39,16 @@ const CHAPTERS = [
   ['Use of AI assistance', ['shared 12']],
   ['Contribution statement', ['shared 13']],
 ];
+// Representative screenshots, one per module (submission checklist). Each is checked by eye
+// before it is listed here; the caption must say only what the image shows.
+const FIGURES = [
+  ['evidence/2026-12-09T175520Z_mcp_82d5362/TC03/TC03b.png', 'Search (D12): "hammer" finds 6 products; Sledgehammer is not among them. Run 2026-12-09T175520Z_mcp_82d5362, TC03b.'],
+  ['evidence/2026-12-09T190822Z_mcp_5bcc737/TC18/TC18b.png', 'Filter and sort (D07): with "Price (Low - High)" selected and the Hammer filter on, prices fall from $20.14. Run 2026-12-09T190822Z_mcp_5bcc737, TC18b.'],
+  ['evidence/2026-12-08T215321Z_mcp_nocommit/TC20/TC20a.png', 'Cart (D01, D02): after adding the product once and then twice more, the cart shows quantity 2, not 3; the line total reads $00.00. Run 2026-12-08T215321Z_mcp_nocommit, TC20a.'],
+  ['evidence/2026-12-09T174518Z_mcp_1438621-dirty/UX02/UX02-2.png', 'Usability (D10): Categories › "Chainsaws" opens a 404 page. Run 2026-12-09T174518Z_mcp_1438621-dirty, UX02.'],
+];
+const FIGURES_AFTER = 'shared 6'; // shown at the end of this part, in the defects chapter
+
 const NOT_PLACED_ON_PURPOSE = new Set(['kartik Figure']); // figure choices are listed in ASSEMBLY.md
 
 const used = new Set();
@@ -58,6 +68,13 @@ CHAPTERS.forEach(([title, parts], i) => {
     used.add(part);
     if (s.who !== 'shared') out.push(`### ${s.title} (${AUTHORS[s.who] ?? s.who})`, '');
     out.push(s.body.replace(/^### /gm, '#### '), '');
+    if (part === FIGURES_AFTER) {
+      out.push('### Representative screenshots', '');
+      FIGURES.forEach(([file, caption], n) => {
+        if (!existsSync(path.join(ROOT, file))) missing.push(`figure ${file}`);
+        out.push(`![Figure ${n + 1}](../${file})`, '', `*Figure ${n + 1}. ${caption}*`, '');
+      });
+    }
   }
 });
 
