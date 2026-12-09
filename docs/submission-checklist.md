@@ -6,7 +6,7 @@
 - [ ] Krishna reviewed the cart cases; assumptions C1–C6 confirmed or changed
 - [ ] Every cart verdict reviewed by a person; failures classified
 - [x] P02 rubric scored (AI-proposed scores adopted by Ashok, 9 Dec; disclose)
-- [ ] MV01 done by hand
+- [ ] MV01 done by hand (not done: replaced by an AI-driven visible-browser run at Ashok's decision; deviation disclosed in `results/manual/MV01.md` and the report)
 - [x] CMP02 TC07/FR03 listing/detail comparison implemented by Dereck in Cypress and Selenium; human result review pending
 - [ ] CMP01 and CMP03 added by their owners; remaining Selenium scope decided
 - [ ] All 24 UI cases have a result or an explained gap
