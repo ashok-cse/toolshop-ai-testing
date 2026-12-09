@@ -3,20 +3,20 @@
 Author: Karthik. Reviewer: Dereck (**review pending**).
 Designed from the live site on 9 December 2026 (guest, headless Chrome, 1280×900). What was seen while designing is listed at the end as design notes, not as results.
 
-**OPEN before merge:** only PD1 has a confirmed PRD ID (FR03, as used by CMP02). PD2–PD6 are working requirements until their PRD IDs are confirmed; they are not guessed.
+**Traceability (deferred):** PD2–PD6 (and PD1, which maps to FR03) are local working labels, not PRD IDs. The "PRD ID" column holds only confirmed IDs; "pending" means not yet confirmed, and no ID is guessed. Result records list only confirmed PRD IDs in `requirement_ids` (empty while pending, with a note naming the local label). Records made before this rule (run `2026-12-09T175520Z_mcp_82d5362` and the TC09 rerun `2026-12-09T181351Z_mcp_590fcef`) carry local labels in `requirement_ids`; they are kept as recorded and are not verified mappings. The report must state this until the PRD mapping is applied.
 
 ## Shared rules
 
 Working requirements (map to PRD IDs):
 
-| ID | Working requirement | PRD ID |
+| ID | Working requirement (local label) | PRD ID |
 |---|---|---|
 | PD1 | A product's details page shows the same name and price as its listing card, plus a description and an image. | FR03 |
-| PD2 | The quantity can be changed with the plus/minus buttons, one step per click, never below 1. | ? |
-| PD3 | A typed quantity outside the valid range is not kept. | ? |
-| PD4 | An out-of-stock product cannot be added to the cart and says so. | ? |
-| PD5 | Related products are shown and each opens its own details page. | ? |
-| PD6 | "Add to cart" on the details page adds the chosen quantity. | ? |
+| PD2 | The quantity can be changed with the plus/minus buttons, one step per click, never below 1. | pending |
+| PD3 | A typed quantity outside the valid range is not kept. | pending |
+| PD4 | An out-of-stock product cannot be added to the cart and says so. | pending |
+| PD5 | Related products are shown and each opens its own details page. | pending |
+| PD6 | "Add to cart" on the details page adds the chosen quantity. | pending |
 
 Assumptions (team to confirm):
 
@@ -61,21 +61,21 @@ Start each child with OPEN. A child fails if any listed check is false; report e
 
 ## Cases
 
-| ID | Req. | Steps | Expected | Technique |
-|---|---|---|---|---|
-| TC07a | FR03 | DETAILS(P1) | E1, E2, E3, E4 | Positive; listing → details agreement (reused by CMP02) |
-| TC07b | FR03 | Go to `/#/product/999999` directly | E13 | Negative; invalid ID |
-| TC08a | PD2 | DETAILS(P1); PLUS | E5: 2 | Valid step up |
-| TC08b | PD2 | DETAILS(P1); TYPE(3); MINUS | E5: 2 | Valid step down |
-| TC08c | PD2 | DETAILS(P1); MINUS | E5: 1 | Lower boundary 1 (D2) |
-| TC09a | PD3 | DETAILS(P1); TYPE(0); click "Add to cart" once, wait 2 s | E6, E16 | Invalid; just below minimum |
-| TC09b | PD3 | DETAILS(P1); TYPE(-1); click "Add to cart" once, wait 2 s | E6, E16 | Invalid; negative |
-| TC09c | PD3 | DETAILS(P1); TYPE(99) | E5: 99 | Upper boundary (D3) |
-| TC09d | PD3 | DETAILS(P1); TYPE(100); click "Add to cart" once, wait 2 s | E6, E16 | Invalid; just above maximum |
-| TC10 | PD4 | DETAILS(X) | E1, E2, E7, E8, E9 | Negative; out-of-stock partition |
-| TC11a | PD5 | DETAILS(P1); record P1's category; click "More information" on the first related card | E10, E11, E12 | Navigation; first item |
-| TC11b | PD5 | DETAILS(P1); record P1's category; click "More information" on the last related card | E10, E11, E12 | Navigation; last item |
-| TC12 | PD6 | DETAILS(P1); TYPE(3); click "Add to cart" once, wait 2 s; click the header cart link, wait 2 s. Never go past the "Cart" step | E14: 3, E15: N1×3 | Positive; quantity carried to cart |
+| ID | Local req. | PRD ID | Steps | Expected | Technique |
+|---|---|---|---|---|---|
+| TC07a | PD1 | FR03 | DETAILS(P1) | E1, E2, E3, E4 | Positive; listing → details agreement (reused by CMP02) |
+| TC07b | PD1 | FR03 | Go to `/#/product/999999` directly | E13 | Negative; invalid ID |
+| TC08a | PD2 | pending | DETAILS(P1); PLUS | E5: 2 | Valid step up |
+| TC08b | PD2 | pending | DETAILS(P1); TYPE(3); MINUS | E5: 2 | Valid step down |
+| TC08c | PD2 | pending | DETAILS(P1); MINUS | E5: 1 | Lower boundary 1 (D2) |
+| TC09a | PD3 | pending | DETAILS(P1); TYPE(0); click "Add to cart" once, wait 2 s | E6, E16 | Invalid; just below minimum |
+| TC09b | PD3 | pending | DETAILS(P1); TYPE(-1); click "Add to cart" once, wait 2 s | E6, E16 | Invalid; negative |
+| TC09c | PD3 | pending | DETAILS(P1); TYPE(99) | E5: 99 | Upper boundary (D3) |
+| TC09d | PD3 | pending | DETAILS(P1); TYPE(100); click "Add to cart" once, wait 2 s | E6, E16 | Invalid; just above maximum |
+| TC10 | PD4 | pending | DETAILS(X) | E1, E2, E7, E8, E9 | Negative; out-of-stock partition |
+| TC11a | PD5 | pending | DETAILS(P1); record P1's category; click "More information" on the first related card | E10, E11, E12 | Navigation; first item |
+| TC11b | PD5 | pending | DETAILS(P1); record P1's category; click "More information" on the last related card | E10, E11, E12 | Navigation; last item |
+| TC12 | PD6 | pending | DETAILS(P1); TYPE(3); click "Add to cart" once, wait 2 s; click the header cart link, wait 2 s. Never go past the "Cart" step | E14: 3, E15: N1×3 | Positive; quantity carried to cart |
 
 ## Design notes (observed 9 Dec 2026 while designing; not results)
 
