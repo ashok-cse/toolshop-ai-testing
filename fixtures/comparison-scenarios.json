@@ -4,6 +4,14 @@
     "width": 1280,
     "height": 900
   },
+  "CMP01": {
+    "case": "TC01",
+    "requirements": [
+      "SE1"
+    ],
+    "author": "Karthik",
+    "expected": "Searching for the product's exact name shows a caption with that term and lists a product card with exactly that name."
+  },
   "CMP03": {
     "case": "TC16",
     "requirements": [],

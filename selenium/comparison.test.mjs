@@ -1,4 +1,4 @@
-// CMP03 (Krishna), CMP04 (Ashok). CMP01-CMP02 are added here by their owners. Same frozen scenarios and oracles as cypress/e2e/comparison.cy.ts.
+// CMP01 (Karthik), CMP03 (Krishna), CMP04 (Ashok). CMP02 is added here by its owner. Same frozen scenarios and oracles as cypress/e2e/comparison.cy.ts.
 // Explicit waits only; every session is closed in a finally block.
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -90,6 +90,17 @@ function scenario(id, title, body, discover = async () => { product = await disc
     }
   });
 }
+
+scenario('CMP01', 'search for a product by its exact name', async (d) => {
+  const field = await visible(d, '[data-test="search-query"]');
+  await field.clear();
+  await field.sendKeys(product.name);
+  await (await visible(d, '[data-test="search-submit"]')).click();
+  await eventually(d, async () => {
+    assert.deepEqual(await texts(d, '[data-test="search-caption"]'), [`Searched for: ${product.name}`]);
+    assert.ok((await texts(d, '[data-test="search_completed"] [data-test="product-name"]')).includes(product.name), `no card named ${product.name}`);
+  });
+});
 
 scenario('CMP04', 'add one product to the cart', async (d) => {
   await (await visible(d, `[data-test="product-${product.id}"]`)).click();

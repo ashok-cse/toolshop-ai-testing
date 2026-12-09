@@ -1,4 +1,4 @@
-// Runs cart and filter/sort cases through a real AI session connected to Playwright MCP and keeps the raw transcript.
+// Runs search, product-details, filter/sort and cart cases through a real AI session connected to Playwright MCP and keeps the raw transcript.
 // Usage: OPERATOR="Your Name" node scripts/run-mcp-case.mjs TC19 [TC16 ...]
 import { spawnSync } from 'node:child_process';
 import { copyFileSync, mkdtempSync, readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -12,11 +12,13 @@ const cases = process.argv.slice(2);
 // Each case family has its own prompt, and only the part of its case file before `cut` is
 // shown to the agent (later sections hold review notes and observations).
 const SUITES = [
+  { ids: /^TC0[1-6]$/, prompt: 'prompts/P03-search-details-execution.md', cases: 'docs/test-cases/search-TC01-TC06.md', cut: '## Design notes' },
+  { ids: /^TC(0[7-9]|1[0-2])$/, prompt: 'prompts/P03-search-details-execution.md', cases: 'docs/test-cases/product-details-TC07-TC12.md', cut: '## Design notes' },
   { ids: /^TC(19|2[0-4])$/, prompt: 'prompts/P03-cart-execution.md', cases: 'docs/test-cases/cart-TC19-TC24.md', cut: '## Corrections' },
   { ids: /^TC1[3-8]$/, prompt: 'prompts/P03-filter-sort-execution.md', cases: 'docs/test-cases/filter-sort-TC13-TC18.md', cut: '## Open questions' },
 ];
 const suiteOf = (id) => SUITES.find((s) => s.ids.test(id));
-if (!cases.length || cases.some((c) => !suiteOf(c))) throw new Error('Give one or more of TC13-TC24');
+if (!cases.length || cases.some((c) => !suiteOf(c))) throw new Error('Give one or more of TC01-TC24');
 
 const mcp = JSON.parse(readFileSync(path.join(ROOT, '.mcp.json'), 'utf8')).mcpServers.playwright;
 // No evaluate/run-code tools: the agent must act as a user would.

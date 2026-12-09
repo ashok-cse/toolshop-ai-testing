@@ -1,4 +1,4 @@
-// CMP03 (Krishna), CMP04 (Ashok). CMP01-CMP02 are added here by their owners. Scenario definitions are frozen in fixtures/comparison-scenarios.json.
+// CMP01 (Karthik), CMP03 (Krishna), CMP04 (Ashok). CMP02 is added here by its owner. Scenario definitions are frozen in fixtures/comparison-scenarios.json.
 // Runs against the real service; nothing is mocked.
 interface Product { id: number; name: string; price: number; stock: number; is_rental: number }
 
@@ -20,6 +20,16 @@ describe('Tool comparison', () => {
   beforeEach(() => {
     cy.visit('/#/');
     cy.get(card).should('have.length.greaterThan', 0);
+  });
+
+  it('CMP01 search for a product by its exact name', () => {
+    cy.task('testData', { CMP01: { id: product.id, name: product.name } });
+    cy.get('[data-test="search-query"]').clear().type(product.name);
+    cy.get('[data-test="search-submit"]').click();
+    cy.get('[data-test="search-caption"]').invoke('text').then((t) => expect(t.trim()).to.equal(`Searched for: ${product.name}`));
+    cy.get('[data-test="search_completed"] [data-test="product-name"]')
+      .should(($n) => expect([...$n].map((e) => e.innerText.trim())).to.include(product.name));
+    cy.screenshot('CMP01');
   });
 
   it('CMP04 add one product to the cart', () => {
