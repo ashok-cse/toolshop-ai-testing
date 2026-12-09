@@ -105,7 +105,7 @@ Defect candidates (numbering to be agreed with Ashok, since `results/defects.md`
 Other things seen during the run, not case results:
 
 - Data changed since the cases were written: B is now Brand name 1 (27 products, by the "first brand with ≥ 2 products" rule), not Brand name 2, and a "new category" checkbox appeared under Hand Tools.
-- With Brand name 1 ticked, the listing showed Excavator ($136.50), Bulldozer ($147.50) and Crane ($153.50). None of them appears in the unfiltered listing of 26 products. Probably rental products; check with Dereck's API work before calling it a defect.
+- With Brand name 1 ticked, the listing showed Excavator ($136.50), Bulldozer ($147.50) and Crane ($153.50). None of them appears in the unfiltered listing of 26 products. Probably rental products; check the API before calling it a defect.
 - Long Nose Pliers was labelled "Out of stock" (TC13).
 - The listing took about 12 s to show cards (TC13), within the 15 s wait.
 
