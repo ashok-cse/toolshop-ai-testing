@@ -14,7 +14,7 @@ Techniques:
 - order checks across page boundaries, not only on page 1 (K1);
 - order of actions: filter then sort, and sort then filter (TC18a/b, K5).
 
-Exact boundary prices were not targeted: with changing data, no product can be relied on to sit exactly at a bound. Assumptions K1–K6 are listed with the cases and await team confirmation; the cases cite local working requirements FL1–FL4 and SO1–SO2; their PRD IDs are pending, and records made before 9 Dec evening carry the placeholders `FR-F?`/`FR-S?`, which are not mappings.
+Exact boundary prices were not targeted: with changing data, no product can be relied on to sit exactly at a bound. Assumptions K1–K5 are listed with the cases (K6, "the API is a correct oracle", was dropped after review) and await team confirmation; the cases cite local working requirements FL1–FL4 and SO1–SO2; their PRD IDs are pending, and records made before 9 Dec evening carry the placeholders `FR-F?`/`FR-S?`, which are not mappings.
 
 ## B. Filter and sort results
 
@@ -37,6 +37,8 @@ First MCP execution, 9 December 2026 (runs `2026-12-09T172941Z_mcp_eb6ebaf-dirty
 3 of 11 child cases passed and 8 failed; none were Blocked.
 
 **After review (draft 2).** Kartik's review showed that the oracle was the API's own filter, which is under test. With expected sets built from the full catalogue, a second run on Sonnet changed TC14a to **Fail**: Brand name 1 lists 27 products, 3 of them rentals that the unfiltered listing hides, against 24 expected. TC13 and TC14b still pass. TC15–TC17 fail exactly as before, so both faults reproduce on a second model. TC18 was Blocked: during the run, another user of the shared demo removed the Hand Tools category branch (Hammer, Pliers, …) from the category tree, so the Hammer checkbox no longer existed. Shared, changing test data is the main threat to repeatability in this project; regenerating the expected sets before each run handles changed products, but not removed controls. This is the clearest example in our work of a reviewer catching a weak oracle that a passing result had hidden.
+
+**Rerun after the category returned (draft 3).** By 19:08 UTC the Hand Tools branch was back in `GET /categories/tree`, and the regenerated expected sets were identical to those in the case file. TC13, TC14 and TC18 were rerun on Sonnet (run `2026-12-09T190822Z_mcp_5bcc737`, $0.52 for three sessions). TC13 and TC14b pass again, and TC14a fails again (27 against 24, D09). TC18 now runs: in both orders of actions the Hammer filter shows exactly the 7 expected products, but in descending order under "Price (Low - High)" (D07), so TC18a and TC18b fail. TC18b's check P1 ("page 1 is current right after the filter change") was recorded false, but the shop hides the pagination when the results fit on one page, so P1 cannot be observed with 7 products. This is a gap in the case, not evidence against K5; P1 needs a filter with more than 9 products, and the reviewer should treat it as not observable.
 
 The failures come from three defects:
 
@@ -115,10 +117,10 @@ MV04 repeats TC23b (remove a line from the cart), where the MCP agent was unsure
 ## G. Limitations
 
 - Several run IDs end in `-dirty`: the case or prompt files had uncommitted changes when they ran. The exact prompt is saved as `prompt.md` in each run's evidence folder, so these runs stay traceable.
-- Every verdict awaits human review. Each case was run once, headless, in Chrome at 1280×900.
-- The expected results depend on assumptions K1–K6 and on the API being a correct oracle (K6).
+- Every verdict awaits human review. Each case ran headless in Chrome at 1280×900; the usability checks ran once, the filter and sort cases two or three times (the repeats on a second model).
+- The expected results depend on assumptions K1–K5 and on the catalogue (`GET /products`) listing every product with its true category, brand and price.
 - The UX check titles are not yet matched to the PRD.
 - The twelve counted MCP sessions (six filter/sort, six usability) cost $8.32 in total, $0.29–$1.91 each, plus $0.31 for the UX01 pilot. The TC16 pilot is one of the twelve. Cost depends on the account and the model.
 - Two models were used: the first filter/sort run and the UX run on `claude-opus-5-5`, the second filter/sort run on `claude-sonnet-5-5` (runner default since PR #17). On the same cases Sonnet cost $0.12–$0.26 per session, about a third of Opus. The model is recorded in every run record's `tool` field.
-- The second run was cut short by the account's 5-hour usage limit, which blocked TC15–TC18; they were rerun the same evening, when TC18 was blocked instead by the removed Hand Tools category.
+- The second run was cut short by the account's 5-hour usage limit, which blocked TC15–TC18; they were rerun the same evening, when TC18 was blocked instead by the removed Hand Tools category. It ran once the category was restored (run `2026-12-09T190822Z_mcp_5bcc737`).
 - On Windows, Node.js was installed but not on the shell's path, so the Playwright MCP server could not start from Claude Code until the path was set. This environment problem delayed the filter runs.

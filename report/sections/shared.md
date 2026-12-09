@@ -18,7 +18,7 @@ This project assesses the quality of the Toolshop demo shop in its deliberately 
 
 ## 6. Defects (summary)
 
-Seventeen defects are recorded in `results/defects.md`, all in state **New**: each still needs a reviewer and a reproduction by hand before it is marked Reproduced. Details, steps and evidence are in that file; this chapter gives the overview.
+Eighteen defects are recorded in `results/defects.md`, all in state **New**: each still needs a reviewer and a reproduction by hand before it is marked Reproduced. Details, steps and evidence are in that file; this chapter gives the overview.
 
 | ID | Module | Defect | Severity |
 |---|---|---|---|
@@ -39,8 +39,9 @@ Seventeen defects are recorded in `results/defects.md`, all in state **New**: ea
 | D15 | Search | An empty search after a search keeps the old results | Low |
 | D16 | Details | An unknown product ID shows an empty page, no "not found" | Low |
 | D17 | Details | The "+" and "−" quantity buttons do not change the quantity | Medium |
+| D18 | Cart | The remove control has no name or role and sits under a second "Total" heading | Low |
 
-By severity: 4 High, 7 Medium, 6 Low (two of them Low only until a requirement is read). By module: cart 6, filter and sort 4, search 4, product details 2, navigation 1.
+By severity: 4 High, 7 Medium, 7 Low (two of them Low only until a requirement is read). By module: cart 7, filter and sort 4, search 4, product details 2, navigation 1.
 
 The High defects all concern money or contents in the cart, which PRD 13.2 ranks highest. Most Medium defects are controls that do the opposite of what they say (D07) or nothing at all (D08, D11, D17); the site still works, but the user gets a wrong answer without being told. On a site built with deliberate bugs, these counts describe what our cases reached, not the site's total defect density.
 
