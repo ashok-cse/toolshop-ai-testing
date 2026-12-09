@@ -75,8 +75,12 @@ The CO₂ sort options and the "Show only eco-friendly products" filter are not 
 
 1. **Sort labels are reversed (CMP03 Fail in Selenium `2026-12-09T170015Z_selenium_8e79a00-dirty` and Cypress `2026-12-09T171457Z_cypress_df1048d`).** After choosing "Price (Low - High)", page 1 showed $125.23, $119.24, $100.79, … $46.50, which is the API's `sort=price,desc` order. The site's code agrees: the `<select data-test="sort">` options are labelled Name (A - Z), Name (Z - A), Price (High - Low), Price (Low - High), with the values `name,desc`, `name,asc`, `price,asc`, `price,desc` in that order. Every label is the reverse of its value, so TC16 and TC17a–c are expected to fail. Defect candidate; it still needs the MCP run and a manual reproduction.
 2. **The default price range seems not to be applied (relevant to TC15a and K3).** The same screenshot shows the slider at 1–100 while products priced $125.23, $119.24 and $100.79 are listed.
-3. Usability (for UX01–UX06): the headings "Sorth" and "Serch", the nav link "Contakt", and the alert "Oeps, something went wrong." are misspelt.
+3. Usability (for UX01–UX06): the heading "Sorth", the search button "Serch", the nav link "Contakt", and the alert "Oeps, something went wrong." are misspelt.
 
 ## Execution status
 
-MCP: not run. `scripts/run-mcp-case.mjs` reads only the cart case file and `prompts/P03-cart-execution.md`, which is specific to the cart (it asks for cart screenshots and limits the agent to the cart). Running these cases needs a filter/sort variant of the prompt (Krishna owns P03) and a small change to the runner (Ashok's code). Agree on the change with Ashok first.
+MCP: not run. `scripts/run-mcp-case.mjs` reads only the cart case file and `prompts/P03-cart-execution.md`, which is specific to the cart (it asks for cart screenshots and limits the agent to the cart). The filter/sort variant of the prompt is `prompts/P03-filter-sort-execution.md`. The runner (Ashok's code) still needs these changes, to be agreed with Ashok first:
+
+1. Accept TC13–TC18 and choose the prompt and case file by case ID.
+2. Add `browser_select_option` to the allowed tools; the sort list is a `<select>`.
+3. Pass only the part of this file before `## Open questions`, so the agent does not see the observations above.

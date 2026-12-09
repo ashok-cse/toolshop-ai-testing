@@ -28,15 +28,17 @@ Nothing was rerun against the website for these notes; they are based only on th
 |---|---|---|---|
 | TC19 | Pass | Yes (TC19.png, run 215321Z) | The pilot run 215220Z has no screenshots ("missing screenshots" in its notes); count only 215321Z |
 | TC20a | Fail | Yes: TC20a.png shows qty 2, total $28.30, badge 2 | Depends on C4 |
-| TC20b | Fail | Not checked visually (TC20b.png) | Depends on C4 |
+| TC20b | Fail | Yes: TC20b.png shows Combination Pliers qty 1 and Pliers qty 1, line totals $00.00, total $26.16, badge 2 | Depends on C4 |
 | TC21a–c | Fail (E4 only) | TC21b.png checked: qty 5, line $00.00, total $70.75, badge 5 | Fails only through D02; all other checks pass |
-| TC22 | Fail (E4 only) | Not checked visually | Same as TC21 |
+| TC22 | Fail (E4 only) | Yes: TC22.png shows Combination Pliers qty 2 and Pliers qty 1, line totals $00.00, total $40.31, badge 3 | Same as TC21 |
 | TC23a | Fail | TC23a.png: both lines still present, total $40.31, badge 3. The P1 remove button is drawn darker (hover/focus state), which suggests that the click did reach the button | Reproduce by hand (see D03) |
-| TC23b | Fail | Not checked visually | |
+| TC23b | Fail | Yes: TC23b.png shows the Combination Pliers line still present, qty 2, total $28.30, badge 2, no empty-cart message | As in TC23a, the row and its remove button are drawn in the hover state |
 | TC24a | Fail | Yes: TC24a.png shows qty 0, total $0.00, cart icon gone, line still shown | |
-| TC24b | Fail | Not checked visually (TC24b.png) | |
+| TC24b | Fail | Yes: TC24b.png shows qty field -1, line total $00.00, total $42.45, badge 3, no message | "Proceed to checkout" has a focus ring; the transcript has no click on it (Tab moved focus there), so the rule was kept |
 
-Before ticking "Every cart verdict reviewed by a person", open the screenshots that were not checked here.
+All nine screenshots have now been compared with the recorded results (TC20b, TC22, TC23b and TC24b added on 9 Dec, AI-assisted). Before ticking "Every cart verdict reviewed by a person", open them yourself.
+
+Also visible in every cart screenshot: the header logo is a broken image (the console logs a 404 for `/broken.png`). Not a cart defect; recorded under UX01–UX06.
 
 ## 4. Defects
 
@@ -46,7 +48,7 @@ Before ticking "Every cart verdict reviewed by a person", open the screenshots t
 | D02 | Yes, in every cart screenshot | The value is also badly formatted (`$00.00`, not `$0.00`); worth noting in the report | [ ] |
 | D03 | Yes | The hover state in TC23a.png and the scripted triage both point to a real defect, not a missed click | [ ] |
 | D04 | Yes | Severity High is reasonable: the item remains in the cart at $0.00 | [ ] |
-| D05 | No screenshot checked | Medium is reasonable | [ ] |
+| D05 | Yes (TC24b.png) | Medium is reasonable | [ ] |
 | D06 | Snapshots only | Low is reasonable | [ ] |
 
 Record-keeping issues to fix before `npm run report:summary` is final:
