@@ -1,0 +1,6 @@
+#!/bin/sh
+# Team rule (CONTRIBUTING.md): commit messages must not mention Claude.
+if grep -v '^#' "$1" | grep -qiE 'claude|noreply@anthropic\.com'; then
+  echo "commit-msg: remove the Claude/Anthropic mention from the commit message (see CONTRIBUTING.md)." >&2
+  exit 1
+fi
