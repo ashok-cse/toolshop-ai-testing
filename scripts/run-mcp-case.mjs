@@ -1,5 +1,5 @@
-// Runs cart cases through a real AI session connected to Playwright MCP and keeps the raw transcript.
-// Usage: OPERATOR="Your Name" node scripts/run-mcp-case.mjs TC19 [TC20 ...]
+// Runs cart and filter/sort cases through a real AI session connected to Playwright MCP and keeps the raw transcript.
+// Usage: OPERATOR="Your Name" node scripts/run-mcp-case.mjs TC19 [TC16 ...]
 import { spawnSync } from 'node:child_process';
 import { copyFileSync, mkdtempSync, readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -9,17 +9,25 @@ import { resolveTargets } from '../lib/targets.mjs';
 
 const { ui } = resolveTargets();
 const cases = process.argv.slice(2);
-if (!cases.length || cases.some((c) => !/^TC(19|2[0-4])$/.test(c))) throw new Error('Give one or more of TC19-TC24');
+// Each case family has its own prompt, and only the part of its case file before `cut` is
+// shown to the agent (later sections hold review notes and observations).
+const SUITES = [
+  { ids: /^TC(19|2[0-4])$/, prompt: 'prompts/P03-cart-execution.md', cases: 'docs/test-cases/cart-TC19-TC24.md', cut: '## Corrections' },
+  { ids: /^TC1[3-8]$/, prompt: 'prompts/P03-filter-sort-execution.md', cases: 'docs/test-cases/filter-sort-TC13-TC18.md', cut: '## Open questions' },
+];
+const suiteOf = (id) => SUITES.find((s) => s.ids.test(id));
+if (!cases.length || cases.some((c) => !suiteOf(c))) throw new Error('Give one or more of TC13-TC24');
 
 const mcp = JSON.parse(readFileSync(path.join(ROOT, '.mcp.json'), 'utf8')).mcpServers.playwright;
 // No evaluate/run-code tools: the agent must act as a user would.
-const TOOLS = ['navigate', 'click', 'type', 'press_key', 'snapshot', 'take_screenshot', 'wait_for', 'find', 'close'].map((t) => `mcp__playwright__browser_${t}`);
+const TOOLS = ['navigate', 'click', 'type', 'press_key', 'select_option', 'snapshot', 'take_screenshot', 'wait_for', 'find', 'close'].map((t) => `mcp__playwright__browser_${t}`);
 const runId = newRunId('mcp');
 
 for (const id of cases) {
   const dir = evidenceDir(runId, id);
-  const prompt = readFileSync(path.join(ROOT, 'prompts/P03-cart-execution.md'), 'utf8').replace('{{CASE}}', id)
-    + readFileSync(path.join(ROOT, 'docs/test-cases/cart-TC19-TC24.md'), 'utf8').split('## Corrections')[0];
+  const suite = suiteOf(id);
+  const prompt = readFileSync(path.join(ROOT, suite.prompt), 'utf8').replace('{{CASE}}', id)
+    + readFileSync(path.join(ROOT, suite.cases), 'utf8').split(suite.cut)[0];
   writeFileSync(path.join(dir, 'prompt.md'), prompt);
   const config = JSON.stringify({ mcpServers: { playwright: { ...mcp, args: [...mcp.args, '--headless', '--viewport-size', '1280x900', '--image-responses', 'omit', '--output-dir', dir] } } });
   const started = new Date();
