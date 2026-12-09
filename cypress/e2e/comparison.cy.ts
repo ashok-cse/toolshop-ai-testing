@@ -1,5 +1,6 @@
-// CMP03 (Krishna), CMP04 (Ashok). CMP01-CMP02 are added here by their owners. Scenario definitions are frozen in fixtures/comparison-scenarios.json.
+// CMP01 (Karthik), CMP03 (Krishna), CMP04 (Ashok). CMP02 is added here by its owner. Scenario definitions are frozen in fixtures/comparison-scenarios.json.
 // Runs against the real service; nothing is mocked.
+import { expectedNames, searchFailures } from '../../lib/search-oracle.mjs';
 interface Product { id: number; name: string; price: number; stock: number; is_rental: number }
 
 const card = 'a[data-test^="product-"]';
@@ -22,6 +23,36 @@ describe('Tool comparison', () => {
     cy.get(card).should('have.length.greaterThan', 0);
   });
 
+  it('CMP01 search for a product by its exact name', () => {
+    cy.readFile('fixtures/comparison-scenarios.json').then((scenarios) => {
+      const query: string = scenarios.CMP01.test_data.query;
+      const pages: { last_page?: number; data?: { name: string }[] }[] = [];
+      const getPage = (p: number): void => {
+        cy.request({ url: `${Cypress.expose('api')}/products?page=${p}`, failOnStatusCode: false }).then(({ status, body }) => {
+          if (status !== 200) throw new Error(`BLOCKED: catalog page ${p} returned ${status}`);
+          pages.push(body);
+          if (p < (body.last_page ?? 1)) getPage(p + 1);
+        });
+      };
+      getPage(1);
+      cy.then(() => {
+        const expected = expectedNames(pages.flatMap((b) => b.data ?? []), query);
+        if (!expected.length) throw new Error(`BLOCKED: no catalog product matches "${query}"`);
+        cy.task('testData', { CMP01: { query, expected } });
+        cy.get('[data-test="search-query"]').clear().type(query);
+        cy.get('button[type="submit"][data-test="search-submit"]').click();
+        cy.get('[data-test="search_completed"]').should('exist');
+        // One DOM read per attempt; retries until the results hold or times out with the last observation.
+        cy.get('body').should(($b) => {
+          const caption = $b.find('[data-test="search-caption"]').text().trim();
+          const names = $b.find('[data-test="search_completed"] [data-test="product-name"]').toArray().map((e) => e.innerText.trim());
+          expect(searchFailures({ caption, names }, query, expected), JSON.stringify({ caption, names })).to.deep.equal([]);
+        });
+        cy.screenshot('CMP01');
+      });
+    });
+  });
+
   it('CMP04 add one product to the cart', () => {
     cy.get(`[data-test="product-${product.id}"]`).click();
     cy.get('[data-test="unit-price"]').should('be.visible');
@@ -36,13 +67,27 @@ describe('Tool comparison', () => {
 describe('Tool comparison: sorting', () => {
   let cheapest: { id: number; name: string; price: number };
 
+  // Oracle: the cheapest product of the whole catalogue (every page of GET /products), not the
+  // API's own price sort, which is what the page under test uses (review 2.1 / 4.2).
   before(() => {
-    cy.request({ url: `${Cypress.expose('api')}/products?sort=price,asc`, failOnStatusCode: false }).then(({ status, body }) => {
-      if (status !== 200) throw new Error(`BLOCKED: sorted catalog returned ${status}`);
-      const first = body.data?.[0];
-      if (!first) throw new Error('BLOCKED: sorted catalog is empty');
-      cheapest = { id: first.id, name: first.name, price: first.price };
-      cy.task('testData', { CMP03: { api_first: cheapest } });
+    const api = Cypress.expose('api');
+    const products: Product[] = [];
+    const page = (n: number): Cypress.Chainable<number> =>
+      cy.request({ url: `${api}/products?page=${n}`, failOnStatusCode: false }).then(({ status, body }) => {
+        if (status !== 200) throw new Error(`BLOCKED: catalog page ${n} returned ${status}`);
+        products.push(...(body.data ?? []));
+        return body.last_page as number;
+      });
+    page(1).then((last) => {
+      for (let n = 2; n <= last; n++) page(n);
+    }).then(() => {
+      if (!products.length) throw new Error('BLOCKED: catalog is empty');
+      const min = Math.min(...products.map((p) => p.price));
+      const at = products.filter((p) => p.price === min);
+      // A tie at the minimum would make "first product" ambiguous; there is none on 9 Dec 2026 (review 4.3).
+      if (at.length > 1) throw new Error(`BLOCKED: ${at.length} products share the lowest price ${min}`);
+      cheapest = { id: at[0].id, name: at[0].name, price: at[0].price };
+      cy.task('testData', { CMP03: { catalogue_cheapest: cheapest } });
     });
   });
 

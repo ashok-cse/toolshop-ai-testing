@@ -1,0 +1,5 @@
+AssertionError: Timed out retrying after 15000ms: page 1 prices in display order: expected [ Array(9) ] to deeply equal [ Array(9) ]
+    at Context.eval (webpack://toolshop-ai-testing/./cypress/e2e/comparison.cy.ts:89:63)
+    at <unknown> (https://with-bugs.practicesoftwaretesting.com/__cypress/runner/cypress_runner.js:99678:17)
+    at tryCatcher (https://with-bugs.practicesoftwaretesting.com/__cypress/runner/cypress_runner.js:1364:23)
+    at Promise.attempt.Promise.try (https://with-bugs.practicesoftwaretesting.com/__cypress/runner/cypress_runner.js:3872:29)
