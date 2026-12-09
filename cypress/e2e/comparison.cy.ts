@@ -36,13 +36,27 @@ describe('Tool comparison', () => {
 describe('Tool comparison: sorting', () => {
   let cheapest: { id: number; name: string; price: number };
 
+  // Oracle: the cheapest product of the whole catalogue (every page of GET /products), not the
+  // API's own price sort, which is what the page under test uses (review 2.1 / 4.2).
   before(() => {
-    cy.request({ url: `${Cypress.expose('api')}/products?sort=price,asc`, failOnStatusCode: false }).then(({ status, body }) => {
-      if (status !== 200) throw new Error(`BLOCKED: sorted catalog returned ${status}`);
-      const first = body.data?.[0];
-      if (!first) throw new Error('BLOCKED: sorted catalog is empty');
-      cheapest = { id: first.id, name: first.name, price: first.price };
-      cy.task('testData', { CMP03: { api_first: cheapest } });
+    const api = Cypress.expose('api');
+    const products: Product[] = [];
+    const page = (n: number): Cypress.Chainable<number> =>
+      cy.request({ url: `${api}/products?page=${n}`, failOnStatusCode: false }).then(({ status, body }) => {
+        if (status !== 200) throw new Error(`BLOCKED: catalog page ${n} returned ${status}`);
+        products.push(...(body.data ?? []));
+        return body.last_page as number;
+      });
+    page(1).then((last) => {
+      for (let n = 2; n <= last; n++) page(n);
+    }).then(() => {
+      if (!products.length) throw new Error('BLOCKED: catalog is empty');
+      const min = Math.min(...products.map((p) => p.price));
+      const at = products.filter((p) => p.price === min);
+      // A tie at the minimum would make "first product" ambiguous; there is none on 9 Dec 2026 (review 4.3).
+      if (at.length > 1) throw new Error(`BLOCKED: ${at.length} products share the lowest price ${min}`);
+      cheapest = { id: at[0].id, name: at[0].name, price: at[0].price };
+      cy.task('testData', { CMP03: { catalogue_cheapest: cheapest } });
     });
   });
 
