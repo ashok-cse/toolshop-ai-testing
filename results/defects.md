@@ -12,6 +12,7 @@ P1 = Combination Pliers ($14.15), P2 = Pliers ($12.01). Severity follows PRD 13.
 | D04 | Quantity 0 is accepted: line stays at 0, total $0.00, cart link disappears, no message | TC24a (2026-12-09T052004Z_mcp_nocommit) | High | 1 |
 | D05 | Quantity -1 is accepted in the field, with no message, while total and badge stay at 3 | TC24b (2026-12-09T052004Z_mcp_nocommit); same in unfinished attempt (234209Z) | Medium | 2 |
 | D06 | "Oeps, something went wrong." alert after every successful Add to cart | TC19–TC24 | Low | every add |
+| D18 | The cart's remove control has no name or role and sits under a second "Total" heading | TC23a, TC23b (2026-12-09T052004Z_mcp_nocommit); every cart snapshot | Low | every cart observed |
 
 ## Details
 
@@ -32,6 +33,8 @@ Evidence: `evidence/2026-12-09T052004Z_mcp_nocommit/TC23/`.
 **D05.** Same as D04 with -1. Actual: field shows -1, total $42.45, badge 3, no message. The negative value is not reflected in the amounts, so the stored quantity is unknown. It should be investigated before checkout is considered.
 Evidence: `evidence/2026-12-09T052004Z_mcp_nocommit/TC24/TC24b.png`.
 
+**D18.** In every cart, the table has two column headings named "Total"; the second one sits over the red × remove control. The accessibility snapshot exposes that control only as an empty cell (`cell ""`): no button or link role and no name. The page markup is `<a class="btn btn-danger">` without `href`, which browsers normally leave out of the keyboard Tab order. Expected (UX03 control names, UX01 keyboard access): a remove control named like "Remove Combination Pliers", reachable by keyboard, under a suitable heading. Keyboard reachability was **inferred from the markup, not tested**. Raised by Krishna's review (comment 3). Recorded as a defect at Ashok's instruction on 9 Dec 2026. Evidence: `evidence/2026-12-09T052004Z_mcp_nocommit/TC23/page-2026-12-09T05-22-41-144Z.yml` (lines 54–76), `TC23a-before-remove.png`.
+
 **D06.** An alert "Oeps, something went wrong." appears after Add to cart, although the item is added. Misleading feedback (UX04). Evidence: snapshots in any TC folder.
 
 ## Not counted as defects
@@ -41,7 +44,7 @@ Evidence: `evidence/2026-12-09T052004Z_mcp_nocommit/TC24/TC24b.png`.
 
 # Filter, sort and usability defects (Krishna Kumar, TC13–TC18, UX01–UX06, CMP03)
 
-**Proposed; numbers to be agreed with Ashok in review.** State of all: **New**. Each needs a reviewer (Kartik) and a human reproduction (MV03 covers filtering and sorting) before it is marked Reproduced.
+**Numbering D07–D11 agreed by Ashok (9 Dec 2026).** State of all: **New**. Each needs a reviewer (Kartik) and a human reproduction (MV03 covers filtering and sorting) before it is marked Reproduced.
 Environment as above; MCP runs on `claude-opus-5-5` and `claude-sonnet-5-5`, 9 Dec 2026. Severity follows PRD 13.2 as the cart defects do: wrong results the user asked for = Medium, cosmetic or unclear = Low.
 
 | ID | Title | Cases (run) | Severity | Seen |
@@ -68,7 +71,7 @@ Usability issues of Minor severity (spelling, unnamed controls, missing loading 
 
 # Search and product-details defects (Karthik, TC01–TC12, CMP01)
 
-**Proposed; numbers to be agreed with Ashok in review.** These were SD01–SD06 in the draft `results/defects-search-details.md` (merged in #15), now numbered after D11. State of all: **New**. Each needs a reviewer (Dereck) and a human reproduction before it is marked Reproduced.
+**Numbering D12–D17 awaits Ashok's confirmation**; D18 was numbered after them (PR #38). These were SD01–SD06 in the draft `results/defects-search-details.md` (merged in #15), now numbered after D11. State of all: **New**. Each needs a reviewer (Dereck) and a human reproduction before it is marked Reproduced.
 Environment as above. MCP runs: TC01–TC12 on `claude-opus-5-5` (`2026-12-09T175520Z_mcp_82d5362`); TC09 rerun on `claude-sonnet-5-5`. Severity follows the same reading as D07–D11: wrong results the user asked for = Medium, cosmetic or unclear = Low. Requirement IDs are local labels (SE*, PD*) except FR03; see the traceability note in the case files.
 
 | ID | Title | Cases (run) | Severity | Seen |

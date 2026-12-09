@@ -1,6 +1,6 @@
 # Report sections: Ashok Kumar Meena (draft 1)
 
-**Status: draft.** The figures come from the records in `results/runs/` and `evidence/`. Verdicts are not yet reviewed by Krishna Kumar; update this draft after that review and after MV01. AI assistance used to write the scripts and this draft must be disclosed in the report's method section (PRD 9.1).
+**Status: draft.** The figures come from the records in `results/runs/` and `evidence/`. Verdicts are not yet reviewed by Krishna Kumar. Ashok's defect links were made with AI assistance and are labelled as such (`results/reviews/ai-check-for-ashok-kumar-meena.jsonl`). **MV01 was not done by hand:** at Ashok's decision it was replaced by an AI-driven run of TC08a in a visible Chrome (Fail; quantity stayed 1 after a click and after keyboard Enter on "+"), which this report discloses as a deviation from the PRD's manual-verification requirement. AI assistance used to write the scripts and this draft must be disclosed in the report's method section (PRD 9.1).
 
 ## A. Environment and MCP setup
 
@@ -68,6 +68,7 @@ Defects (`results/defects.md`, all New, awaiting review):
 | D04 | Quantity 0 is accepted | High |
 | D05 | Quantity -1 is accepted without a message | Medium |
 | D06 | "Oeps, something went wrong." appears after every successful add | Low |
+| D18 | The remove control has no name or role, under a second "Total" heading | Low |
 
 For D03, the agent noted it could not be sure its click hit the button. A separate scripted click on the button gave the same result, which rules out an automation error. That check is reported as triage, not as MCP evidence.
 
@@ -91,7 +92,7 @@ Prompt 2 named these weaknesses, supplied the observed controls and limits, and 
 
 Part of the improvement came from giving the model more facts about the site, not only from better wording.
 
-*Rubric scores (0–2 per criterion): proposed 11/16 for V1 and 15/16 for V2, awaiting confirmation (`prompts/P02-refinement/README.md`).*
+Rubric scores (0–2 per criterion, 16 maximum): **11 for V1 and 15 for V2**. Biggest gains: requirement linkage, observable oracle, negative and boundary coverage, and reproducibility. Neither version scored 2 on preconditions and steps, because V2 still relied on the broken "Home" link. The scores were proposed by an AI review and adopted without independent rescoring (`prompts/P02-refinement/README.md`).
 
 ## E. CMP04 comparison (cart addition)
 
@@ -108,7 +109,7 @@ Both tools chose Combination Pliers: the comparison script picks the first in-st
 
 The timings cover different spans and come from three runs each, so they only describe these runs. They show that the scripts replay the fixed check quickly and identically every time. The agent is slower and varies its steps, but it also reports problems outside the case's checks. Those extra reports still need human confirmation.
 
-*Setup and authoring effort: to be added by Ashok.*
+Setup and authoring effort was not measured. All three tools were set up in one AI-assisted session, so per-tool human effort cannot be separated afterwards.
 
 ## F. Limitations
 

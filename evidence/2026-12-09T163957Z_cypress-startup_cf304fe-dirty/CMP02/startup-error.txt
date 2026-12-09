@@ -1,0 +1,8 @@
+Cypress 16.5.1 verification failed before spec execution.
+
+Cypress: bad option: --no-sandbox
+Cypress: bad option: --smoke-test
+Cypress: bad option: --ping=773
+
+The session inherited ELECTRON_RUN_AS_NODE=1. The browser case did not start.
+Exact startup times were not captured; the run ID dates this diagnostic record.

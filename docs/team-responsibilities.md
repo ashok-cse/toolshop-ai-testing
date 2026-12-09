@@ -21,10 +21,12 @@ Each member runs or supervises their own MCP cases, writes the results section f
 | Setup guide and MCP check for every member | Ashok (guide), everyone (check) | Guide done; each member to complete `docs/setup.md` by 11 Dec |
 | Prompt refinement (P02) | Ashok | Done; rubric scores to fill in |
 | MV01 | Ashok | Not started (manual) |
-| TC01–TC12, CMP01 | Kartik | Not started |
+| TC01–TC12, CMP01 | Kartik | Done, results await review by Dereck (PRs #15, #21); 12 Pass, 8 Fail, 2 Blocked; defects D12–D17 (PR #22); CMP01 strict oracle, Fail in both tools |
+| Requirements and test-plan draft; reviews of Krishna Kumar's work | Kartik | Test plan in review (PR #39); reviews of TC13–TC18 and D07–D11 done (PRs #14, #27); P01/P02 for search and details open |
 | API01–API12, CMP02 | Dereck | Not started |
 | TC13–TC18, UX01–UX06, CMP03 | Krishna Kumar | Not started |
-| MV02–MV04 | Dereck, Kartik, Krishna Kumar | Not started |
+| MV02, MV04 | Dereck, Krishna Kumar | Not started |
+| MV03 | Kartik | Sheet ready (PR #32); not done by hand yet |
 
 ## Peer review
 

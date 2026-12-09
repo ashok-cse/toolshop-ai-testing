@@ -27,5 +27,13 @@
     ],
     "author": "Ashok Kumar Meena",
     "expected": "Adding one in-stock product to an empty cart gives exactly one cart line with that name and quantity 1."
+  },
+  "CMP02": {
+    "case": "TC07",
+    "requirements": [
+      "FR03"
+    ],
+    "author": "Dereck Boateng",
+    "expected": "Opening the selected listing card navigates to its product detail page. The detail name and current selling price match the name and current selling price captured from that card."
   }
 }

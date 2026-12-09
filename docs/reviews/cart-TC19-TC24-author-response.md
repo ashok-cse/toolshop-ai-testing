@@ -1,6 +1,6 @@
 # Author response: cart review notes (draft for Ashok)
 
-Responds to `docs/reviews/cart-TC19-TC24-review-notes.md` (Krishna Kumar). **Draft, prepared with AI assistance:** Ashok confirms or changes each answer before it counts.
+Responds to `docs/reviews/cart-TC19-TC24-review-notes.md` (Krishna Kumar). Prepared with AI assistance (disclose under PRD 9.1); **adopted at Ashok's instruction on 9 Dec 2026**.
 
 ## 1. Assumptions C1–C6
 
@@ -12,7 +12,7 @@ No author action until Krishna ticks the decisions. Then I update `cart-TC19-TC2
 |---|---|---|---|
 | 1 | The upper invalid boundary 11 is missing | Agreed. TC24c is added below as **proposed**, and will be run once C2 is confirmed | Waiting for C2 |
 | 2 | Decimal and non-numeric quantities | Left out on purpose; recorded as gap G1 below. Kartik's product page notes show 2.5 becoming 2 there, so the cart field may behave differently, which is worth a later case | Done |
-| 3 | The remove column is headed "Total" | Valid usability observation. **Ashok to decide:** record it as a low-severity defect with the next free ID (**D18**; D07–D17 are taken), or as a usability note under UX03 (control names) | Decision needed |
+| 3 | The remove column is headed "Total" | Recorded as **D18 (Low)**. The snapshot also shows that the remove control has no name or role, which makes it more than a cosmetic heading problem | Done |
 | 4 | The comparison script and the cart cases choose their product by different rules | Agreed. Both selected Combination Pliers in every run, and the report will say so (chapter 9 and section E of `report/sections/ashok.md`) | Report text to add |
 
 ### Proposed TC24c (not yet in the case table)
@@ -42,7 +42,7 @@ The empty `defect_ids` and `reviewer: null` in the run records are now handled b
 - as author, Ashok can add `author` records that link D01–D06 to the failing children. Only reviewer records count as reviewed;
 - `npm run report:summary` shows the recorded verdict, the verdict after review and the defects side by side.
 
-Author defect links to add after Ashok confirms:
+Author defect links (Ashok adds them with `npm run review -- --role author ...`; they are not added automatically):
 
 | Run | Child | Defects |
 |---|---|---|

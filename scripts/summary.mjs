@@ -16,7 +16,8 @@ const kept = reviewed.filter((r) => reviewOf(r).decision !== 'superseded');
 const m = (s) => kept.filter((r) => reviewOf(r).status === s).length;
 const after = (r) => {
   const v = reviewOf(r);
-  if (!v) return 'awaiting review';
+  const au = reviews.get(key(r))?.author;
+  if (!v) return au?.decision === 'superseded' ? `superseded by author (${cell(au.reviewer)}), awaiting review` : 'awaiting review';
   if (v.decision === 'superseded') return `superseded (${cell(v.reviewer)})`;
   return `${v.status}${v.decision === 'changed' ? ' (changed)' : ''}, ${cell(v.reviewer)}${v.failure_classification ? `: ${v.failure_classification}` : ''}`;
 };
