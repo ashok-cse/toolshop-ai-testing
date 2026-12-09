@@ -7,7 +7,7 @@
 - [ ] Every cart verdict reviewed by a person; failures classified
 - [ ] P02 rubric scored
 - [ ] MV01 done by hand
-- [x] CMP02 search comparison implemented by Dereck in Cypress and Selenium; human result review pending
+- [x] CMP02 TC07/FR03 listing/detail comparison implemented by Dereck in Cypress and Selenium; human result review pending
 - [ ] CMP01 and CMP03 added by their owners; remaining Selenium scope decided
 - [ ] All 24 UI cases have a result or an explained gap
 - [ ] Four extra representative screenshots, one per module

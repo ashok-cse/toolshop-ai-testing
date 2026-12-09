@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { searchFailures } from '../lib/search-comparison.mjs';
 
-const { test_data: data } = JSON.parse(readFileSync(new URL('../fixtures/comparison-scenarios.json', import.meta.url))).CMP02;
+// Retained as a handoff for Kartik's CMP01; not the CMP02 fixture or live case.
+const data = { query: 'Pliers', expected_product: 'Combination Pliers' };
 const matching = { completed: true, term: data.query, names: [data.expected_product, 'Long Nose PLIERS'] };
 
 test('accepts completed search with the known product and case-insensitive matches', () => {

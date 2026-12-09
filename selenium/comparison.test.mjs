@@ -8,7 +8,7 @@ import { Builder, By, until } from 'selenium-webdriver';
 import { Options } from 'selenium-webdriver/chrome.js';
 import { evidenceDir, newRunId, relative, verdict, writeRecord } from '../lib/recorder.mjs';
 import { resolveTargets } from '../lib/targets.mjs';
-import { searchFailures } from '../lib/search-comparison.mjs';
+import { detailFailures } from '../lib/detail-comparison.mjs';
 
 const { ui, api } = resolveTargets();
 const scenarios = JSON.parse(readFileSync('fixtures/comparison-scenarios.json', 'utf8'));
@@ -96,28 +96,38 @@ function scenario(id, title, body, discover = async () => { product = await disc
   });
 }
 
-scenario('CMP02', 'search for products by name', async (d, _data, observe) => {
-  const data = scenarios.CMP02.test_data;
-  const namesSelector = `${CARD} [data-test="product-name"]`;
-  await visible(d, namesSelector).catch((error) => {
-    throw new Error(`BLOCKED: initial catalog has no product cards: ${error.message}`);
+scenario('CMP02', 'product detail agrees with its listing card', async (d, _data, observe, capture) => {
+  const selector = `[data-test="product-${product.id}"]`;
+  await visible(d, selector).catch((error) => {
+    throw new Error(`BLOCKED: selected product is not in the listing: ${error.message}`);
   });
-  if (!(await texts(d, namesSelector)).includes(data.expected_product)) {
-    throw new Error(`BLOCKED: baseline catalog does not contain ${data.expected_product}`);
-  }
-  const query = await visible(d, '[data-test="search-query"]');
-  await query.clear();
-  await query.sendKeys(data.query);
-  await (await visible(d, 'button[type="submit"][data-test="search-submit"]')).click();
-  await visible(d, '[data-test="search_completed"]');
+  const listing = await d.executeScript(`
+    const card = document.querySelector(arguments[0]);
+    const discount = card.querySelector('[data-test="product-discount-price"]');
+    const price = discount?.getClientRects().length ? discount : card.querySelector('[data-test="product-price"]');
+    card.scrollIntoView();
+    return {
+      route: new URL(card.getAttribute('href'), location.href).hash,
+      name: card.querySelector('[data-test="product-name"]')?.innerText.trim() ?? '',
+      price: price?.innerText.trim() ?? ''
+    };`, selector);
+  observe({ listing, detail: null });
+  await capture('CMP02-listing.png');
+  await (await visible(d, selector)).click();
+  await visible(d, '[data-test="unit-price"]');
+  await visible(d, '[data-test="product-name"]');
   await eventually(d, async () => {
-    const actual = await d.executeScript(`return {
-      completed: !!document.querySelector('[data-test="search_completed"]'),
-      term: document.querySelector('[data-test="search-term"]')?.innerText.trim() ?? '',
-      names: [...document.querySelectorAll(arguments[0])].map(e => e.innerText.trim())
-    }`, namesSelector);
+    const detail = await d.executeScript(`
+      const offer = document.querySelector('[data-test="offer-price"]');
+      const price = offer?.getClientRects().length ? offer : document.querySelector('[data-test="unit-price"]');
+      return {
+        route: location.hash,
+        name: document.querySelector('[data-test="product-name"]')?.innerText.trim() ?? '',
+        price: price?.innerText.trim() ?? ''
+      };`);
+    const actual = { listing, detail };
     observe(actual);
-    assert.deepEqual(searchFailures(actual, data), [], JSON.stringify(actual));
+    assert.deepEqual(detailFailures(actual), [], JSON.stringify(actual));
   });
 });
 
