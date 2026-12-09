@@ -1,0 +1,4 @@
+[     423ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://with-bugs.practicesoftwaretesting.com/broken.png:1
+[     613ms] [ERROR] Failed to load resource: the server responded with a status of 401 () @ https://api-with-bugs.practicesoftwaretesting.com/users/me:1
+[     681ms] [ERROR] Failed to load resource: the server responded with a status of 401 () @ https://api-with-bugs.practicesoftwaretesting.com/users/me:1
+[     683ms] [ERROR] ERROR {message: Unauthorized} @ https://with-bugs.practicesoftwaretesting.com/chunk-T2DMJ3NQ.js:7

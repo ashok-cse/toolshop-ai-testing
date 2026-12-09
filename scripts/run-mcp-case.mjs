@@ -1,4 +1,4 @@
-// Runs cart and filter/sort cases through a real AI session connected to Playwright MCP and keeps the raw transcript.
+// Runs cart, filter/sort and usability cases through a real AI session connected to Playwright MCP and keeps the raw transcript.
 // Usage: OPERATOR="Your Name" node scripts/run-mcp-case.mjs TC19 [TC16 ...]
 import { spawnSync } from 'node:child_process';
 import { copyFileSync, mkdtempSync, readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -14,9 +14,10 @@ const cases = process.argv.slice(2);
 const SUITES = [
   { ids: /^TC(19|2[0-4])$/, prompt: 'prompts/P03-cart-execution.md', cases: 'docs/test-cases/cart-TC19-TC24.md', cut: '## Corrections' },
   { ids: /^TC1[3-8]$/, prompt: 'prompts/P03-filter-sort-execution.md', cases: 'docs/test-cases/filter-sort-TC13-TC18.md', cut: '## Open questions' },
+  { ids: /^UX0[1-6]$/, prompt: 'prompts/P03-usability-execution.md', cases: 'docs/test-cases/usability-UX01-UX06.md', cut: '## Observations', area: 'Usability' },
 ];
 const suiteOf = (id) => SUITES.find((s) => s.ids.test(id));
-if (!cases.length || cases.some((c) => !suiteOf(c))) throw new Error('Give one or more of TC13-TC24');
+if (!cases.length || cases.some((c) => !suiteOf(c))) throw new Error('Give one or more of TC13-TC24, UX01-UX06');
 
 const mcp = JSON.parse(readFileSync(path.join(ROOT, '.mcp.json'), 'utf8')).mcpServers.playwright;
 // No evaluate/run-code tools: the agent must act as a user would.
@@ -26,7 +27,7 @@ const runId = newRunId('mcp');
 for (const id of cases) {
   const dir = evidenceDir(runId, id);
   const suite = suiteOf(id);
-  const prompt = readFileSync(path.join(ROOT, suite.prompt), 'utf8').replace('{{CASE}}', id)
+  const prompt = readFileSync(path.join(ROOT, suite.prompt), 'utf8').replaceAll('{{CASE}}', id)
     + readFileSync(path.join(ROOT, suite.cases), 'utf8').split(suite.cut)[0];
   writeFileSync(path.join(dir, 'prompt.md'), prompt);
   const config = JSON.stringify({ mcpServers: { playwright: { ...mcp, args: [...mcp.args, '--headless', '--viewport-size', '1280x900', '--image-responses', 'omit', '--output-dir', dir] } } });
@@ -58,7 +59,7 @@ for (const id of cases) {
     const shots = (c.screenshots ?? []).map((s) => path.join(dir, path.basename(s)));
     const missing = shots.filter((s) => !existsSync(s)).map((s) => path.basename(s));
     writeRecord({
-      run_id: runId, case_id: c.case_id, requirement_ids: c.requirement_ids, testing_area: 'Functional UI', execution_mode: 'AI agent via Playwright MCP',
+      run_id: runId, case_id: c.case_id, requirement_ids: c.requirement_ids, testing_area: suite.area ?? 'Functional UI', execution_mode: 'AI agent via Playwright MCP',
       tool: `${mcp.args[0]} / ${model}`, target: ui, started_at: started.toISOString(), ended_at: ended.toISOString(),
       test_data: c.test_data, expected_result: c.expected_result, actual_result: c.actual_result, status: unsupported ? 'Blocked' : c.status,
       evidence_paths: [transcript, ...shots.filter((s) => existsSync(s))].map(relative), tool_call_refs: calls.map((t) => t.id),
