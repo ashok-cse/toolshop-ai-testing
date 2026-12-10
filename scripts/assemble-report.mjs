@@ -31,7 +31,7 @@ const CHAPTERS = [
   ['Requirements and test design', ['kartik A', 'krishna A', 'ashok B', { missing: 'API test design, API01–API12 (Dereck).' }]],
   ['Execution results', ['kartik B', 'krishna B', 'krishna C', 'ashok C', { missing: 'API results (Dereck).' }]],
   ['Defects', ['shared 6', 'kartik C']],
-  ['Review and corrections of AI output', ['kartik D', 'krishna F']],
+  ['Review and corrections of AI output', ['shared 7', 'kartik D', 'krishna F']],
   ['Prompt refinement and execution prompts', ['ashok D', 'krishna D']],
   ['Tool comparison CMP01–CMP04', ['kartik E', 'dereck B', 'krishna E', 'ashok E']],
   ['Manual verification and usability', ['shared 10']],

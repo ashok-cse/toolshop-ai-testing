@@ -1,6 +1,6 @@
 # Shared report chapters (assembly draft 1, Krishna Kumar)
 
-**Status: draft.** Chapters 1, 3, 6, 10 (usability part), 11 (overview), 12 and 13 of `report/ASSEMBLY.md`. Facts are taken from the repository on 9 Dec 2026; align the wording with the PRD before the final version. Drafted with AI assistance (see chapter 12).
+**Status: draft.** Chapters 1, 3, 6, 7 (overview), 10 (usability part), 11 (overview), 12 and 13 of `report/ASSEMBLY.md`. Facts are taken from the repository on 9 Dec 2026; align the wording with the PRD before the final version. Drafted with AI assistance (see chapter 12).
 
 ## 1. Introduction
 
@@ -70,6 +70,29 @@ By severity: 4 High, 7 Medium, 7 Low (two of them Low only until a requirement i
 The High defects all concern money or contents in the cart, which PRD 13.2 ranks highest. Most Medium defects are controls that do the opposite of what they say (D07) or nothing at all (D08, D11, D17); the site still works, but the user gets a wrong answer without being told. On a site built with deliberate bugs, these counts describe what our cases reached, not the site's total defect density.
 
 Severities follow one reading throughout: a wrong amount in the cart is High, wrong results the user asked for are Medium, and cosmetic or unclear behaviour is Low.
+
+## 7. Review and corrections of AI output (overview)
+
+Every AI-drafted case and comparison script was reviewed by a person before it was relied on. This overview sets out what those reviews caught across the project; the reviewers' own sections follow. Two reviews are reported in other chapters: Ashok's six corrections to the AI-drafted cart cases in chapter 4, and the correction of CMP02 in chapter 9.
+
+| Work | Drafted with AI by | Reviewed by | Where |
+|---|---|---|---|
+| Cart cases TC19–TC24 | Ashok | Ashok (corrections to the draft), then Krishna Kumar | Chapter 4; `docs/reviews/cart-TC19-TC24-review-notes.md` |
+| Search and details TC01–TC12, CMP01 | Karthik | Dereck (PR #15) | Below |
+| Filter and sort TC13–TC18, defects D07–D11 | Krishna Kumar | Karthik (PRs #14, #27) | Below |
+| CMP02 | Dereck | Ashok | Chapter 9 |
+
+**What the reviews caught.** The corrections fall into five kinds:
+
+1. **Weak oracles.** The most consequential errors. CMP01 passed six times in Cypress and Selenium because it checked only that one product was among the results; the filter cases took their expected sets from the API filters under test. With complete expected sets from the catalogue, CMP01 fails in all three tools and TC14a turned from Pass into Fail (D09).
+2. **Wrong scope.** The first CMP02 tested search instead of listing/detail agreement; TC24 included a page reload that FR12 does not ask for.
+3. **Wrong facts about the site.** The cart draft returned to the list through the "Home" link, which opens the Contact page, and looked for an "Add to cart" button the listing does not have.
+4. **Over-specified checks.** Every cart case checked every amount, so one line-total fault would have failed them all; the empty-cart check required wording no requirement gives.
+5. **Under-specified checks.** TC09 accepted a message as a rejected quantity; it now requires a valid value in the field and in the cart badge.
+
+**What this shows.** The errors that mattered were not the agent misreading a page but checks that could pass when the site was wrong. Two reviewers found the same kind of weak oracle independently, each in the other's work (CMP01 and TC13–TC18). A Pass is therefore evidence only as strong as its oracle, whichever tool produced it, and this applies to the Cypress and Selenium scripts as much as to the agent.
+
+**What review has not yet covered.** The reviews above were of case designs, scripts and defects, done before or between runs. The verdicts themselves still await review: 155 of 163 recorded attempts have no human review record (chapter 11). Some reviewer decisions were proposed by AI and adopted by the member responsible, notably the cart assumptions C1–C6; one of them widened an expected result after the result was seen (TC24c). Both are disclosed where they are made and in chapter 12.
 
 ## 10. Usability (summary; manual verification to follow)
 
