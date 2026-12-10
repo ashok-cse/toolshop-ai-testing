@@ -120,7 +120,7 @@ Ownership, peer reviews, manual verification pairs and presentation slots are in
 | MCP execution | 24 UI cases and UX01–UX06 run at least once |
 | Comparison | CMP01–CMP04 in Cypress and Selenium (CMP02 merged last, PR #37) |
 | Human review of verdicts | Review tool in place (`npm run review`); labelled AI-assisted review records exist; human verdict review remains pending |
-| Manual verification | MV01/MV04 AI substitutions are disclosed as deviations; MV02/MV03 remain open and supporting AI runs are not counted as hand checks |
+| Manual verification | MV01, MV03 and MV04 replaced by AI-driven visible-browser runs, disclosed as deviations; MV02 open; supporting AI runs are not counted as hand checks |
 | Report and slides | Drafts per member; assembly by Krishna Kumar |
 
 ## 11. Risks
