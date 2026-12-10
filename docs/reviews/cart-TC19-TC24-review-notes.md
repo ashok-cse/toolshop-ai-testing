@@ -53,6 +53,8 @@ Also visible in every cart screenshot: the header logo is a broken image (the co
 | D05 | Yes (TC24b.png) | Medium is reasonable | [ ] |
 | D06 | Snapshots only | Low is reasonable | [ ] |
 
+**AI-driven reproduction, 10 Dec 2026 (deviation, not a reproduction by hand).** At Krishna Kumar's decision, as for MV04, an AI agent repeated the steps of D01–D06 in Krishna's real, visible Chrome (run `2026-12-10T071924Z_claude-in-chrome_9776264`, Chrome 159, Windows 11, new tab with an empty cart). All six reproduced: after adding P1 ×1 then ×2 the cart showed quantity 2, total $28.30, badge 2 (D01); every line total read $00.00 (D02); one click on the red ×, which hit-tests to the control, changed nothing (D03); quantity 0 left the line at 0 with total $0.00 and the cart link gone, no message (D04); -1 was kept in the field with total $42.45 and badge 3, no message (D05); "Oeps, something went wrong." appeared after a successful add (D06). The boxes above stay empty: they are for a person's own reproduction, and the defects stay New until then.
+
 Record-keeping issues to fix before `npm run report:summary` is final:
 
 - In every run record in `results/runs/`, `defect_ids` is `[]`, including the failed children. The defect links exist only in `cart-TC19-TC24.md` and `defects.md`.

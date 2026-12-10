@@ -1,6 +1,7 @@
 # Cart defects (Ashok, TC19–TC24)
 
 State of all: **New**. Each needs a reviewer (Krishna Kumar) and a human reproduction before it is marked Reproduced.
+D01–D06 were repeated on 10 Dec 2026 by an AI agent in Krishna Kumar's visible Chrome (run `2026-12-10T071924Z_claude-in-chrome_9776264`): all six reproduced. This is supporting evidence from a second setting, not a human reproduction (deviation, disclosed in `docs/reviews/cart-TC19-TC24-review-notes.md` section 4).
 Environment: https://with-bugs.practicesoftwaretesting.com (v5.0 with bugs), headless Chrome via Playwright MCP 0.0.86, 1280×900, guest, 8–9 Dec 2026.
 P1 = Combination Pliers ($14.15), P2 = Pliers ($12.01). Severity follows PRD 13.2 (wrong cart amount = high).
 
