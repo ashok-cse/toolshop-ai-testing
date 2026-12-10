@@ -10,7 +10,7 @@ This project assesses the quality of the Toolshop demo shop in its deliberately 
 
 **Exclusions.** No accounts, sign-in, checkout or payment; no load or security testing; no other host than the two above. A host guard in the scripts (`lib/targets.mjs`) stops any run pointed elsewhere.
 
-**Approach in brief.** Cases are drafted with AI assistance, reviewed and corrected by a second member, and only then executed. Every attempt, including failed and blocked ones, is kept as a record with its evidence: the full agent transcript, page snapshots and screenshots. Expected results come from stated requirements and assumptions, never from what the faulty site shows. Four scenarios (CMP01–CMP04) are run by all three tools to compare them, and one case per module is selected for repetition by hand (MV01–MV04); two of these were instead repeated by an AI agent in a visible browser, a disclosed deviation (chapter 12).
+**Approach in brief.** Cases are drafted with AI assistance, reviewed and corrected by a second member, and only then executed. Every attempt, including failed and blocked ones, is kept as a record with its evidence: the full agent transcript, page snapshots and screenshots. Expected results come from stated requirements and assumptions, never from what the faulty site shows. Four scenarios (CMP01–CMP04) are run by all three tools to compare them, and one case per module is selected for repetition by hand (MV01–MV04); three of these were instead repeated by an AI agent in a visible browser, a disclosed deviation (chapter 12).
 
 **A note on the test data.** The shop is a shared public demo whose data other users change. During this project categories and products were added, and on 9 Dec the whole Hand Tools category group disappeared from the category tree in the middle of a run, and returned about an hour later. Cases therefore compute their expected data shortly before each run, and runs blocked by such changes are recorded as Blocked, not as defects.
 
@@ -81,7 +81,7 @@ Six inspection checks (UX01–UX06) were run by the agent on 9 Dec; all six fail
 
 The empty-search state is handled well ("0 products found for 'zzqx'").
 
-The check titles are our proposal and their PRD IDs are pending. UX02 was repeated in a real, visible browser by an AI agent instead of by hand (a deviation, see chapter 12); both of its findings reproduced. *To add:* the MV02 and MV03 results (`results/manual/`); MV01 and MV04 were replaced by AI-driven runs (chapter 12).
+The check titles are our proposal and their PRD IDs are pending. UX02 was repeated in a real, visible browser by an AI agent instead of by hand (a deviation, see chapter 12); both of its findings reproduced. *To add:* the MV02 result (`results/manual/`); MV01, MV03 and MV04 were replaced by AI-driven runs (chapter 12).
 
 ## 12. Use of AI assistance (PRD 9.1)
 
@@ -94,7 +94,7 @@ AI assistance was used throughout and is disclosed here in one place. Every use 
 | Writing scripts: runner, recorder, summary, comparison scripts, expected-set generator | Claude Code | Read and reviewed before running; changes merged only through reviewed pull requests |
 | Drafting documents: case files, review notes, report sections, this chapter | Claude Code | Edited and checked against the evidence by the member who owns the section |
 | Proposing reviewer decisions: P02 rubric scores (Ashok), cart assumptions C1–C6 and the TC24c oracle (Krishna Kumar) | Claude Code | Adopted by the member responsible, who is named with each decision; the reasons and evidence are written next to it (`prompts/P02-refinement/README.md`, `docs/reviews/cart-TC19-TC24-review-notes.md`) |
-| **Deviation:** checks the PRD asks to be done by hand. MV01 (TC08a, Ashok), MV04 (TC23b, Krishna Kumar) and the usability confirmation (UX02, Krishna Kumar) were run by an AI agent driving the member's real, visible Chrome | Claude in Chrome | The member's own decision; each is recorded as a separate run, kept apart from the manual sheets, and not counted as manual verification |
+| **Deviation:** checks the PRD asks to be done by hand. MV01 (TC08a, Ashok), MV03 (TC16, Karthik), MV04 (TC23b, Krishna Kumar) and the usability confirmation (UX02, Krishna Kumar) were run by an AI agent driving the member's real, visible Chrome | Claude in Chrome | The member's own decision; each is recorded as a separate run, kept apart from the manual sheets, and not counted as manual verification |
 
 What AI was not trusted with: expected results were never taken from the agent's own reading of the site; verdicts are not final until a person has reviewed them; defects are recorded as New until reproduced by hand.
 
