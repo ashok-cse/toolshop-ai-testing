@@ -30,7 +30,7 @@ Each member runs or supervises their own MCP cases, writes the results section f
 | TC13–TC18, UX01–UX06, CMP03 | Krishna Kumar | Done, results await human review; reviewed by Kartik (PRs #14, #27). TC13–TC18 rerun on Sonnet; defects D07–D11; CMP03 Fail in Cypress and Selenium (D07) |
 | MV02 | Dereck | Hand-check sheet prepared in results/manual/MV02.md; not performed |
 | MV04 | Krishna Kumar | Not done by hand: replaced by the AI-driven visible-browser run of TC23b (PR #44, Fail) at Krishna's decision; deviation disclosed |
-| MV03 | Kartik | Sheet ready (PR #32); not done by hand yet |
+| MV03 | Kartik | Not done by hand: replaced by the AI-driven visible-browser run of TC16 (PR #42, Fail) at Karthik's decision; deviation disclosed |
 
 ## Peer review
 

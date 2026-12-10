@@ -121,7 +121,7 @@ Ownership, peer reviews, manual verification pairs and presentation slots are in
 | API execution | Twelve read-only scripted API cases recorded; corrected run 10 Pass, 2 Fail, 0 Blocked; independent result review pending |
 | Comparison | CMP01–CMP04 in Cypress and Selenium (CMP02 merged last, PR #37) |
 | Human review of verdicts | Review tool in place (`npm run review`); labelled AI-assisted review records exist; human verdict review remains pending |
-| Manual verification | MV01/MV04 AI substitutions are disclosed as deviations; MV02/MV03 sheets prepared but hand checks remain open; supporting AI runs do not count as hand checks |
+| Manual verification | MV01, MV03 and MV04 replaced by AI-driven visible-browser runs, disclosed as deviations; MV02 open; supporting AI runs are not counted as hand checks |
 | Report and slides | Drafts per member; assembly by Krishna Kumar |
 
 ## 11. Risks

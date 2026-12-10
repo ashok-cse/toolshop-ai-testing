@@ -7,7 +7,7 @@ import path from 'node:path';
 import { ROOT } from '../lib/recorder.mjs';
 
 const DIR = path.join(ROOT, 'report/sections');
-const AUTHORS = { ashok: 'Ashok Kumar Meena', kartik: 'Karthik', krishna: 'Krishna Kumar', dereck: 'Dereck Boateng', shared: null };
+const AUTHORS = { ashok: 'Ashok Kumar Meena', dereck: 'Dereck Boateng', kartik: 'Karthik', krishna: 'Krishna Kumar', shared: null };
 
 // Each section file is split at its "## " headings. The key is the file name plus the
 // heading's prefix ("A", "B", … or "1", "6", …), e.g. "ashok A" or "shared 6".
@@ -31,11 +31,11 @@ const CHAPTERS = [
   ['Requirements and test design', ['kartik A', 'krishna A', 'ashok B', 'dereck D']],
   ['Execution results', ['kartik B', 'krishna B', 'krishna C', 'ashok C', 'dereck E']],
   ['Defects', ['shared 6', 'kartik C']],
-  ['Review and corrections of AI output', ['kartik D', 'krishna F']],
+  ['Review and corrections of AI output', ['shared 7', 'kartik D', 'krishna F']],
   ['Prompt refinement, execution prompts and failure analysis', ['ashok D', 'krishna D', 'dereck F']],
   ['Tool comparison CMP01–CMP04', ['kartik E', 'dereck B', 'krishna E', 'ashok E']],
   ['Manual verification and usability', ['shared 10']],
-  ['Limitations and threats to validity', ['ashok F', 'kartik F', 'krishna G', 'dereck C', 'dereck G']],
+  ['Limitations and threats to validity', ['shared 11', 'ashok F', 'kartik F', 'krishna G', 'dereck C', 'dereck G']],
   ['Use of AI assistance', ['shared 12']],
   ['Contribution statement', ['shared 13']],
 ];

@@ -1,6 +1,6 @@
 # Shared report chapters (assembly draft 1, Krishna Kumar)
 
-**Status: draft.** Chapters 1, 6, 10 (usability part), 12 and 13 of `report/ASSEMBLY.md`. Facts are taken from the repository on 9 Dec 2026; align the wording with the PRD before the final version. Drafted with AI assistance (see chapter 12).
+**Status: draft.** Chapters 1, 3, 6, 7 (overview), 10 (usability part), 11 (overview), 12 and 13 of `report/ASSEMBLY.md`. Facts are taken from the repository on 9 Dec 2026; align the wording with the PRD before the final version. Drafted with AI assistance (see chapter 12).
 
 ## 1. Introduction
 
@@ -10,7 +10,7 @@ This project assesses the quality of the Toolshop demo shop in its deliberately 
 
 **Exclusions.** No accounts, sign-in, checkout or payment; no load or security testing; no other host than the two above. A host guard in the scripts (`lib/targets.mjs`) stops any run pointed elsewhere.
 
-**Approach in brief.** Cases are drafted with AI assistance, reviewed and corrected by a second member, and only then executed. Every attempt, including failed and blocked ones, is kept as a record with its evidence: the full agent transcript, page snapshots and screenshots. Expected results come from stated requirements and assumptions, never from what the faulty site shows. Four scenarios (CMP01–CMP04) are run by all three tools to compare them, and one case per module is selected for repetition by hand (MV01–MV04); two of these were instead repeated by an AI agent in a visible browser, a disclosed deviation (chapter 12).
+**Approach in brief.** Cases are drafted with AI assistance, reviewed and corrected by a second member, and only then executed. Every attempt, including failed and blocked ones, is kept as a record with its evidence: the full agent transcript, page snapshots and screenshots. Expected results come from stated requirements and assumptions, never from what the faulty site shows. Four scenarios (CMP01–CMP04) are run by all three tools to compare them, and one case per module is selected for repetition by hand (MV01–MV04); three of these were instead repeated by an AI agent in a visible browser, a disclosed deviation (chapter 12).
 
 **A note on the test data.** The shop is a shared public demo whose data other users change. During this project categories and products were added, and on 9 Dec the whole Hand Tools category group disappeared from the category tree in the middle of a run, and returned about an hour later. Cases therefore compute their expected data shortly before each run, and runs blocked by such changes are recorded as Blocked, not as defects.
 
@@ -38,9 +38,11 @@ The same path is followed for every case, whichever member owns it. Each step le
 
 **Comparison and repetition.** Four scenarios (CMP01–CMP04) are frozen in `fixtures/comparison-scenarios.json` and run by the agent, by Cypress and by Selenium, so that the tools can be compared on the same task with the same oracle (chapter 9). Some cases were repeated on a second model, or in the member's own visible Chrome through a browser extension, to see whether a result depends on the model, on headless mode or on how a click is made. These repetitions are separate records and are labelled as such.
 
+The steps above describe how every case is handled. Dereck's section that follows sets out the test strategy behind them: the target boundaries, how an oracle is fixed before execution (with the listing/detail comparison as the worked example) and how the planned API checks will establish an endpoint's contract before asserting on it.
+
 ## 6. Defects (summary)
 
-Eighteen defects are recorded in `results/defects.md`, all in state **New**: each still needs a reviewer and a reproduction by hand before it is marked Reproduced. Details, steps and evidence are in that file; this chapter gives the overview.
+Eighteen defects are recorded in `results/defects.md`, all in state **New**: each still needs a reviewer and a reproduction by hand before it is marked Reproduced. The six cart defects D01–D06 were repeated by an AI agent in a visible browser on 10 Dec and all reproduced; this is a disclosed deviation (chapter 12), not a reproduction by hand. Details, steps and evidence are in that file; this chapter gives the overview.
 
 | ID | Module | Defect | Severity |
 |---|---|---|---|
@@ -69,6 +71,29 @@ The High defects all concern money or contents in the cart, which PRD 13.2 ranks
 
 Severities follow one reading throughout: a wrong amount in the cart is High, wrong results the user asked for are Medium, and cosmetic or unclear behaviour is Low.
 
+## 7. Review and corrections of AI output (overview)
+
+Every AI-drafted case and comparison script was reviewed by a person before it was relied on. This overview sets out what those reviews caught across the project; the reviewers' own sections follow. Two reviews are reported in other chapters: Ashok's six corrections to the AI-drafted cart cases in chapter 4, and the correction of CMP02 in chapter 9.
+
+| Work | Drafted with AI by | Reviewed by | Where |
+|---|---|---|---|
+| Cart cases TC19–TC24 | Ashok | Ashok (corrections to the draft), then Krishna Kumar | Chapter 4; `docs/reviews/cart-TC19-TC24-review-notes.md` |
+| Search and details TC01–TC12, CMP01 | Karthik | Dereck (PR #15) | Below |
+| Filter and sort TC13–TC18, defects D07–D11 | Krishna Kumar | Karthik (PRs #14, #27) | Below |
+| CMP02 | Dereck | Ashok | Chapter 9 |
+
+**What the reviews caught.** The corrections fall into five kinds:
+
+1. **Weak oracles.** The most consequential errors. CMP01 passed six times in Cypress and Selenium because it checked only that one product was among the results; the filter cases took their expected sets from the API filters under test. With complete expected sets from the catalogue, CMP01 fails in all three tools and TC14a turned from Pass into Fail (D09).
+2. **Wrong scope.** The first CMP02 tested search instead of listing/detail agreement; TC24 included a page reload that FR12 does not ask for.
+3. **Wrong facts about the site.** The cart draft returned to the list through the "Home" link, which opens the Contact page, and looked for an "Add to cart" button the listing does not have.
+4. **Over-specified checks.** Every cart case checked every amount, so one line-total fault would have failed them all; the empty-cart check required wording no requirement gives.
+5. **Under-specified checks.** TC09 accepted a message as a rejected quantity; it now requires a valid value in the field and in the cart badge.
+
+**What this shows.** The errors that mattered were not the agent misreading a page but checks that could pass when the site was wrong. Two reviewers found the same kind of weak oracle independently, each in the other's work (CMP01 and TC13–TC18). A Pass is therefore evidence only as strong as its oracle, whichever tool produced it, and this applies to the Cypress and Selenium scripts as much as to the agent.
+
+**What review has not yet covered.** The reviews above were of case designs, scripts and defects, done before or between runs. The verdicts themselves still await review: 191 of 199 recorded attempts have no human review record (chapter 11). Some reviewer decisions were proposed by AI and adopted by the member responsible, notably the cart assumptions C1–C6; one of them widened an expected result after the result was seen (TC24c). Both are disclosed where they are made and in chapter 12.
+
 ## 10. Usability (summary; manual verification to follow)
 
 Six inspection checks (UX01–UX06) were run by the agent on 9 Dec; all six fail (`docs/test-cases/usability-UX01-UX06.md`). The most important issues by effect on the user:
@@ -81,7 +106,34 @@ Six inspection checks (UX01–UX06) were run by the agent on 9 Dec; all six fail
 
 The empty-search state is handled well ("0 products found for 'zzqx'").
 
-The check titles are our proposal and their PRD IDs are pending. UX02 was repeated in a real, visible browser by an AI agent instead of by hand (a deviation, see chapter 12); both of its findings reproduced. *To add:* the MV02 and MV03 results (`results/manual/`); MV01 and MV04 were replaced by AI-driven runs (chapter 12).
+The check titles are our proposal and their PRD IDs are pending. UX02 was repeated in a real, visible browser by an AI agent instead of by hand (a deviation, see chapter 12); both of its findings reproduced. *To add:* the MV02 result (`results/manual/`); MV01, MV03 and MV04 were replaced by AI-driven runs (chapter 12).
+
+## 11. Limitations and threats to validity (overview)
+
+This overview collects the limitations that apply to the whole project; the members' sections that follow add those specific to their module, and Dereck's risk analysis closes the chapter. Facts are as of 10 Dec 2026.
+
+**Results not yet confirmed by people.** Of 199 recorded attempts (98 Pass, 84 Fail, 17 Blocked), 191 still await a human review record; the other 8 were superseded. AI-assisted checks, such as the defect links in `results/reviews/ai-check-for-karthik.jsonl`, are labelled as such and do not count as review. All 18 defects are in state New: none has yet been reproduced by a person (D01–D06 were repeated by an AI agent in a visible browser, which does not count). Every verdict and count in chapters 5, 6 and 9 is therefore provisional, and a reviewer may still reclassify a Fail as an agent or data problem.
+
+**Manual verification is largely missing.** The PRD asks for one case per module repeated by hand. MV01, MV03 and MV04 were instead repeated by an AI agent in the member's own visible Chrome, and MV02 has not been done (chapter 10). These runs show that a result does not depend on headless mode, but they are not evidence of what a person sees, and they share the agent's blind spots.
+
+**Internal validity: is the observed failure the application's fault?**
+
+- *Shared, changing data.* The demo shop is public and other users change it. Categories and products were added during the project, and the Hand Tools category group disappeared for about an hour on 9 Dec. Expected data are computed shortly before each run and runs that met changed data are recorded as Blocked, but a change between computing and running a case cannot be ruled out.
+- *The agent as observer.* The agent reads the page through accessibility snapshots and screenshots. It could not read empty field values, whether an image loaded, the browser console or network requests (Karthik's limitations). A wrong reading becomes a wrong verdict unless a reviewer checks the evidence, which is why transcripts and screenshots are kept for every attempt.
+- *Environment failures.* Several cart attempts were blocked by session timeouts and one filter run by the account's usage limit; these are recorded as Blocked, not as defects, and rerun.
+- *Code version.* Some run IDs end in `-dirty`: files had uncommitted changes. The exact prompt is saved with each run, so the case text the agent saw is still known.
+
+**Construct validity: do the checks test the requirements?**
+
+- *Assumptions and IDs.* Where the requirements leave behaviour open, the expected results rest on written assumptions (C1–C6 for the cart, S1–S3 and D1–D6 for search and details, K1–K5 for filter and sort), each decided by one reviewer and some proposed by AI (chapter 12). Most cases and usability checks still carry local labels, not confirmed PRD requirement IDs. A finding is a requirement breach only under the stated assumption.
+- *AI on both sides.* The same model family helped draft cases, proposed some review decisions and executed the cases, so their errors may be correlated. Peer review of every case and expected results computed from the full catalogue, never from the faulty filters or from the agent's own reading, are the main controls.
+
+**External validity: how far do the results generalise?**
+
+- *One browser, one size.* All agent runs used headless Chrome at 1280×900 with a fresh profile; no other browser, screen size or signed-in user was tested. The README commands, including both comparison suites, gave the same results on Windows 11 as on macOS (`results/environment/krishna.md`).
+- *Two models.* Runs used `claude-opus-5-5` and, from 9 Dec evening, `claude-sonnet-5-5`. Where a case ran on both, the verdicts agreed (D07 was seen on both), but the agent's behaviour on other models or versions is not known.
+- *Coverage.* The cases cover the guest shopping journey only; sign-in, checkout, payment, load and security are out of scope (chapter 1). The API module has no executed cases yet (API01–API12, chapter 4). The defect counts describe what our cases reached on a site built with deliberate bugs, not its overall defect density.
+- *Tool comparison.* CMP01–CMP04 compare the three tools on one scenario per module for functional agreement. The tools account for setup and timing differently, so the comparison supports no speed ranking (chapter 9).
 
 ## 12. Use of AI assistance (PRD 9.1)
 
@@ -94,7 +146,7 @@ AI assistance was used throughout and is disclosed here in one place. Every use 
 | Writing scripts: runner, recorder, summary, comparison scripts, expected-set generator | Claude Code | Read and reviewed before running; changes merged only through reviewed pull requests |
 | Drafting documents: case files, review notes, report sections, this chapter | Claude Code | Edited and checked against the evidence by the member who owns the section |
 | Proposing reviewer decisions: P02 rubric scores (Ashok), cart assumptions C1–C6 and the TC24c oracle (Krishna Kumar) | Claude Code | Adopted by the member responsible, who is named with each decision; the reasons and evidence are written next to it (`prompts/P02-refinement/README.md`, `docs/reviews/cart-TC19-TC24-review-notes.md`) |
-| **Deviation:** checks the PRD asks to be done by hand. MV01 (TC08a, Ashok), MV04 (TC23b, Krishna Kumar) and the usability confirmation (UX02, Krishna Kumar) were run by an AI agent driving the member's real, visible Chrome | Claude in Chrome | The member's own decision; each is recorded as a separate run, kept apart from the manual sheets, and not counted as manual verification |
+| **Deviation:** checks the PRD asks to be done by hand. MV01 (TC08a, Ashok), MV03 (TC16, Karthik), MV04 (TC23b, Krishna Kumar), the usability confirmation (UX02, Krishna Kumar) and the reproduction of cart defects D01–D06 (Krishna Kumar, 10 Dec) were run by an AI agent driving the member's real, visible Chrome | Claude in Chrome | The member's own decision; each is recorded as a separate run, kept apart from the manual sheets, and not counted as manual verification |
 
 What AI was not trusted with: expected results were never taken from the agent's own reading of the site; verdicts are not final until a person has reviewed them; defects are recorded as New until reproduced by hand.
 

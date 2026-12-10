@@ -1,6 +1,6 @@
 # Report sections: Karthik (draft 1)
 
-**Status: draft.** The figures come from the records in `results/runs/` and `evidence/`. Verdicts are not yet reviewed by a person; MV03 is not done. Update this draft after both. AI assistance was used to draft the cases, the execution prompt, the comparison code, the review notes and this text; disclose it in the report's method section (PRD 9.1).
+**Status: draft.** The figures come from the records in `results/runs/` and `evidence/`. Verdicts are not yet reviewed by a person; update this draft after that review. MV03 was not done by hand (see section F). AI assistance was used to draft the cases, the execution prompt, the comparison code, the review notes and this text; disclose it in the report's method section (PRD 9.1).
 
 ## A. Search and product-details test design (TC01–TC12)
 
@@ -113,7 +113,10 @@ The figures describe these runs only. The scripts' times are mostly the wait for
 - Two models were used: Opus for TC01–TC12, Sonnet for the TC09 and TC06–TC08 reruns. The model is recorded in each record's `tool` field.
 - Two cited runs end in `-dirty`: files had uncommitted changes when they ran. The exact prompt is saved with each run.
 
-*To add:* MV03 (manual reproduction of a filter/sort case, suggested D07); the human review of the 26 TC01–TC12 records.
+- **MV03 is not manual verification.** At my decision, as for MV01 and MV04, it was replaced by an AI-driven run of TC16 in my real, visible Chrome (`2026-12-09T184819Z_claude-in-chrome_6512812`): with "Price (Low - High)" selected, the 26 products ran $125.23 → $4.92 over three pages, the exact reverse of the expected order, and the option stayed selected. This is a deviation from the PRD's requirement of a person's own input, disclosed here. It confirms D07 in a fourth setting (headless MCP on two models, Cypress, Selenium, visible Chrome), but not what a person sees.
+- My defect links for TC01–TC08 and CMP01 are labelled AI-assisted records (`results/reviews/ai-check-for-karthik.jsonl`), not human reviews.
+
+*To add:* the human review of the TC01–TC12 records.
 
 ## Figure
 
