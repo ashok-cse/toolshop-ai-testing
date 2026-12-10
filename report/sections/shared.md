@@ -92,7 +92,7 @@ Every AI-drafted case and comparison script was reviewed by a person before it w
 
 **What this shows.** The errors that mattered were not the agent misreading a page but checks that could pass when the site was wrong. Two reviewers found the same kind of weak oracle independently, each in the other's work (CMP01 and TC13–TC18). A Pass is therefore evidence only as strong as its oracle, whichever tool produced it, and this applies to the Cypress and Selenium scripts as much as to the agent.
 
-**What review has not yet covered.** The reviews above were of case designs, scripts and defects, done before or between runs. The verdicts themselves still await review: 159 of 167 recorded attempts have no human review record (chapter 11). Some reviewer decisions were proposed by AI and adopted by the member responsible, notably the cart assumptions C1–C6; one of them widened an expected result after the result was seen (TC24c). Both are disclosed where they are made and in chapter 12.
+**What review has not yet covered.** The reviews above were of case designs, scripts and defects, done before or between runs. The verdicts themselves still await review: 167 of 175 recorded attempts have no human review record (chapter 11). Some reviewer decisions were proposed by AI and adopted by the member responsible, notably the cart assumptions C1–C6; one of them widened an expected result after the result was seen (TC24c). Both are disclosed where they are made and in chapter 12.
 
 ## 10. Usability (summary; manual verification to follow)
 
@@ -112,7 +112,7 @@ The check titles are our proposal and their PRD IDs are pending. UX02 was repeat
 
 This overview collects the limitations that apply to the whole project; the members' sections that follow add those specific to their module, and Dereck's risk analysis closes the chapter. Facts are as of 10 Dec 2026.
 
-**Results not yet confirmed by people.** Of 167 recorded attempts (75 Pass, 75 Fail, 17 Blocked), 159 still await a human review record; the other 8 were superseded. AI-assisted checks, such as the defect links in `results/reviews/ai-check-for-karthik.jsonl`, are labelled as such and do not count as review. All 18 defects are in state New: none has yet been reproduced by a person (D01–D06 were repeated by an AI agent in a visible browser, which does not count). Every verdict and count in chapters 5, 6 and 9 is therefore provisional, and a reviewer may still reclassify a Fail as an agent or data problem.
+**Results not yet confirmed by people.** Of 175 recorded attempts (79 Pass, 79 Fail, 17 Blocked), 167 still await a human review record; the other 8 were superseded. AI-assisted checks, such as the defect links in `results/reviews/ai-check-for-karthik.jsonl`, are labelled as such and do not count as review. All 18 defects are in state New: none has yet been reproduced by a person (D01–D06 were repeated by an AI agent in a visible browser, which does not count). Every verdict and count in chapters 5, 6 and 9 is therefore provisional, and a reviewer may still reclassify a Fail as an agent or data problem.
 
 **Manual verification is largely missing.** The PRD asks for one case per module repeated by hand. MV01, MV03 and MV04 were instead repeated by an AI agent in the member's own visible Chrome, and MV02 has not been done (chapter 10). These runs show that a result does not depend on headless mode, but they are not evidence of what a person sees, and they share the agent's blind spots.
 
@@ -130,7 +130,7 @@ This overview collects the limitations that apply to the whole project; the memb
 
 **External validity: how far do the results generalise?**
 
-- *One browser, one size.* All agent runs used headless Chrome at 1280×900 with a fresh profile; no other browser, screen size or signed-in user was tested.
+- *One browser, one size.* All agent runs used headless Chrome at 1280×900 with a fresh profile; no other browser, screen size or signed-in user was tested. The README commands, including both comparison suites, gave the same results on Windows 11 as on macOS (`results/environment/krishna.md`).
 - *Two models.* Runs used `claude-opus-5-5` and, from 9 Dec evening, `claude-sonnet-5-5`. Where a case ran on both, the verdicts agreed (D07 was seen on both), but the agent's behaviour on other models or versions is not known.
 - *Coverage.* The cases cover the guest shopping journey only; sign-in, checkout, payment, load and security are out of scope (chapter 1). The API module has no executed cases yet (API01–API12, chapter 4). The defect counts describe what our cases reached on a site built with deliberate bugs, not its overall defect density.
 - *Tool comparison.* CMP01–CMP04 compare the three tools on one scenario per module for functional agreement. The tools account for setup and timing differently, so the comparison supports no speed ranking (chapter 9).
