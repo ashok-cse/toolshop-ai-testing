@@ -18,7 +18,7 @@ Sixteen slides in ten minutes is about 37 s a slide; each speaker has four. Rehe
 | # | Time | Title | Show | Source |
 |---|---|---|---|---|
 | 1 | 0:00–0:30 | Scope | Site home page (live, or a saved screenshot); the host guard, `lib/targets.mjs` | Ashok |
-| 2 | 0:30–1:10 | Architecture | Diagram below | Ashok |
+| 2 | 0:30–1:10 | Architecture | Architecture diagram (Ashok) | Ashok |
 | 3 | 1:10–1:45 | Proof of real MCP use | Excerpt of `evidence/2026-12-08T215321Z_mcp_nocommit/TC19/transcript.jsonl`: navigate, click, snapshot with their tool-call IDs | Ashok |
 | 4 | 1:45–2:30 | One cart finding (D01) | `evidence/2026-12-08T215321Z_mcp_nocommit/TC20/TC20a.png` beside the expected values | Ashok |
 | 5 | 2:30–3:05 | Search and details: design | Expected-set table from `docs/test-cases/search-TC01-TC06.md` | Karthik |
@@ -34,25 +34,8 @@ Sixteen slides in ten minutes is about 37 s a slide; each speaker has four. Rehe
 | 15 | 8:50–9:25 | Comparison replay (CMP03) | CMP03 table from `report/sections/krishna.md` E; one Cypress error line beside the agent's summary | Krishna Kumar |
 | 16 | 9:25–10:00 | Limitations and contributions | Contribution table from `report/sections/shared.md` 13 | Krishna Kumar |
 
-## Architecture diagram (slide 2, draft for Ashok to confirm)
-
-```mermaid
-flowchart LR
-  C[Reviewed case file<br/>cut before review notes] --> R[run-mcp-case.mjs<br/>prompt]
-  R --> A[Claude agent<br/>user tools only]
-  A --> M[Playwright MCP<br/>pinned]
-  M --> B[Headless Chrome<br/>1280×900, host guard]
-  B --> E[Transcript, snapshots,<br/>screenshots]
-  E --> J[Run record<br/>results/runs/]
-  J --> H[Human review<br/>results/reviews/]
-  F[fixtures/comparison-scenarios.json] --> CY[Cypress] & SE[Selenium]
-  CY --> J
-  SE --> J
-```
-
 ## Before the final version
 
-- **Slide 2:** Ashok confirms or redraws the diagram.
 - **Slides 9–12:** Dereck adds one real API assertion only after API01–API12 have reviewed results (his segment says the same). Until then the segment must not present API execution as done.
 - **Every speaker:** do not call an AI-driven visible-browser run "manual verification" (MV01, MV03, MV04); state that MV02 is not done.
 - **Back-up:** if the live site fails, show the saved screenshots named above, labelled as earlier evidence.
