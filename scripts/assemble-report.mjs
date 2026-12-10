@@ -7,7 +7,7 @@ import path from 'node:path';
 import { ROOT } from '../lib/recorder.mjs';
 
 const DIR = path.join(ROOT, 'report/sections');
-const AUTHORS = { ashok: 'Ashok Kumar Meena', kartik: 'Karthik', krishna: 'Krishna Kumar', shared: null };
+const AUTHORS = { ashok: 'Ashok Kumar Meena', dereck: 'Dereck Boateng', kartik: 'Karthik', krishna: 'Krishna Kumar', shared: null };
 
 // Each section file is split at its "## " headings. The key is the file name plus the
 // heading's prefix ("A", "B", … or "1", "6", …), e.g. "ashok A" or "shared 6".
@@ -27,15 +27,15 @@ for (const f of readdirSync(DIR).filter((n) => n.endsWith('.md'))) {
 const CHAPTERS = [
   ['Introduction', ['shared 1']],
   ['Environment and MCP setup', ['ashok A']],
-  ['Method', ['shared 3']],
+  ['Method', ['shared 3', 'dereck A']],
   ['Requirements and test design', ['kartik A', 'krishna A', 'ashok B', { missing: 'API test design, API01–API12 (Dereck).' }]],
   ['Execution results', ['kartik B', 'krishna B', 'krishna C', 'ashok C', { missing: 'API results (Dereck).' }]],
   ['Defects', ['shared 6', 'kartik C']],
   ['Review and corrections of AI output', ['kartik D', 'krishna F']],
   ['Prompt refinement and execution prompts', ['ashok D', 'krishna D']],
-  ['Tool comparison CMP01–CMP04', ['kartik E', { missing: 'CMP02 listing/detail comparison (Dereck; source `docs/comparison-CMP02.md`).' }, 'krishna E', 'ashok E']],
+  ['Tool comparison CMP01–CMP04', ['kartik E', 'dereck B', 'krishna E', 'ashok E']],
   ['Manual verification and usability', ['shared 10']],
-  ['Limitations and threats to validity', ['ashok F', 'kartik F', 'krishna G']],
+  ['Limitations and threats to validity', ['ashok F', 'kartik F', 'krishna G', 'dereck C']],
   ['Use of AI assistance', ['shared 12']],
   ['Contribution statement', ['shared 13']],
 ];
@@ -49,7 +49,8 @@ const FIGURES = [
 ];
 const FIGURES_AFTER = 'shared 6'; // shown at the end of this part, in the defects chapter
 
-const NOT_PLACED_ON_PURPOSE = new Set(['kartik Figure']); // figure choices are listed in ASSEMBLY.md
+// Figure choices are listed in ASSEMBLY.md; "dereck D" is Dereck's to-do list, not report text.
+const NOT_PLACED_ON_PURPOSE = new Set(['kartik Figure', 'dereck D']);
 
 const used = new Set();
 const missing = [];
@@ -67,7 +68,8 @@ CHAPTERS.forEach(([title, parts], i) => {
     if (!s) { missing.push(`section "${part}"`); out.push(`> **Missing:** section "${part}" not found.`, ''); continue; }
     used.add(part);
     if (s.who !== 'shared') out.push(`### ${s.title} (${AUTHORS[s.who] ?? s.who})`, '');
-    out.push(s.body.replace(/^### /gm, '#### '), '');
+    // Sections link relative to report/sections/; REPORT.md sits one folder higher.
+    out.push(s.body.replace(/^### /gm, '#### ').replace(/\]\(\.\.\/\.\.\//g, '](../'), '');
     if (part === FIGURES_AFTER) {
       out.push('### Representative screenshots', '');
       FIGURES.forEach(([file, caption], n) => {

@@ -2,7 +2,7 @@
 
 Working plan for putting the final report and slides together. `npm run report:assemble` builds `report/REPORT.md` from the sections in this chapter order and lists the missing parts; rerun it after any section changes and never edit `REPORT.md` by hand. Krishna assembles (`docs/team-responsibilities.md`); each member writes the sections for their own work. **The chapter list below is a proposal; align it with the PRD's required report structure before writing more.**
 
-Target: at least 25 pages without cover and references (`docs/submission-checklist.md`). At about 400–450 words per page with tables and figures, that is roughly 9,000–11,000 words. Assembled draft (`report/REPORT.md`): about 7,800 words, roughly 18 pages, status 9 Dec 2026 evening, counted before Dereck's CMP02, method, strategy and risk text (`report/sections/dereck.md`) was added; rerun `npm run report:assemble` to recount. Dereck's API results section remains open.
+Target: at least 25 pages without cover and references (`docs/submission-checklist.md`). At about 400–450 words per page with tables and figures, that is roughly 9,000–11,000 words. Assembled draft (`report/REPORT.md`): about 8,900 words, roughly 21 pages, status 10 Dec 2026, with Dereck's method, CMP02 and risk text (`report/sections/dereck.md` A–C) placed in chapters 3, 9 and 11; rerun `npm run report:assemble` to recount. Dereck's API results section remains open.
 
 ## Proposed chapters
 
@@ -10,15 +10,15 @@ Target: at least 25 pages without cover and references (`docs/submission-checkli
 |---|---|---|---|
 | 1 | Introduction: goal, system under test, scope and exclusions | README, PRD; `report/sections/shared.md` | Draft (Krishna) |
 | 2 | Environment and MCP setup | `report/sections/ashok.md` A; `results/environment/*.md` | Draft (Ashok); add Windows notes (Node PATH, Cypress download) |
-| 3 | Method: AI-assisted design, review, supervised execution, evidence and records | `report/sections/shared.md` 3 (draws on Ashok A–B, Krishna D, Dereck A, `lib/recorder.mjs`) | Draft (Krishna); fold in Dereck A |
+| 3 | Method: AI-assisted design, review, supervised execution, evidence and records | `report/sections/shared.md` 3 (draws on Ashok A–B, Krishna D, Dereck A, `lib/recorder.mjs`) | Draft (Krishna); Dereck A placed after it, overlap still to trim |
 | 4 | Requirements and test design, per module | Search/details (Kartik), filter/sort and usability (Krishna A, C), cart (Ashok B), API (Dereck) | API section missing |
 | 5 | Execution results, per module | Krishna B, C; Ashok C; Kartik; `results/SUMMARY.md` | API section missing |
 | 6 | Defects D01–D18 | `results/defects.md`; `report/sections/shared.md` | Summary drafted (Krishna) |
 | 7 | Review and corrections of AI output | Ashok B and D; Krishna's review notes; Kartik's review of TC13–TC18 (oracle finding) | Drafts to merge |
 | 8 | Prompt refinement (P02), execution prompts (P03), failure analysis (P04) | Ashok D; Krishna D; `prompts/P04-failure-analysis.md` (Dereck) | Rubric scored (AI-proposed scores adopted by Ashok; disclose); P04 draft prepared, with no execution/refinement result claimed |
 | 9 | Tool comparison CMP01–CMP04 | Ashok E (CMP04), Krishna E (CMP03), Kartik (CMP01); `report/sections/dereck.md` B (CMP02) | All four write-ups drafted; API execution remains open |
-| 10 | Manual verification MV01–MV04 and usability summary | `results/manual/`; `report/sections/shared.md` | Usability summary drafted; MV01 and MV04 replaced by AI-driven runs (deviation, disclosed); MV02 and MV03 not done by hand |
-| 11 | Limitations and threats to validity | Ashok F, Krishna G; Dereck C; shared, changing data | Drafts to merge |
+| 10 | Manual verification MV01–MV04 and usability summary | `results/manual/`; `report/sections/shared.md` | Usability summary drafted; MV01, MV03 and MV04 replaced by AI-driven runs (deviation, disclosed); MV02 not done |
+| 11 | Limitations and threats to validity | Ashok F, Kartik F, Krishna G; Dereck C; shared, changing data | All four placed in order; to merge into one text |
 | 12 | AI assistance disclosure (PRD 9.1) | `report/sections/shared.md` | Draft (Krishna) |
 | 13 | Contribution statement | `report/sections/shared.md`; each member writes their own row | Dereck's verified work and open scope recorded in his row; each member confirms their own contribution |
 
@@ -43,5 +43,5 @@ Segments now exist for all four members (`presentation/*-segment.md`), including
 
 - PRD chapter structure and requirement IDs (all filter, sort, usability and search IDs are `pending`).
 - Reviewer verdicts: 155 of 163 records await human review (the other 8 are superseded).
-- MV02 and MV03 (MV01 and MV04 replaced by AI-driven runs, disclosed).
+- MV02 (MV01, MV03 and MV04 replaced by AI-driven runs, disclosed).
 - Rerun of TC13, TC14b and TC18: done (run `2026-12-09T190822Z_mcp_5bcc737`) after the Hand Tools category returned.
