@@ -35,7 +35,7 @@ const CHAPTERS = [
   ['Prompt refinement and execution prompts', ['ashok D', 'krishna D']],
   ['Tool comparison CMP01–CMP04', ['kartik E', 'dereck B', 'krishna E', 'ashok E']],
   ['Manual verification and usability', ['shared 10']],
-  ['Limitations and threats to validity', ['ashok F', 'kartik F', 'krishna G', 'dereck C']],
+  ['Limitations and threats to validity', ['shared 11', 'ashok F', 'kartik F', 'krishna G', 'dereck C']],
   ['Use of AI assistance', ['shared 12']],
   ['Contribution statement', ['shared 13']],
 ];
