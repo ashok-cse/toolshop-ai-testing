@@ -37,7 +37,7 @@ Also: the architecture diagram from Ashok's segment (prompt → agent → MCP �
 
 ## Slides
 
-Segments exist for all four members (`presentation/*-segment.md`). They are assembled into one slide list, `presentation/DECK.md` (16 slides, four per speaker, every asset checked to exist). Dereck's segment now includes actual API results; `DECK.md` (slides 9–12) still says he adds one API assertion only after the API results are reviewed. Still to do: peer review, and rehearse once end to end with a timer.
+Segments exist for all four members (`presentation/*-segment.md`). They are assembled into one slide list, `presentation/DECK.md` (16 slides, four per speaker, every asset checked to exist). Slides 9–12 follow Dereck's merged segment with the API results (provisional, awaiting review). Still to do: peer review, and rehearse once end to end with a timer.
 
 ## Open before assembly
 
