@@ -37,7 +37,7 @@ Also: the architecture diagram from Ashok's segment (prompt → agent → MCP �
 
 ## Slides
 
-Segments now exist for all four members (`presentation/*-segment.md`), including Dereck's 5:00–7:30 draft. His API example remains pending execution. Assemble into one deck and keep each segment to its time.
+Segments exist for all four members (`presentation/*-segment.md`). They are assembled into one slide list, `presentation/DECK.md` (16 slides, four per speaker, every asset checked to exist). Dereck's API example remains pending execution. Still to do: build the slides in the tool the team chooses, and rehearse once end to end with a timer.
 
 ## Open before assembly
 
