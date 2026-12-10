@@ -42,6 +42,6 @@ Segments exist for all four members (`presentation/*-segment.md`). They are asse
 ## Open before assembly
 
 - PRD chapter structure and requirement IDs (all filter, sort, usability and search IDs are `pending`).
-- Reviewer verdicts: 155 of 163 records await human review (the other 8 are superseded).
+- Reviewer verdicts: 167 of 175 records await human review (the other 8 are superseded).
 - MV02 (MV01, MV03 and MV04 replaced by AI-driven runs, disclosed).
 - Rerun of TC13, TC14b and TC18: done (run `2026-12-09T190822Z_mcp_5bcc737`) after the Hand Tools category returned.

@@ -1,6 +1,7 @@
 # Review notes: cart cases TC19–TC24 and defects D01–D06
 
-Reviewer: Krishna Kumar. **Status: assumption decisions made on 9 Dec 2026 (section 1).** The decisions were proposed by AI and adopted at Krishna Kumar's decision, as Ashok did with the P02 rubric scores; this is disclosed under PRD 9.1. Verdicts (section 3) and the defect reproductions (section 4) are not signed off here.
+Reviewer: Krishna Kumar. **Status: signed off 10 Dec 2026, except the reproduction by hand.** Assumption decisions made on 9 Dec (section 1). The decisions, the evidence check of the verdicts (section 3) and the defect reproduction (section 4) were done with AI and adopted at Krishna Kumar's decision, as Ashok did with the P02 rubric scores; this is disclosed under PRD 9.1. No defect has been reproduced by hand, so all stay New. This sign-off is not a human review record (
+pm run review) of the run results.
 These notes check the recorded evidence against the claims in `docs/test-cases/cart-TC19-TC24.md`, `results/runs/` and `results/defects.md`. They were prepared with AI assistance (disclose under PRD 9.1). Each box is ticked only by the reviewer, after looking at the evidence.
 Nothing was rerun against the website for these notes; they are based only on the stored evidence.
 
@@ -40,6 +41,8 @@ Nothing was rerun against the website for these notes; they are based only on th
 
 All nine screenshots have now been compared with the recorded results (TC20b, TC22, TC23b and TC24b added on 9 Dec, AI-assisted). Before ticking "Every cart verdict reviewed by a person", open them yourself.
 
+On 10 Dec the six screenshots of the counted runs that the table does not cover were also compared with their records (AI-assisted, at Krishna Kumar's decision): TC21a.png (quantity 1, total $14.15, badge 1), TC21c.png (quantity 10, total $141.50, badge 10), TC23a-before-remove.png (P1 ×2 and P2 ×1, total $40.31, badge 3), TC23a-p1-row.png (P1 quantity 2, line total $00.00), TC23b-before-remove.png (P1 ×2, total $28.30, badge 2), all in run 2026-12-09T052004Z_mcp_nocommit; and TC22-after-add-p1.png in run 2026-12-08T215321Z_mcp_nocommit (product page, quantity 2, badge 2). All agree. Screenshots of the unfinished attempts in run 2026-12-08T215321Z (TC21a, TC21b, TC23a) do not carry a counted verdict and were not compared.
+
 Also visible in every cart screenshot: the header logo is a broken image (the console logs a 404 for `/broken.png`). Not a cart defect; recorded under UX01–UX06.
 
 ## 4. Defects
@@ -53,6 +56,8 @@ Also visible in every cart screenshot: the header logo is a broken image (the co
 | D05 | Yes (TC24b.png) | Medium is reasonable | [ ] |
 | D06 | Snapshots only | Low is reasonable | [ ] |
 
+**AI-driven reproduction, 10 Dec 2026 (deviation, not a reproduction by hand).** At Krishna Kumar's decision, as for MV04, an AI agent repeated the steps of D01–D06 in Krishna's real, visible Chrome (run `2026-12-10T071924Z_claude-in-chrome_9776264`, Chrome 159, Windows 11, new tab with an empty cart). All six reproduced: after adding P1 ×1 then ×2 the cart showed quantity 2, total $28.30, badge 2 (D01); every line total read $00.00 (D02); one click on the red ×, which hit-tests to the control, changed nothing (D03); quantity 0 left the line at 0 with total $0.00 and the cart link gone, no message (D04); -1 was kept in the field with total $42.45 and badge 3, no message (D05); "Oeps, something went wrong." appeared after a successful add (D06). The boxes above stay empty: they are for a person's own reproduction, and the defects stay New until then.
+
 Record-keeping issues to fix before `npm run report:summary` is final:
 
 - In every run record in `results/runs/`, `defect_ids` is `[]`, including the failed children. The defect links exist only in `cart-TC19-TC24.md` and `defects.md`.
@@ -61,6 +66,6 @@ Record-keeping issues to fix before `npm run report:summary` is final:
 ## 5. Sign-off
 
 - [x] All assumption decisions above made (9 Dec 2026, AI-proposed, adopted by Krishna Kumar); `cart-TC19-TC24.md` still to be updated by Ashok
-- [ ] Screenshots that were not checked here opened and compared
-- [ ] Defects reproduced by hand in a normal browser, with date and browser noted
-- [ ] "Reviewer: Krishna Kumar (**review pending**)" changed to the date of the review
+- [x] Screenshots that were not checked here opened and compared (10 Dec 2026, AI-assisted at Krishna Kumar's decision: the six remaining screenshots of the counted runs, see the end of section 3; all agree with their records)
+- [ ] Defects reproduced by hand in a normal browser, with date and browser noted (not done; replaced by the AI-driven run of 10 Dec in section 4, a disclosed deviation)
+- [x] Status line at the top dated (10 Dec 2026)

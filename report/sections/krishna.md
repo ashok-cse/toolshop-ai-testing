@@ -108,7 +108,7 @@ After Kartik's review, both scripts take the expected first product from the who
 
 ## F. Review of the cart cases (TC19–TC24)
 
-I reviewed Ashok's cart cases and defects from the stored evidence (`docs/reviews/cart-TC19-TC24-review-notes.md`). All nine cart screenshots agree with the recorded verdicts. The site's own code sets the cart field to `min="0" max="10"`, which settles C2 and explains D04. I suggested a missing boundary case (quantity 11).
+I reviewed Ashok's cart cases and defects from the stored evidence (`docs/reviews/cart-TC19-TC24-review-notes.md`). All nine cart screenshots agree with the recorded verdicts. The site's own code sets the cart field to `min="0" max="10"`, which settles C2 and explains D04. I suggested a missing boundary case (quantity 11). On 10 Dec, at my decision, an AI agent repeated the steps of all six cart defects D01–D06 in my real, visible Chrome (run `2026-12-10T071924Z_claude-in-chrome_9776264`); all six reproduced. Like MV04, this is a disclosed deviation and not a reproduction by hand, so the defects stay New.
 
 MV04 repeats TC23b (remove a line from the cart), where the MCP agent was unsure whether its click reached the remove button. **MV04 was not done by hand:** at my decision, as Ashok did for MV01, an AI agent repeated the case in my real, visible Chrome instead (run `2026-12-09T190015Z`). This is a deviation from the PRD and is disclosed (chapter 12). One click on the red × left the cart unchanged (quantity 2, $28.30, badge 2, no empty-cart message), and the click point was confirmed to be on the button itself. This removes the doubt about the click; whether a person sees the same was not checked.
 
