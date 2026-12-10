@@ -62,7 +62,7 @@ Assumptions that fill gaps in the requirements are written next to the cases and
 
 **4.5 Comparison.** CMP01–CMP04 replay one case per module in Cypress and Selenium against fixed scenarios (`fixtures/comparison-scenarios.json`), with the same oracle rule. Verdict, time, cost, steps and evidence are compared per run, and the figures describe only those runs.
 
-**4.6 Manual verification.** Each member reproduces another member's case by hand in a normal browser, preferably a failed or blocked one (MV01–MV04). An automated run, even in a visible browser, does not count as manual; such runs may be kept as supporting evidence if labelled.
+**4.6 Manual verification.** Each member reproduces another member's case by hand in a normal browser, preferably a failed or blocked one (MV01–MV04). An automated run, even in a visible browser, does not count as manual; such runs may be kept as supporting evidence if labelled. **Deviation:** MV01, MV03 and MV04 were not done by hand; at each owner's decision, AI-driven runs in the member's own visible Chrome were used instead. They are disclosed as deviations from the PRD in `results/manual/` and in the report, and are not described as manual verification. MV02 is still to be done.
 
 **4.7 Review of results.** Run records are append-only. A person's decision is a separate review record (`npm run review`), made after opening the evidence, never by an AI or a script loop, and never by the run's operator. Each Fail or Blocked gets a classification: application defect, locator or synchronization fault, AI reasoning error, data drift, environment blocker, unclear requirement, or unresolved.
 
