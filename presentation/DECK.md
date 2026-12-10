@@ -25,9 +25,9 @@ Sixteen slides in ten minutes is about 37 s a slide; each speaker has four. Rehe
 | 6 | 3:05–3:45 | One search finding (D12, D13) | `evidence/2026-12-09T175520Z_mcp_82d5362/TC03/TC03b.png` | Karthik |
 | 7 | 3:45–4:15 | Results | Results table from `report/sections/kartik.md` B; `evidence/2026-12-09T185610Z_mcp_85ecf61/TC08/TC08a.png` | Karthik |
 | 8 | 4:15–5:00 | A false pass, caught in review | CMP01 table from `report/sections/kartik.md` E | Karthik |
-| 9 | 5:00–5:40 | Data and independent expectations | `evidence/2026-12-09T184534Z_cypress_0004e28/CMP02/CMP02-listing.png` with an arrow to the detail page | Dereck |
-| 10 | 5:40–6:20 | CMP02 result | `evidence/2026-12-09T184534Z_cypress_0004e28/CMP02/CMP02-detail.png`; `observed.json` from the Cypress and Selenium runs | Dereck |
-| 11 | 6:20–7:00 | Comparison and review | Four-case outcome table from `report/sections/dereck.md` B | Dereck |
+| 9 | 5:00–5:40 | API expectations and evidence | One API response and its checks: `evidence/2026-12-09T203857Z_api_51fe159/API01/01-request-response.json` and `API01/checks.json`; label the API runs as scripted, separate from the AI-agent (MCP) runs | Dereck |
+| 10 | 5:40–6:20 | API results and P04 analysis | Corrected run `2026-12-09T203857Z_api_51fe159`: 10 Pass, 2 Fail, awaiting review; `evidence/2026-12-09T203857Z_api_51fe159/API08/checks.json` (Thor Hammer: expected ID 9, got six hammer IDs) | Dereck |
+| 11 | 6:20–7:00 | CMP02 and cross-channel consistency | `evidence/2026-12-09T184534Z_cypress_0004e28/CMP02/CMP02-detail.png`; `evidence/2026-12-09T203857Z_api_51fe159/API11/checks.json` (API price sort ascending, 26 products) | Dereck |
 | 12 | 7:00–7:30 | Limits and handover | Text only | Dereck |
 | 13 | 7:30–8:10 | Filter and sort (D07, D09, D08) | `evidence/2026-12-09T184819Z_claude-in-chrome_6512812/TC16/TC16-page1.jpg` (AI-driven visible-Chrome run, label it so) beside the expected ascending list; `evidence/2026-12-09T190822Z_mcp_5bcc737/TC18/TC18b.png` | Krishna Kumar |
 | 14 | 8:10–8:50 | Usability (D10, D11) | `evidence/2026-12-09T174518Z_mcp_1438621-dirty/UX02/UX02-2.png`; `evidence/2026-12-09T174518Z_mcp_1438621-dirty/UX03/UX03-4.png` | Krishna Kumar |
@@ -36,7 +36,7 @@ Sixteen slides in ten minutes is about 37 s a slide; each speaker has four. Rehe
 
 ## Before the final version
 
-- **Slides 9–12:** Dereck adds one real API assertion only after API01–API12 have reviewed results (his segment says the same). Until then the segment must not present API execution as done.
+- **Slides 9–12:** the API verdicts are provisional (no independent review yet) and the Thor Hammer failure depends on the whole-phrase search assumption; say so on the slide, as Dereck's segment does. Do not imply the screenshots show all API cases.
 - **Every speaker:** do not call an AI-driven visible-browser run "manual verification" (MV01, MV03, MV04); state that MV02 is not done.
 - **Back-up:** if the live site fails, show the saved screenshots named above, labelled as earlier evidence.
 - **Slide format:** build the slides from this list in the tool the team chooses, and keep this file as the speaking plan.
