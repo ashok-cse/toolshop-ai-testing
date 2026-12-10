@@ -1,0 +1,34 @@
+{
+  "case_id": "API12",
+  "profile": "fixtures/api-contract.json",
+  "status": "Pass",
+  "test_data": {
+    "category": {
+      "id": 3,
+      "parent_id": 1,
+      "name": "Hammer",
+      "slug": "hammer"
+    }
+  },
+  "actual": {
+    "category_id": 3,
+    "expected_ids": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "actual_ids": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  }
+}

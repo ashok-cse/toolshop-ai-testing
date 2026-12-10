@@ -1,0 +1,54 @@
+{
+  "API01": {
+    "local_requirement": "AR1",
+    "expected": "GET /products?page=1 returns HTTP 200 JSON with valid pagination and the documented product fields plus the local required/core data profile."
+  },
+  "API02": {
+    "local_requirement": "AR2",
+    "expected": "All catalog pages retain total/per_page/last_page, have correct page ranges, contain valid products, and yield exactly total distinct positive product IDs."
+  },
+  "API03": {
+    "local_requirement": "AR3",
+    "expected": "A discovered product's detail returns HTTP 200 JSON, satisfies the ProductResponse consumer profile, and agrees with the unfiltered catalog on identity, name, description, price, stock and relationship IDs."
+  },
+  "API04": {
+    "local_requirement": "AR4",
+    "expected": "The reserved missing-product ID 999999999 returns HTTP 404 JSON with a nonempty message and no product ID.",
+    "assumption": "Reserved ID 999999999 was observed as 404 during case design; it must remain unused. The default catalog excludes rentals and cannot prove an arbitrary ID absent."
+  },
+  "API05": {
+    "local_requirement": "AR5",
+    "expected": "GET /brands returns HTTP 200 JSON, a nonempty BrandResponse array with distinct positive IDs and nonempty name/slug fields."
+  },
+  "API06": {
+    "local_requirement": "AR6",
+    "expected": "GET /categories returns HTTP 200 JSON, a nonempty CategoryResponse array with distinct positive IDs, nonempty names/slugs and an acyclic parent hierarchy with no dangling parent references."
+  },
+  "API07": {
+    "local_requirement": "AR7",
+    "expected": "Every discovered product's brand_id and category_id resolve in the canonical brands/categories lists and its embedded id/name/slug values match those resources."
+  },
+  "API08": {
+    "local_requirement": "AR8",
+    "expected": "GET /products/search?q=Thor%20Hammer returns HTTP 200 JSON, valid search-projection pages and exactly the catalog IDs whose names contain the whole phrase Thor Hammer, ignoring case.",
+    "assumption": "Whole-phrase name containment follows Kartik's local S1; it is not a verified PRD requirement."
+  },
+  "API09": {
+    "local_requirement": "AR8",
+    "expected": "Searching for lower-case thor hammer returns HTTP 200 JSON, valid search-projection pages and exactly the independently computed case-insensitive whole-phrase catalog set.",
+    "assumption": "Case-insensitive whole-phrase containment is a local expectation aligned with Kartik's S1/SE2; PRD confirmation pending."
+  },
+  "API10": {
+    "local_requirement": "AR9",
+    "expected": "The catalog-confirmed absent term zzzz-no-such-tool returns HTTP 200 JSON with no products, total zero and an internally consistent empty page."
+  },
+  "API11": {
+    "local_requirement": "AR10",
+    "expected": "GET /products?sort=price,asc across all pages preserves the full catalog ID set and price multiset, with finite numeric prices never decreasing, including at page boundaries."
+  },
+  "API12": {
+    "local_requirement": "AR11",
+    "expected": "Filtering by a discovered populated leaf category returns HTTP 200 JSON and exactly the full-catalog IDs with that category_id across all returned pages.",
+    "assumption": "A leaf avoids ambiguous inclusion of descendant categories; category membership is computed from the unfiltered catalog."
+  }
+}

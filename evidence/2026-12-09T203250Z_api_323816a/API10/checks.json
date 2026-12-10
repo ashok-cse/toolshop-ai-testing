@@ -1,0 +1,15 @@
+{
+  "case_id": "API10",
+  "profile": "fixtures/api-contract.json",
+  "status": "Pass",
+  "test_data": {
+    "query": "zzzz-no-such-tool",
+    "expected_ids": [],
+    "actual_ids": []
+  },
+  "actual": {
+    "query": "zzzz-no-such-tool",
+    "expected_ids": [],
+    "actual_ids": []
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "case_id": "API04",
+  "profile": "fixtures/api-contract.json",
+  "status": "Pass",
+  "test_data": {
+    "absent_id": 999999999
+  },
+  "actual": {
+    "absent_id": 999999999,
+    "message": "Requested item not found"
+  }
+}

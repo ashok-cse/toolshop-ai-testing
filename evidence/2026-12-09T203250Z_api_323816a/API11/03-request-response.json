@@ -1,0 +1,18 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api-with-bugs.practicesoftwaretesting.com/products?sort=price,asc&page=3",
+    "headers": {
+      "Accept": "application/json"
+    }
+  },
+  "started_at": "2026-12-09T20:32:52.284Z",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "date": "Wed, 09 Dec 2026 20:32:52 GMT",
+    "etag": "\"01418bae89098a156d433b1f48c2fbe4-gzip\"",
+    "location": null
+  },
+  "ended_at": "2026-12-09T20:32:52.337Z"
+}

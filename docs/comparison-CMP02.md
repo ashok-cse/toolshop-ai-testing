@@ -176,7 +176,8 @@ preserves all earlier attempts and reports no broken evidence links. The fresh
 runs are tied to the clean implementation commit above. Reviewer fields remain
 pending; this PR requests peer review rather than marking the evidence reviewed.
 
-The follow-up [report section](../report/sections/dereck.md) documents CMP02,
-method, strategy and risks. Dereck's P04 prompt, contribution row and presentation
-segment are drafted. API01–API12, broader data/schema execution, API results,
-MV02 and setup evidence remain open per the team file.
+The follow-up [report section](../report/sections/dereck.md) documents CMP02 and
+API methods/results, strategy, risks and P04 author analysis. API01–API12 now
+have a read-only scripted implementation and recorded evidence awaiting review.
+The contribution row and presentation are drafted. PRD alignment, independent
+result review, MV02 and the required setup browser check remain open.

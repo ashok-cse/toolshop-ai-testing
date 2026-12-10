@@ -1,0 +1,18 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api-with-bugs.practicesoftwaretesting.com/products/search?q=Thor%20Hammer&page=1",
+    "headers": {
+      "Accept": "application/json"
+    }
+  },
+  "started_at": "2026-12-09T20:38:58.137Z",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "date": "Wed, 09 Dec 2026 20:38:58 GMT",
+    "etag": "\"3c9c1cf0a38346f384a4b124e409e66b-gzip\"",
+    "location": null
+  },
+  "ended_at": "2026-12-09T20:38:58.181Z"
+}
