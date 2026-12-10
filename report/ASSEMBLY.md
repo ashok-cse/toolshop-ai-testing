@@ -2,7 +2,7 @@
 
 Working plan for putting the final report and slides together. `npm run report:assemble` builds `report/REPORT.md` from the sections in this chapter order and lists the missing parts; rerun it after any section changes and never edit `REPORT.md` by hand. Krishna assembles (`docs/team-responsibilities.md`); each member writes the sections for their own work. **The chapter list below is a proposal; align it with the PRD's required report structure before writing more.**
 
-Target: at least 25 pages without cover and references (`docs/submission-checklist.md`). At about 400–450 words per page with tables and figures, that is roughly 9,000–11,000 words. Assembled draft (`report/REPORT.md`): about 9,600 words, roughly 23 pages, status 10 Dec 2026, with Dereck's method, CMP02 and risk text (`report/sections/dereck.md` A–C) placed in chapters 3, 9 and 11 and the shared limitations overview added; rerun `npm run report:assemble` to recount. Dereck's API results section remains open.
+Target: at least 25 pages without cover and references (`docs/submission-checklist.md`). At about 400–450 words per page with tables and figures, that is roughly 9,000–11,000 words. Assembled draft (`report/REPORT.md`): about 10,100 words, roughly 24 pages, status 10 Dec 2026, with Dereck's method, CMP02 and risk text (`report/sections/dereck.md` A–C) placed in chapters 3, 9 and 11 and shared overviews for chapters 7 and 11; rerun `npm run report:assemble` to recount. Dereck's API results section remains open.
 
 ## Proposed chapters
 
@@ -14,7 +14,7 @@ Target: at least 25 pages without cover and references (`docs/submission-checkli
 | 4 | Requirements and test design, per module | Search/details (Kartik), filter/sort and usability (Krishna A, C), cart (Ashok B), API (Dereck) | API section missing |
 | 5 | Execution results, per module | Krishna B, C; Ashok C; Kartik; `results/SUMMARY.md` | API section missing |
 | 6 | Defects D01–D18 | `results/defects.md`; `report/sections/shared.md` | Summary drafted (Krishna) |
-| 7 | Review and corrections of AI output | Ashok B and D; Krishna's review notes; Kartik's review of TC13–TC18 (oracle finding) | Drafts to merge |
+| 7 | Review and corrections of AI output | `report/sections/shared.md` 7 (overview, Krishna); Kartik D; Krishna F; Ashok B (ch. 4) and Dereck B (ch. 9) referenced | Overview drafted (who reviewed what, five kinds of correction, what is not yet reviewed); members' sections follow |
 | 8 | Prompt refinement (P02), execution prompts (P03), failure analysis (P04) | Ashok D; Krishna D; `prompts/P04-failure-analysis.md` (Dereck) | Rubric scored (AI-proposed scores adopted by Ashok; disclose); P04 draft prepared, with no execution/refinement result claimed |
 | 9 | Tool comparison CMP01–CMP04 | Ashok E (CMP04), Krishna E (CMP03), Kartik (CMP01); `report/sections/dereck.md` B (CMP02) | All four write-ups drafted; API execution remains open |
 | 10 | Manual verification MV01–MV04 and usability summary | `results/manual/`; `report/sections/shared.md` | Usability summary drafted; MV01, MV03 and MV04 replaced by AI-driven runs (deviation, disclosed); MV02 not done |
